@@ -1,0 +1,49 @@
+# LastWave Native Plugins
+
+Skins and other plugins for **LastWave Native** (Android), built and published by CI.
+
+Every plugin ships as a **`.lwp`** file: a zip of the plugin's folder with its manifest
+at the root. Install one from **Settings → Appearance → Skins** in the app (the online
+section lists everything in this repository), or download a `.lwp` from the
+[`lwp` release](../../releases/tag/lwp) and import it.
+
+## Layout
+
+| Path | What it holds |
+|---|---|
+| `skins/<id>/` | one skin: `skin.json`, its pictures, fonts, shaders and sounds, and optional `code/src/**/*.java` |
+| `api/` | the `com.lastwave.skin.api` classes skin code compiles against (LastWave supplies them at run time) |
+| `docs/` | the full skin format: start at [docs/skins.md](docs/skins.md) |
+| `tools/build.py` | checks, compiles and packs every plugin |
+| `index.json` | the list the app reads; written by CI, never by hand |
+
+## How CI builds a plugin
+
+On every pull request and push, `tools/build.py`:
+
+1. checks `skin.json` (id matches the folder, `name`, dotted `version`, `format`, preview present, paths stay inside the folder);
+2. compiles `code/src` with `javac` and `d8` into the `.dex` named by `code.file`. Committed `.dex` files are refused:
+   the code users run is always built here from the source reviewers read;
+3. packs the folder into `<id>-<version>-<hash>.lwp` with fixed timestamps, so unchanged plugins give the same bytes;
+4. writes `index.json` with each file's size and SHA-256.
+
+On `main`, new `.lwp` files are uploaded to the `lwp` release and `index.json` is committed. A published file
+never changes, so the app's size and hash checks always match.
+
+## Adding a skin
+
+1. Make the skin (the app's editor exports one, or write `skin.json` by hand; see [docs/skins.md](docs/skins.md)).
+2. Put it in `skins/<id>/`, where `<id>` is its `id`: lower-case letters, digits, `.`, `-`, `_`.
+   Give it a `version` and a `preview` picture (a 9:16 screenshot works well).
+3. If it has code, put the `.java` sources under `skins/<id>/code/src/` and set `code.file` and `code.class`
+   (see [docs/skins/code.md](docs/skins/code.md)). Don't commit the `.dex`.
+4. Open a pull request. CI must pass. Raise `version` with every update.
+
+Only use pictures, fonts and sounds you made or may share. Reviewers check that the skin installs, looks like its
+preview, and that any code does only what the skin says.
+
+## Building locally
+
+```sh
+python3 tools/build.py --out dist      # skin code also needs a JDK and ANDROID_HOME
+```
