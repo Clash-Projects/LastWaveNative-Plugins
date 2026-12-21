@@ -1,0 +1,79 @@
+[
+  {
+    "id": "sample-clock",
+    "name": "Clock",
+    "author": "LastWave",
+    "version": "1.0",
+    "description": "A clock hand that sweeps the song and swells with the beat, drawn by the skin's own code",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-clock-1.0-f3304ed54b32.lwp",
+    "sha256": "f3304ed54b328a88c25d497c7b6a4b1cbba25bfddc9f348814eceaa9a1038051",
+    "size": 2124,
+    "format": 1,
+    "code": true
+  },
+  {
+    "id": "sample-console",
+    "name": "Console",
+    "author": "LastWave",
+    "version": "1.0",
+    "description": "Everything as a text screen: typed buttons, terminal lyrics and a folder-tree queue",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-console/preview.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-console-1.0-2e1994b7fdea.lwp",
+    "sha256": "2e1994b7fdea628e1a7a9666e929bfa7950245924be918ea107b7db642c7b683",
+    "size": 13633,
+    "format": 1,
+    "code": false
+  },
+  {
+    "id": "sample-paper",
+    "name": "Paper",
+    "author": "LastWave",
+    "version": "1.0",
+    "description": "Type first: a printed page with a big track number and the cover as a small newspaper print",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-paper/preview.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-paper-1.0-94e7b33a47c7.lwp",
+    "sha256": "94e7b33a47c7d29b7953b37a6589cdf5a05be9b64e37d491e5e28ab56e7e2adb",
+    "size": 21145,
+    "format": 1,
+    "code": false
+  },
+  {
+    "id": "sample-pocket",
+    "name": "Pocket",
+    "author": "LastWave",
+    "version": "1.0",
+    "description": "A handheld player: a small green screen over three rows of chunky keys",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-pocket/preview.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-pocket-1.0-a8cd9c1e838a.lwp",
+    "sha256": "a8cd9c1e838a86ebef6832cb515f12a2d2300b34a564a9064d29e6a98b201c14",
+    "size": 34067,
+    "format": 1,
+    "code": false
+  },
+  {
+    "id": "sample-pulse",
+    "name": "Pulse",
+    "author": "LastWave",
+    "version": "1.0",
+    "description": "A neon ring of the music round a cover that beats with it",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-pulse/preview.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-pulse-1.0-e28d2dc08b69.lwp",
+    "sha256": "e28d2dc08b695b74d77b818608441b43d741e39d541c0e999a313d6952bd9b49",
+    "size": 23439,
+    "format": 1,
+    "code": false
+  },
+  {
+    "id": "sample-turntable",
+    "name": "Turntable",
+    "author": "LastWave",
+    "version": "1.0",
+    "description": "The cover is the label of a spinning record; tap the arm to play or pause",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-turntable/preview.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-turntable-1.0-31d307d3419b.lwp",
+    "sha256": "31d307d3419b339f646b3c653314b0fc05fcd60147905f0134a9772cd447fceb",
+    "size": 42033,
+    "format": 1,
+    "code": false
+  }
+]
