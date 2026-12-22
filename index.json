@@ -1,5 +1,18 @@
 [
   {
+    "id": "newspaper",
+    "name": "The Daily Wave",
+    "author": "LastWave",
+    "version": "1.0",
+    "description": "Your music as a broadsheet: blackletter masthead, halftone photo, live lyrics in print, classifieds for a queue. Five editions, 34 settings",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/newspaper/preview.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/newspaper-1.0-2a3f3ac80626.lwp",
+    "sha256": "2a3f3ac80626c3bab98e56c8997089bc04874f565cb97a61aeb0b9916a02f0e0",
+    "size": 736022,
+    "format": 1,
+    "code": false
+  },
+  {
     "id": "sample-blueprint",
     "name": "Blueprint",
     "author": "LastWave",
