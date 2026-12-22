@@ -1,0 +1,11 @@
+// Scanlines over the whole app, kept faint so small text stays clear.
+uniform shader content;
+uniform float2 resolution;
+uniform float amount;
+
+half4 main(float2 p) {
+    half4 c = content.eval(p);
+    float line = max(1.0, floor(resolution.x / 400.0 + 0.5));
+    float dark = mod(floor(p.y / line), 3.0) < 0.5 ? amount * 0.01 : 0.0;
+    return half4(c.rgb * (1.0 - dark), c.a);
+}
