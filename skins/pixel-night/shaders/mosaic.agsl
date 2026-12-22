@@ -1,0 +1,29 @@
+// Turns a picture into 8-bit art: big square pixels, few colours, an ordered dither between them.
+// `shade` darkens it toward the bottom, for a page of controls to stand on.
+uniform shader content;
+uniform float2 resolution;
+uniform float cells;
+uniform float steps;
+uniform float shade;
+
+float bayer(float2 c) {
+    float2 a = mod(c, 2.0);
+    float2 b = mod(floor(c * 0.5), 2.0);
+    float hi = a.x + a.y - 2.0 * a.x * a.y;
+    float lo = b.x + b.y - 2.0 * b.x * b.y;
+    return (hi * 8.0 + a.y * 4.0 + lo * 2.0 + b.y) / 16.0;
+}
+
+half4 main(float2 p) {
+    float px = max(1.0, floor(resolution.x / cells + 0.5));
+    float2 c = floor(p / px);
+    half4 src = content.eval(min((c + 0.5) * px, resolution - 1.0));
+    float3 rgb = float3(src.rgb) / max(float(src.a), 0.001);
+    float grey = dot(rgb, float3(0.30, 0.59, 0.11));
+    rgb = mix(float3(grey), rgb, 1.25);
+    rgb = floor(saturate(rgb) * steps + bayer(c)) / steps;
+    float y = (c.y * px) / resolution.y;
+    float dark = shade * (0.18 + 0.72 * smoothstep(0.35, 0.85, floor(y * 24.0) / 24.0) + 0.30 * (1.0 - smoothstep(0.0, 0.14, y)));
+    rgb = mix(rgb, float3(0.043, 0.051, 0.10), clamp(dark, 0.0, 0.92));
+    return half4(half3(saturate(rgb) * float(src.a)), src.a);
+}
