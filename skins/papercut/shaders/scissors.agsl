@@ -1,0 +1,52 @@
+// Cuts the cover out with scissors: shape 0 flower, 1 pebble, 2 star, 3 postage stamp. The petals breathe with the bass.
+uniform shader content;
+uniform float2 resolution;
+uniform float time;
+uniform float bass;
+uniform float shape;
+uniform float papern;
+// Edition colours arrive as one number each, 0xRRGGBB.
+float3 rgb(float v) { return float3(floor(v / 65536.0), floor(mod(v, 65536.0) / 256.0), mod(v, 256.0)) / 255.0; }
+float hash(float2 p) { p = fract(p * float2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+float noise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + float2(1.0, 0.0)), f.x), mix(hash(i + float2(0.0, 1.0)), hash(i + float2(1.0, 1.0)), f.x), f.y);
+}
+// Paper tooth: a little fibre, a little grain.
+float tooth(float2 p) { return 0.965 + 0.045 * noise(p * 0.9) + 0.03 * noise(p * float2(0.07, 0.6)); }
+// d < 0 is inside the sheet. Lays it over what is below, with a lit rim and the shadow it throws.
+float3 lay(float3 under, float3 sheet, float d, float unit, float lift) {
+    float shade = 1.0 - 0.42 * lift * (1.0 - smoothstep(0.0, 15.0 * unit * lift, d));
+    float3 c = under * mix(1.0, shade, step(0.0, d));
+    float inside = smoothstep(0.7 * unit, -0.7 * unit, d);
+    float rim = smoothstep(-2.4 * unit, -0.4 * unit, d);
+    return mix(c, mix(sheet, float3(1.0), rim * 0.38), inside);
+}
+half4 main(float2 p) {
+    float unit = resolution.x / 340.0;
+    float2 q = (p - resolution * 0.5) / unit;
+    float r = length(q);
+    float a = atan(q.y, q.x);
+    float d;
+    if (shape < 0.5) d = r - 138.0 - 13.0 * cos(a * 8.0 + time * 0.10) - 7.0 * bass * cos(a * 8.0 + time * 0.10);
+    else if (shape < 1.5) d = r - 142.0 - 9.0 * sin(a * 3.0 + time * 0.35) - 6.0 * sin(a * 2.0 - time * 0.27) - 5.0 * bass;
+    else if (shape < 2.5) d = (r - 134.0 - 15.0 * (2.0 * abs(fract(a * 14.0 / 6.28318 + time * 0.02) * 2.0 - 1.0) - 1.0) - 5.0 * bass) * 0.7;
+    else {
+        float2 e = abs(q) - 146.0;
+        d = max(e.x, e.y);
+        float along = e.x > e.y ? q.y : q.x;
+        float2 tooth_ = float2(fract(along / 18.25 + 0.5) - 0.5, max(e.x, e.y) / 18.25);
+        d = max(d, 5.6 - length(tooth_) * 18.25);
+    }
+    // White backing sheet, then the picture inside it, then a shadow on the table.
+    float back = smoothstep(0.8, -0.8, d);
+    float face = smoothstep(0.8, -0.8, d + 7.0);
+    float2 o = float2(0.0, 7.0);
+    float drop = (1.0 - smoothstep(-4.0, 11.0, d - 3.0 * step(0.0, q.y))) * 0.32;
+    float3 c = mix(float3(1.0, 0.99, 0.965) * tooth(p / unit), float3(content.eval(clamp(p, float2(0.5), resolution - 0.5)).rgb), face);
+    c *= mix(1.0, 0.86, smoothstep(-7.0 - 9.0, -7.0, d) * face * 0.6);
+    float alpha = max(back, drop);
+    return half4(half3(c * back), alpha);
+}
