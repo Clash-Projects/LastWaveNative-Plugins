@@ -1,0 +1,58 @@
+// A paper card drawn by hand: the ink line boils like an animated cel, with a hard shadow and dots in one corner.
+uniform float2 resolution;
+uniform float time;
+uniform float stock;
+uniform float dp;
+uniform float boil;
+uniform float line;
+uniform float film;
+float3 inkOf(float s) { return s < 0.5 ? float3(0.090, 0.075, 0.059) : s < 1.5 ? float3(0.945, 0.922, 0.859) : s < 2.5 ? float3(0.086, 0.082, 0.078) : float3(0.090, 0.063, 0.122); }
+float3 cardOf(float s) { return s < 0.5 ? float3(1.0, 0.980, 0.941) : s < 1.5 ? float3(0.129, 0.118, 0.102) : s < 2.5 ? float3(0.925, 0.914, 0.878) : float3(1.0, 0.992, 0.953); }
+float hash(float2 p) { return fract(sin(dot(p, float2(41.3, 289.1))) * 43758.5453); }
+float noise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + float2(1.0, 0.0)), f.x), mix(hash(i + float2(0.0, 1.0)), hash(i + float2(1.0, 1.0)), f.x), f.y);
+}
+float box(float2 p, float2 lo, float2 hi, float r) {
+    float2 h = (hi - lo) * 0.5;
+    float2 q = abs(p - (lo + hi) * 0.5) - h + r;
+    return min(max(q.x, q.y), 0.0) + length(max(q, float2(0.0))) - r;
+}
+half4 main(float2 at) {
+    float k = resolution.x / dp;
+    float2 p = at / k;
+    float2 size = resolution / k;
+    float frame = floor(time * 5.0) * boil;
+    float2 shake = float2(noise(p * 0.055 + frame * 7.3), noise(p * 0.055 + 40.0 + frame * 5.1)) - 0.5;
+    float2 fine = float2(noise(p * 0.21 + frame * 3.7), noise(p * 0.21 + 90.0 + frame * 4.3)) - 0.5;
+    float2 w = p + shake * 4.2 + fine * 1.1;
+    float2 lo = float2(3.5);
+    float2 hi = size - float2(8.5);
+    float r = (p.x < size.x * 0.5) == (p.y < size.y * 0.5) ? 17.0 : 9.0;
+    float d = box(w, lo, hi, r);
+    float shade = box(w - 5.0, lo, hi, r);
+    float aa = 0.7 / k + 0.25;
+    float3 ink = inkOf(stock);
+    float3 dark = stock > 0.5 && stock < 1.5 ? float3(0.0) : ink;
+    float a = 1.0 - smoothstep(-aa, aa, shade);
+    float3 col = dark;
+    float body = 1.0 - smoothstep(-aa, aa, d);
+    float3 fill = cardOf(stock);
+    float2 q = float2(p.x * 0.788 + p.y * 0.616, -p.x * 0.616 + p.y * 0.788) / 6.0;
+    float grow = smoothstep(0.45, 1.05, p.x / size.x * 0.6 + p.y / size.y * 0.5) * 0.42;
+    fill = mix(fill, ink, (1.0 - smoothstep(grow - 0.1, grow + 0.1, length(fract(q) - 0.5))) * step(0.03, grow) * 0.16);
+    if (film > 0.5) {
+        // A strip of film: sprocket holes run along both edges while the song plays.
+        fill = ink;
+        float hole = abs(fract((p.x + time * 16.0) / 13.0) - 0.5) * 13.0;
+        float y = min(p.y - lo.y, hi.y - p.y);
+        if (hole < 3.6 && y > 3.5 && y < 8.0) fill = cardOf(stock);
+    }
+    float stroke = smoothstep(-line - aa, -line + aa, d);
+    fill = mix(fill, ink, stroke);
+    col = mix(col, fill, body);
+    a = max(a, body);
+    return half4(half3(col * a), a);
+}

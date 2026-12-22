@@ -1,0 +1,42 @@
+// The comic page over full-screen art: a slanted paper panel with a thick ink gutter. wide 1 puts it on the right.
+uniform float2 resolution;
+uniform float time;
+uniform float stock;
+uniform float cut;
+uniform float slant;
+uniform float wide;
+float3 inkOf(float s) { return s < 0.5 ? float3(0.090, 0.075, 0.059) : s < 1.5 ? float3(0.945, 0.922, 0.859) : s < 2.5 ? float3(0.086, 0.082, 0.078) : float3(0.090, 0.063, 0.122); }
+float3 cardOf(float s) { return s < 0.5 ? float3(1.0, 0.980, 0.941) : s < 1.5 ? float3(0.129, 0.118, 0.102) : s < 2.5 ? float3(0.925, 0.914, 0.878) : float3(1.0, 0.992, 0.953); }
+float hash(float2 p) { return fract(sin(dot(p, float2(41.3, 289.1))) * 43758.5453); }
+float noise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + float2(1.0, 0.0)), f.x), mix(hash(i + float2(0.0, 1.0)), hash(i + float2(1.0, 1.0)), f.x), f.y);
+}
+half4 main(float2 p) {
+    float unit = min(resolution.x, resolution.y) / 400.0;
+    float2 u = p / resolution;
+    float along = wide > 0.5 ? u.y : u.x;
+    float across = wide > 0.5 ? p.x : p.y;
+    float span = wide > 0.5 ? resolution.x : resolution.y;
+    float shake = (noise(p / unit * 0.05 + floor(time * 5.0) * 4.7) - 0.5) * 5.0 * unit;
+    float d = across - span * (cut + slant * (0.5 - along)) + shake;
+    float3 ink = inkOf(stock);
+    float3 card = cardOf(stock);
+    // A band of speed lines above the gutter, then white, ink, paper.
+    if (d < -16.0 * unit) {
+        float tick = noise(float2((wide > 0.5 ? p.y : p.x) / unit * 0.16, floor(time * 5.0)));
+        float reach = 16.0 + 74.0 * tick * tick;
+        float on = step(-reach * unit, d) * step(0.45, tick) * step(0.42, fract((wide > 0.5 ? p.y : p.x) / unit / 9.0));
+        return half4(half3(float3(0.09, 0.075, 0.06) * on * 0.85), on * 0.85);
+    }
+    if (d < -11.0 * unit) return half4(half3(float3(0.09, 0.075, 0.06)), 1.0);
+    if (d < 0.0) return half4(1.0, 0.98, 0.94, 1.0);
+    if (d < 6.0 * unit) return half4(half3(float3(0.09, 0.075, 0.06)), 1.0);
+    float cell = 7.0 * unit;
+    float2 q = float2(p.x * 0.788 + p.y * 0.616, -p.x * 0.616 + p.y * 0.788) / cell;
+    float grow = (1.0 - smoothstep(0.0, 90.0 * unit, d)) * 0.5;
+    float dots = (1.0 - smoothstep(grow - 0.1, grow + 0.1, length(fract(q) - 0.5))) * step(0.03, grow);
+    return half4(half3(mix(card, ink, dots * 0.30)), 1.0);
+}
