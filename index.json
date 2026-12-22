@@ -1,5 +1,18 @@
 [
   {
+    "id": "misprint",
+    "name": "Misprint",
+    "author": "LastWave",
+    "version": "1.0",
+    "description": "A two-ink print shop. Covers and Canvas are screen-printed live, the second ink slips on every bass hit, and eight ink pairs recolour the whole app. Three players: The Press, Big Wheel and Billboard",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/misprint/preview.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/misprint-1.0-4953f62b3790.lwp",
+    "sha256": "4953f62b37907c89ede602a48a6a1b96ae6ae99af6d1db4e5775999a91c83ad8",
+    "size": 1752760,
+    "format": 1,
+    "code": false
+  },
+  {
     "id": "newspaper",
     "name": "The Daily Wave",
     "author": "LastWave",
