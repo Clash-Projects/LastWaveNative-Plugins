@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "sample-lissajous",
+  "name": "Lissajous",
+  "author": "LastWave",
+  "version": "1.0",
+  "description": "A looping curve whose shape is picked by each song and swells with the beat, drawn by the skin's own code",
+  "code": { "file": "code/lissajous.dex", "class": "com.lastwave.samples.LissajousSkin" },
+  "player": {
+    "background": { "type": "color", "color": "#05070D" },
+    "foreground": "#E6F7FF",
+    "accent": "#7FE0FF",
+    "elements": [
+      { "type": "surface", "x": 0.5, "y": 0.36, "width": 0.84, "text": "A curve drawn from the song" },
+      { "type": "text", "x": 0.5, "y": 0.66, "text": "{code.ratio}", "textSize": 13, "alpha": 0.6 },
+      { "type": "title", "x": 0.5, "y": 0.72 },
+      { "type": "seekbar", "x": 0.5, "y": 0.84 },
+      { "type": "controls", "x": 0.5, "y": 0.92 }
+    ]
+  }
+}

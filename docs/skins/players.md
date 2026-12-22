@@ -9,7 +9,7 @@ the id `main`.
 ```json
 "player": { "name": "Classic", "layout": ["artwork", "info", "seekbar", "controls"] },
 "players": [
-  { "id": "disc", "name": "Turntable", "artwork": { "shape": "circle", "spin": true },
+  { "id": "round", "name": "Round cover", "artwork": { "shape": "circle", "spin": true },
     "variants": [
       { "id": "dark", "name": "Dark", "patch": { "foreground": "#FFFFFF" } },
       { "id": "big", "name": "Big type", "patch": { "info": { "titleSize": 36 } }, "values": { "glow": true } }

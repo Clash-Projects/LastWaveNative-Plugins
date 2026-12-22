@@ -42,7 +42,7 @@ Numbers are clamped to the ranges below and unknown keys are ignored.
     "background": { "type": "gradient", "colors": ["#001100", "#000000"], "angle": 0 },
     "foreground": "#C8FFC8",
     "accent": "#39FF14",
-    "artwork": { "shape": "circle", "size": 0.8, "spin": true, "spinSeconds": 8, "frame": "img/vinyl.png" },
+    "artwork": { "shape": "circle", "size": 0.8, "spin": true, "spinSeconds": 20, "frame": "img/ring.png" },
     "info": { "align": "center", "titleSize": 26, "artistSize": 16, "font": "fonts/mono.ttf", "uppercase": true },
     "seekbar": "wavy",
     "controls": { "size": 80, "icons": { "play": "icons/play.png", "pause": "icons/pause.png" } },

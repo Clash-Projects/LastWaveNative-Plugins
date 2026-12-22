@@ -56,3 +56,14 @@ jobs:
             git commit -m "chore: update plugin index"
             git push
           fi
+
+      # Files no longer in the index (old versions, removed plugins) go once the new index is live.
+      - name: Remove unlisted .lwp files
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          keep=$(python3 -c "import json;print('\n'.join(e['download'].rsplit('/',1)[1] for e in json.load(open('index.json'))))")
+          for n in $(gh release view lwp --json assets --jq '.assets[].name'); do
+            grep -qxF "$n" <<<"$keep" || gh release delete-asset lwp "$n" --yes
+          done

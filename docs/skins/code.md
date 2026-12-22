@@ -2,7 +2,7 @@
 
 A skin can bring a small compiled program (a `.dex` file) that draws into a `surface`
 on a free-form player page and fills `{code.name}` tokens in its texts. Use it for things
-the manifest cannot say: a game of life that follows the beat, a clock face, a spectrum
+the manifest cannot say: a game of life that follows the beat, a curve drawn from the song, a spectrum
 drawn your own way.
 
 The code is off when a skin is imported. The user turns it on under the skin in
@@ -13,11 +13,11 @@ allow the new file. Deleting the skin forgets it. Needs Android 8.1 or newer.
 ## Manifest
 
 ```json
-"code": { "file": "code/clock.dex", "class": "com.example.ClockSkin" },
+"code": { "file": "code/lissajous.dex", "class": "com.example.LissajousSkin" },
 "player": {
   "elements": [
-    { "type": "surface", "x": 0.5, "y": 0.4, "width": 0.8, "text": "Analogue clock" },
-    { "type": "text", "x": 0.5, "y": 0.75, "text": "{code.mood}" }
+    { "type": "surface", "x": 0.5, "y": 0.4, "width": 0.8, "text": "A curve drawn from the song" },
+    { "type": "text", "x": 0.5, "y": 0.75, "text": "{code.ratio}" }
   ]
 }
 ```
@@ -105,44 +105,59 @@ after it leaves.
 
 ## Example
 
-`ClockSkin.java`:
+`LissajousSkin.java` (the `sample-lissajous` skin in this repository):
 
 ```java
 package com.example;
 
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
 import com.lastwave.skin.api.SkinCode;
 import com.lastwave.skin.api.SkinEvent;
 import com.lastwave.skin.api.SkinFrame;
 import com.lastwave.skin.api.SkinHost;
 
-public final class ClockSkin implements SkinCode {
+/** A Lissajous figure: its two frequencies come from the song, the beat makes it swell, and it turns slowly while playing. */
+public final class LissajousSkin implements SkinCode {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Path path = new Path();
     private SkinHost host;
-    private long durationMs = 1;
+    private int a = 3;
+    private int b = 2;
 
     @Override public void onStart(SkinHost host) {
         this.host = host;
-        paint.setStrokeWidth(host.width() / 40f);
-        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(Math.max(2f, host.width() / 160f));
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setColor(0xFF7FE0FF);
     }
 
     @Override public void onEvent(SkinEvent event) {
         if (event.type == SkinEvent.SONG) {
-            durationMs = Math.max(1, event.durationMs);
-            host.setText("mood", event.artist.isEmpty() ? "" : "with " + event.artist);
+            int h = (event.title + event.artist).hashCode();
+            a = 1 + Math.abs(h % 5);
+            b = 1 + Math.abs((h / 7) % 4);
+            if (a == b) b++;
+            host.setText("ratio", a + " : " + b);
         } else if (event.type == SkinEvent.TOUCH && event.tap) {
-            host.runAction(event.x < 0.5f ? "previous" : "next");
+            host.runAction("play");
         }
     }
 
     @Override public void onDraw(Canvas canvas, SkinFrame frame) {
         float cx = canvas.getWidth() / 2f, cy = canvas.getHeight() / 2f;
-        float r = Math.min(cx, cy) * (0.8f + 0.1f * frame.beat);
-        double angle = 2 * Math.PI * frame.positionMs / durationMs - Math.PI / 2;
-        paint.setColor(0xFFFFFFFF);
-        canvas.drawLine(cx, cy, cx + (float) Math.cos(angle) * r, cy + (float) Math.sin(angle) * r, paint);
+        float r = Math.min(cx, cy) * (0.78f + 0.14f * frame.beat);
+        double turn = frame.positionMs / 4000.0;
+        path.rewind();
+        for (int i = 0; i <= 720; i++) {
+            double t = i * Math.PI / 360.0;
+            float x = cx + (float) Math.sin(a * t + turn) * r;
+            float y = cy + (float) Math.sin(b * t) * r;
+            if (i == 0) path.moveTo(x, y); else path.lineTo(x, y);
+        }
+        canvas.drawPath(path, paint);
     }
 }
 ```
@@ -157,14 +172,14 @@ your source so `javac` can see them, but leave them out of the dex: LastWave sup
 ```sh
 SDK=$ANDROID_HOME
 javac --release 8 -cp "$SDK/platforms/android-34/android.jar" -d classes \
-  com/lastwave/skin/api/*.java com/example/ClockSkin.java
+  com/lastwave/skin/api/*.java com/example/LissajousSkin.java
 "$SDK/build-tools/34.0.0/d8" --release --min-api 27 \
   --lib "$SDK/platforms/android-34/android.jar" --classpath classes \
   --output out classes/com/example/*.class
-mkdir -p code && mv out/classes.dex code/clock.dex
+mkdir -p code && mv out/classes.dex code/lissajous.dex
 ```
 
-Zip `skin.json` and `code/clock.dex` together and import the zip. If the surface stays
+Zip `skin.json` and `code/lissajous.dex` together and import the zip. If the surface stays
 empty after you allowed the code, `adb logcat -s SkinCode` shows why it stopped.
 
 ## For whoever reviews this feature
