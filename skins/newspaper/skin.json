@@ -1,0 +1,2835 @@
+{
+ "format": 1,
+ "id": "newspaper",
+ "name": "The Daily Wave",
+ "author": "LastWave",
+ "version": "1.0",
+ "description": "Your music as a broadsheet: blackletter masthead, halftone photo, live lyrics in print, classifieds for a queue. Five editions, 34 settings",
+ "preview": "preview.png",
+ "theme": {
+  "colors": {
+   "background": "$paper",
+   "surface": "$paper",
+   "container": "$paper",
+   "ink": "$ink",
+   "muted": "$grey",
+   "accent": "$red",
+   "onAccent": "$paper",
+   "line": "$rule",
+   "error": "$red"
+  },
+  "corners": "square",
+  "outline": 1,
+  "font": "$appfont",
+  "glass": false,
+  "coverTint": false,
+  "motion": "$transition",
+  "motionFps": 12,
+  "detailLayout": "compact",
+  "dropdown": "outlined",
+  "screenShaders": [
+   {
+    "shader": {
+     "file": "shaders/newsprint.agsl",
+     "uniforms": {
+      "grain": "$grain",
+      "age": "$age",
+      "crease": 0
+     }
+    },
+    "when": "$grainapp"
+   }
+  ],
+  "coverShaders": [
+   {
+    "shader": {
+     "file": "$photo",
+     "uniforms": {
+      "dots": 46,
+      "inkR": "$inkr",
+      "inkG": "$inkg",
+      "inkB": "$inkb"
+     }
+    },
+    "when": "$halfapp"
+   }
+  ],
+  "sounds": {
+   "tap": "sounds/tap.wav",
+   "screen": "sounds/turn.wav",
+   "open": "sounds/open.wav",
+   "close": "sounds/turn.wav"
+  },
+  "soundVolume": "$volume",
+  "lyrics": {
+   "style": "custom",
+   "font": "$lyricfont",
+   "textSize": "$lyricsize",
+   "align": "start",
+   "anchor": 0.32,
+   "gap": 10,
+   "lines": 0,
+   "past": {
+    "color": "$grey",
+    "opacity": 0.45
+   },
+   "current": {
+    "color": "$ink",
+    "scale": 1
+   },
+   "next": {
+    "color": "$grey",
+    "opacity": 0.7
+   },
+   "unsung": "$grey",
+   "transition": 380,
+   "bounce": 0,
+   "fade": 0.12,
+   "subLineSize": 14,
+   "subLineColor": "$grey",
+   "word": {
+    "animation": {
+     "easing": "ease-out",
+     "keyframes": [
+      {
+       "scale": 1,
+       "y": 0,
+       "color": "$grey"
+      },
+      {
+       "at": 0.18,
+       "scale": 1.1,
+       "y": -2,
+       "color": "$ink"
+      },
+      {
+       "scale": 1,
+       "y": 0,
+       "color": "$ink"
+      }
+     ]
+    },
+    "past": {
+     "color": "$ink"
+    },
+    "upcoming": {
+     "opacity": 0.55
+    }
+   }
+  },
+  "queue": {
+   "style": "custom",
+   "title": "Classifieds",
+   "covers": true,
+   "coverSize": 44,
+   "coverCorner": 0,
+   "numbers": true,
+   "times": true,
+   "font": "fonts/OldStandard-Regular.ttf",
+   "textSize": 15,
+   "color": "$ink",
+   "muted": "$grey",
+   "current": "$red",
+   "gap": 4
+  }
+ },
+ "player": {
+  "id": "broadsheet",
+  "name": "Broadsheet",
+  "background": {
+   "type": "color",
+   "color": "$paper"
+  },
+  "backgroundShader": {
+   "file": "shaders/newsprint.agsl",
+   "uniforms": {
+    "grain": "$grain",
+    "age": "$age",
+    "crease": "$crease"
+   }
+  },
+  "foreground": "$ink",
+  "accent": "$red",
+  "artwork": {
+   "shape": "square",
+   "borderWidth": 1,
+   "borderColor": "$rule",
+   "shader": {
+    "file": "$photo",
+    "uniforms": {
+     "dots": "$dots",
+     "inkR": "$inkr",
+     "inkG": "$inkg",
+     "inkB": "$inkb"
+    }
+   }
+  },
+  "visualizer": {
+   "style": "dots",
+   "height": 28,
+   "color": "$red",
+   "thickness": 0.5
+  },
+  "animations": {
+   "press": {
+    "seconds": 0.5,
+    "easing": "ease-out",
+    "keyframes": [
+     {
+      "opacity": 0,
+      "scaleY": 0.6,
+      "blur": 6
+     },
+     {
+      "opacity": 1,
+      "scaleY": 1,
+      "blur": 0
+     }
+    ]
+   },
+   "headline": {
+    "seconds": 0.55,
+    "easing": "back-out",
+    "keyframes": [
+     {
+      "y": -14,
+      "opacity": 0
+     },
+     {
+      "y": 0,
+      "opacity": 1
+     }
+    ]
+   },
+   "slam": {
+    "seconds": 0.42,
+    "keyframes": [
+     {
+      "scale": 1.9,
+      "opacity": 0
+     },
+     {
+      "at": 0.55,
+      "scale": 0.94,
+      "opacity": 1
+     },
+     {
+      "scale": 1
+     }
+    ]
+   }
+  },
+  "menu": [
+   {
+    "title": "Read the full story",
+    "action": "sheet:article"
+   },
+   {
+    "title": "Open the classifieds",
+    "action": "queue"
+   },
+   {
+    "action": "lyrics_source"
+   }
+  ],
+  "pages": [
+   [
+    {
+     "type": "column",
+     "x": 0.5,
+     "y": 0.5,
+     "width": 0.92,
+     "height": 0.97,
+     "gap": 7,
+     "align": "center",
+     "children": [
+      {
+       "type": "row",
+       "width": 0.92,
+       "arrange": "between",
+       "align": "center",
+       "children": [
+        {
+         "type": "text",
+         "text": "CLOSE",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "spacing": 0.12,
+         "action": "collapse"
+        },
+        {
+         "type": "text",
+         "text": "LYRICS",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "spacing": 0.12,
+         "action": "lyrics"
+        },
+        {
+         "type": "text",
+         "text": "CLASSIFIEDS",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "spacing": 0.12,
+         "action": "queue"
+        },
+        {
+         "type": "text",
+         "text": "STORY",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "spacing": 0.12,
+         "action": "sheet:article"
+        },
+        {
+         "type": "text",
+         "text": "MORE",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "spacing": 0.12,
+         "menu": {
+          "items": [
+           "share",
+           "add_to_playlist",
+           "download",
+           "radio",
+           "sleep_timer",
+           "speed",
+           "equalizer",
+           "output",
+           "details"
+          ],
+          "layout": "grid",
+          "columns": 3,
+          "dim": 0.35,
+          "fill": "$paper",
+          "ink": "$ink",
+          "corner": 0,
+          "borderWidth": 1,
+          "borderColor": "$rule"
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "{$masthead}",
+       "textSize": "$mastsize",
+       "font": "$mastfont",
+       "width": 0.92,
+       "enter": {
+        "animation": "press"
+       }
+      },
+      {
+       "type": "column",
+       "width": 0.92,
+       "gap": 3,
+       "when": "$dateline",
+       "children": [
+        {
+         "type": "box",
+         "width": 0.92,
+         "height": 0.0022,
+         "color": "$rule"
+        },
+        {
+         "type": "row",
+         "width": 0.92,
+         "arrange": "between",
+         "align": "center",
+         "children": [
+          {
+           "type": "text",
+           "text": "No. {index} of {count}",
+           "textSize": 10,
+           "font": "fonts/SpecialElite-Regular.ttf",
+           "color": "$grey"
+          },
+          {
+           "type": "text",
+           "text": "{$motto}",
+           "textSize": 11,
+           "font": "fonts/OldStandard-Italic.ttf"
+          },
+          {
+           "type": "text",
+           "text": "{date}",
+           "textSize": 10,
+           "font": "fonts/SpecialElite-Regular.ttf",
+           "color": "$grey"
+          }
+         ]
+        },
+        {
+         "type": "box",
+         "width": 0.92,
+         "height": 0.0008,
+         "color": "$rule"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "{title}",
+       "textSize": "$head",
+       "font": "fonts/PlayfairDisplay.ttf",
+       "bold": true,
+       "width": 0.92,
+       "enter": {
+        "animation": "headline",
+        "eachSong": true
+       }
+      },
+      {
+       "type": "text",
+       "text": "{artist}, from the album {album}",
+       "textSize": 15,
+       "font": "fonts/OldStandard-Italic.ttf",
+       "width": 0.92,
+       "color": "$grey",
+       "enter": {
+        "animation": "fade",
+        "eachSong": true
+       }
+      },
+      {
+       "type": "text",
+       "text": "FILED IN {source} · {codec}",
+       "textSize": 10,
+       "font": "fonts/SpecialElite-Regular.ttf",
+       "color": "$grey",
+       "spacing": 0.08,
+       "when": "$tech"
+      },
+      {
+       "type": "box",
+       "width": 0.92,
+       "height": 0.0016,
+       "color": "$rule"
+      },
+      {
+       "type": "row",
+       "width": 0.92,
+       "gap": 12,
+       "align": "start",
+       "children": [
+        {
+         "type": "column",
+         "width": 0.5,
+         "gap": 4,
+         "children": [
+          {
+           "type": "artwork",
+           "width": 0.5
+          },
+          {
+           "type": "text",
+           "text": "Photograph: {album}",
+           "textSize": 10,
+           "font": "fonts/OldStandard-Italic.ttf",
+           "color": "$grey",
+           "width": 0.5,
+           "align": "start"
+          }
+         ]
+        },
+        {
+         "type": "column",
+         "weight": 1,
+         "gap": 4,
+         "children": [
+          {
+           "type": "text",
+           "text": "LIVE COVERAGE",
+           "textSize": 10,
+           "font": "fonts/SpecialElite-Regular.ttf",
+           "color": "$red",
+           "spacing": 0.12,
+           "align": "start",
+           "when": "$coverage"
+          },
+          {
+           "type": "lyrics",
+           "height": 0.25,
+           "when": [
+            "$coverage",
+            "lyrics"
+           ],
+           "lyrics": {
+            "style": "custom",
+            "font": "fonts/OldStandard-Regular.ttf",
+            "textSize": 14,
+            "align": "start",
+            "anchor": 0.25,
+            "gap": 4,
+            "past": {
+             "color": "$grey",
+             "opacity": 0.6
+            },
+            "current": {
+             "color": "$ink"
+            },
+            "next": {
+             "color": "$grey",
+             "opacity": 0.8
+            },
+            "unsung": "$grey",
+            "transition": 300,
+            "fade": 0.2,
+            "seek": false
+           }
+          },
+          {
+           "type": "text",
+           "text": "The artist could not be reached for comment.",
+           "textSize": 14,
+           "font": "fonts/OldStandard-Italic.ttf",
+           "color": "$grey",
+           "align": "start",
+           "when": [
+            "$coverage",
+            "!lyrics"
+           ]
+          },
+          {
+           "type": "text",
+           "text": "{line}",
+           "textSize": 13,
+           "font": "fonts/OldStandard-Regular.ttf",
+           "align": "start",
+           "when": "!$coverage"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "width": 0.92,
+       "height": 0.0016,
+       "color": "$rule"
+      },
+      {
+       "type": "text",
+       "text": "Continued on the next song: {nexttitle}, {nextartist}",
+       "textSize": 12,
+       "font": "fonts/OldStandard-Italic.ttf",
+       "width": 0.92,
+       "when": [
+        "$upnext",
+        "hasnext"
+       ]
+      },
+      {
+       "type": "spacer"
+      },
+      {
+       "type": "row",
+       "width": 0.92,
+       "gap": 10,
+       "align": "center",
+       "children": [
+        {
+         "type": "time",
+         "text": "{time}",
+         "textSize": 13,
+         "font": "fonts/SpecialElite-Regular.ttf"
+        },
+        {
+         "type": "progress",
+         "style": "line",
+         "seek": true,
+         "thickness": 2,
+         "track": "$grey",
+         "color": "$ink",
+         "weight": 1
+        },
+        {
+         "type": "time",
+         "text": "{duration}",
+         "textSize": 13,
+         "font": "fonts/SpecialElite-Regular.ttf"
+        }
+       ]
+      },
+      {
+       "type": "row",
+       "width": 0.92,
+       "arrange": "evenly",
+       "align": "center",
+       "children": [
+        {
+         "type": "button",
+         "action": "shuffle",
+         "size": 44
+        },
+        {
+         "type": "button",
+         "action": "previous",
+         "size": 52
+        },
+        {
+         "type": "button",
+         "action": "play",
+         "size": 72
+        },
+        {
+         "type": "button",
+         "action": "next",
+         "size": 52
+        },
+        {
+         "type": "button",
+         "action": "repeat",
+         "size": 44
+        }
+       ]
+      },
+      {
+       "type": "row",
+       "width": 0.92,
+       "arrange": "between",
+       "align": "center",
+       "children": [
+        {
+         "type": "text",
+         "text": "Clip this story",
+         "textSize": 14,
+         "font": "fonts/OldStandard-Italic.ttf",
+         "color": "$grey",
+         "action": "like",
+         "when": "!liked"
+        },
+        {
+         "type": "text",
+         "text": "Clipped and kept",
+         "textSize": 14,
+         "font": "fonts/OldStandard-Italic.ttf",
+         "color": "$red",
+         "action": "like",
+         "when": "liked"
+        },
+        {
+         "type": "text",
+         "text": "{clock}",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "color": "$grey"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "x": 0.31,
+     "y": 0.53,
+     "rotation": -13,
+     "padding": 6,
+     "color": "$paper",
+     "borderWidth": 3,
+     "borderColor": "$red",
+     "when": "$stamp",
+     "on": {
+      "like": "slam"
+     },
+     "states": [
+      {
+       "when": "!liked",
+       "opacity": 0,
+       "scale": 1.7,
+       "transition": {
+        "seconds": 0.15
+       }
+      },
+      {
+       "when": "liked",
+       "opacity": 0.92,
+       "scale": 1,
+       "transition": "spring"
+      }
+     ],
+     "children": [
+      {
+       "type": "text",
+       "text": "EDITOR'S PICK",
+       "textSize": 15,
+       "font": "fonts/PlayfairDisplay.ttf",
+       "bold": true,
+       "color": "$red",
+       "spacing": 0.14
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "type": "column",
+     "x": 0.5,
+     "y": 0.5,
+     "width": 0.92,
+     "height": 0.97,
+     "gap": 6,
+     "align": "center",
+     "children": [
+      {
+       "type": "row",
+       "width": 0.92,
+       "arrange": "between",
+       "align": "center",
+       "children": [
+        {
+         "type": "text",
+         "text": "CLOSE",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "spacing": 0.12,
+         "action": "collapse"
+        },
+        {
+         "type": "text",
+         "text": "LYRICS",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "spacing": 0.12,
+         "action": "lyrics"
+        },
+        {
+         "type": "text",
+         "text": "CLASSIFIEDS",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "spacing": 0.12,
+         "action": "queue"
+        },
+        {
+         "type": "text",
+         "text": "STORY",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "spacing": 0.12,
+         "action": "sheet:article"
+        },
+        {
+         "type": "text",
+         "text": "MORE",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "spacing": 0.12,
+         "menu": {
+          "items": [
+           "share",
+           "add_to_playlist",
+           "download",
+           "radio",
+           "sleep_timer",
+           "speed",
+           "equalizer",
+           "output",
+           "details"
+          ],
+          "layout": "grid",
+          "columns": 3,
+          "dim": 0.35,
+          "fill": "$paper",
+          "ink": "$ink",
+          "corner": 0,
+          "borderWidth": 1,
+          "borderColor": "$rule"
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "THE WORDS",
+       "textSize": 11,
+       "font": "fonts/SpecialElite-Regular.ttf",
+       "color": "$red",
+       "spacing": 0.2
+      },
+      {
+       "type": "text",
+       "text": "{title}",
+       "textSize": 22,
+       "font": "fonts/PlayfairDisplay.ttf",
+       "bold": true,
+       "width": 0.92
+      },
+      {
+       "type": "text",
+       "text": "as performed by {artist}",
+       "textSize": 13,
+       "font": "fonts/OldStandard-Italic.ttf",
+       "color": "$grey"
+      },
+      {
+       "type": "column",
+       "width": 0.92,
+       "gap": 2,
+       "children": [
+        {
+         "type": "box",
+         "width": 0.92,
+         "height": 0.0022,
+         "color": "$rule"
+        },
+        {
+         "type": "box",
+         "width": 0.92,
+         "height": 0.0008,
+         "color": "$rule"
+        }
+       ]
+      },
+      {
+       "type": "lyrics",
+       "width": 0.92,
+       "weight": 1,
+       "when": "lyrics"
+      },
+      {
+       "type": "column",
+       "width": 0.92,
+       "weight": 1,
+       "align": "center",
+       "arrange": "center",
+       "when": "!lyrics",
+       "children": [
+        {
+         "type": "text",
+         "text": "No words for this one.",
+         "textSize": 20,
+         "font": "fonts/PlayfairDisplay.ttf",
+         "color": "$grey"
+        },
+        {
+         "type": "text",
+         "text": "The press is waiting for a statement.",
+         "textSize": 13,
+         "font": "fonts/OldStandard-Italic.ttf",
+         "color": "$grey"
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "width": 0.92,
+       "height": 0.0016,
+       "color": "$rule"
+      },
+      {
+       "type": "row",
+       "width": 0.92,
+       "gap": 10,
+       "align": "center",
+       "children": [
+        {
+         "type": "time",
+         "text": "{time}",
+         "textSize": 13,
+         "font": "fonts/SpecialElite-Regular.ttf"
+        },
+        {
+         "type": "progress",
+         "style": "line",
+         "seek": true,
+         "thickness": 2,
+         "track": "$grey",
+         "color": "$ink",
+         "weight": 1
+        },
+        {
+         "type": "time",
+         "text": "{duration}",
+         "textSize": 13,
+         "font": "fonts/SpecialElite-Regular.ttf"
+        }
+       ]
+      },
+      {
+       "type": "row",
+       "width": 0.92,
+       "arrange": "evenly",
+       "align": "center",
+       "children": [
+        {
+         "type": "button",
+         "action": "shuffle",
+         "size": 44
+        },
+        {
+         "type": "button",
+         "action": "previous",
+         "size": 52
+        },
+        {
+         "type": "button",
+         "action": "play",
+         "size": 72
+        },
+        {
+         "type": "button",
+         "action": "next",
+         "size": 52
+        },
+        {
+         "type": "button",
+         "action": "repeat",
+         "size": 44
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   [
+    {
+     "type": "column",
+     "x": 0.5,
+     "y": 0.5,
+     "width": 0.92,
+     "height": 0.97,
+     "gap": 6,
+     "align": "center",
+     "children": [
+      {
+       "type": "row",
+       "width": 0.92,
+       "arrange": "between",
+       "align": "center",
+       "children": [
+        {
+         "type": "text",
+         "text": "CLOSE",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "spacing": 0.12,
+         "action": "collapse"
+        },
+        {
+         "type": "text",
+         "text": "LYRICS",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "spacing": 0.12,
+         "action": "lyrics"
+        },
+        {
+         "type": "text",
+         "text": "CLASSIFIEDS",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "spacing": 0.12,
+         "action": "queue"
+        },
+        {
+         "type": "text",
+         "text": "STORY",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "spacing": 0.12,
+         "action": "sheet:article"
+        },
+        {
+         "type": "text",
+         "text": "MORE",
+         "textSize": 12,
+         "font": "fonts/SpecialElite-Regular.ttf",
+         "spacing": 0.12,
+         "menu": {
+          "items": [
+           "share",
+           "add_to_playlist",
+           "download",
+           "radio",
+           "sleep_timer",
+           "speed",
+           "equalizer",
+           "output",
+           "details"
+          ],
+          "layout": "grid",
+          "columns": 3,
+          "dim": 0.35,
+          "fill": "$paper",
+          "ink": "$ink",
+          "corner": 0,
+          "borderWidth": 1,
+          "borderColor": "$rule"
+         }
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "CLASSIFIEDS",
+       "textSize": 30,
+       "font": "fonts/PlayfairDisplay.ttf",
+       "bold": true,
+       "spacing": 0.06
+      },
+      {
+       "type": "text",
+       "text": "Wanted: more songs. {queueleft} listings remain. Apply within.",
+       "textSize": 13,
+       "font": "fonts/OldStandard-Italic.ttf",
+       "color": "$grey",
+       "width": 0.92
+      },
+      {
+       "type": "column",
+       "width": 0.92,
+       "gap": 2,
+       "children": [
+        {
+         "type": "box",
+         "width": 0.92,
+         "height": 0.0022,
+         "color": "$rule"
+        },
+        {
+         "type": "box",
+         "width": 0.92,
+         "height": 0.0008,
+         "color": "$rule"
+        }
+       ]
+      },
+      {
+       "type": "row",
+       "width": 0.92,
+       "gap": 8,
+       "children": [
+        {
+         "type": "column",
+         "weight": 1,
+         "gap": 3,
+         "when": "hasnext",
+         "children": [
+          {
+           "type": "image",
+           "source": "next1",
+           "width": 0.28,
+           "image": "img/empty.png"
+          },
+          {
+           "type": "text",
+           "text": "{nexttitle}",
+           "textSize": 11,
+           "font": "fonts/OldStandard-Bold.ttf",
+           "align": "start",
+           "width": 0.28
+          }
+         ]
+        },
+        {
+         "type": "column",
+         "weight": 1,
+         "gap": 3,
+         "when": "hasnext",
+         "children": [
+          {
+           "type": "image",
+           "source": "next2",
+           "width": 0.28,
+           "image": "img/empty.png"
+          },
+          {
+           "type": "text",
+           "text": "{next2title}",
+           "textSize": 11,
+           "font": "fonts/OldStandard-Bold.ttf",
+           "align": "start",
+           "width": 0.28
+          }
+         ]
+        },
+        {
+         "type": "column",
+         "weight": 1,
+         "gap": 3,
+         "when": "hasnext",
+         "children": [
+          {
+           "type": "image",
+           "source": "next3",
+           "width": 0.28,
+           "image": "img/empty.png"
+          },
+          {
+           "type": "text",
+           "text": "{next3title}",
+           "textSize": 11,
+           "font": "fonts/OldStandard-Bold.ttf",
+           "align": "start",
+           "width": 0.28
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "width": 0.92,
+       "height": 0.0016,
+       "color": "$rule"
+      },
+      {
+       "type": "queue",
+       "width": 0.92,
+       "weight": 1
+      },
+      {
+       "type": "row",
+       "width": 0.92,
+       "arrange": "evenly",
+       "align": "center",
+       "children": [
+        {
+         "type": "button",
+         "action": "shuffle",
+         "size": 44
+        },
+        {
+         "type": "button",
+         "action": "previous",
+         "size": 52
+        },
+        {
+         "type": "button",
+         "action": "play",
+         "size": 72
+        },
+        {
+         "type": "button",
+         "action": "next",
+         "size": 52
+        },
+        {
+         "type": "button",
+         "action": "repeat",
+         "size": 44
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  ],
+  "variants": [
+   {
+    "id": "morning",
+    "name": "Morning edition",
+    "patch": {},
+    "values": {
+     "paper": "#F3EEE2",
+     "ink": "#161412",
+     "red": "#B3201B",
+     "grey": "#6B655C",
+     "rule": "#2A2724",
+     "inkr": 0.086,
+     "inkg": 0.078,
+     "inkb": 0.071
+    }
+   },
+   {
+    "id": "evening",
+    "name": "Late edition",
+    "patch": {},
+    "values": {
+     "paper": "#15140F",
+     "ink": "#EDE6D6",
+     "red": "#FF6E5E",
+     "grey": "#A49D8F",
+     "rule": "#CFC7B6",
+     "inkr": 0.93,
+     "inkg": 0.9,
+     "inkb": 0.84
+    }
+   },
+   {
+    "id": "archive",
+    "name": "Archive (sepia)",
+    "patch": {},
+    "values": {
+     "paper": "#E6D7B9",
+     "ink": "#3A2C1C",
+     "red": "#8C3A14",
+     "grey": "#7A6A52",
+     "rule": "#4A3A28",
+     "inkr": 0.227,
+     "inkg": 0.172,
+     "inkb": 0.11
+    }
+   },
+   {
+    "id": "salmon",
+    "name": "Financial pink",
+    "patch": {},
+    "values": {
+     "paper": "#F4DCCB",
+     "ink": "#1C1816",
+     "red": "#0B6B6B",
+     "grey": "#6E5F56",
+     "rule": "#2B2522",
+     "inkr": 0.11,
+     "inkg": 0.094,
+     "inkb": 0.086
+    }
+   },
+   {
+    "id": "custom",
+    "name": "Custom (your colours)",
+    "patch": {},
+    "values": {}
+   }
+  ]
+ },
+ "players": [
+  {
+   "id": "tabloid",
+   "name": "Tabloid",
+   "background": {
+    "type": "color",
+    "color": "$paper"
+   },
+   "backgroundShader": {
+    "file": "shaders/newsprint.agsl",
+    "uniforms": {
+     "grain": "$grain",
+     "age": "$age",
+     "crease": "$crease"
+    }
+   },
+   "foreground": "$ink",
+   "accent": "$red",
+   "artwork": {
+    "shape": "square",
+    "borderWidth": 1,
+    "borderColor": "$rule",
+    "shader": {
+     "file": "$photo",
+     "uniforms": {
+      "dots": "$dots",
+      "inkR": "$inkr",
+      "inkG": "$inkg",
+      "inkB": "$inkb"
+     }
+    }
+   },
+   "visualizer": {
+    "style": "dots",
+    "height": 28,
+    "color": "$red",
+    "thickness": 0.5
+   },
+   "animations": {
+    "press": {
+     "seconds": 0.5,
+     "easing": "ease-out",
+     "keyframes": [
+      {
+       "opacity": 0,
+       "scaleY": 0.6,
+       "blur": 6
+      },
+      {
+       "opacity": 1,
+       "scaleY": 1,
+       "blur": 0
+      }
+     ]
+    },
+    "headline": {
+     "seconds": 0.55,
+     "easing": "back-out",
+     "keyframes": [
+      {
+       "y": -14,
+       "opacity": 0
+      },
+      {
+       "y": 0,
+       "opacity": 1
+      }
+     ]
+    },
+    "slam": {
+     "seconds": 0.42,
+     "keyframes": [
+      {
+       "scale": 1.9,
+       "opacity": 0
+      },
+      {
+       "at": 0.55,
+       "scale": 0.94,
+       "opacity": 1
+      },
+      {
+       "scale": 1
+      }
+     ]
+    }
+   },
+   "menu": [
+    {
+     "title": "Read the full story",
+     "action": "sheet:article"
+    },
+    {
+     "title": "Open the classifieds",
+     "action": "queue"
+    },
+    {
+     "action": "lyrics_source"
+    }
+   ],
+   "pages": [
+    [
+     {
+      "type": "column",
+      "x": 0.5,
+      "y": 0.5,
+      "width": 0.94,
+      "height": 0.97,
+      "gap": 6,
+      "align": "center",
+      "children": [
+       {
+        "type": "row",
+        "width": 0.92,
+        "arrange": "between",
+        "align": "center",
+        "children": [
+         {
+          "type": "text",
+          "text": "CLOSE",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.12,
+          "action": "collapse"
+         },
+         {
+          "type": "text",
+          "text": "LYRICS",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.12,
+          "action": "lyrics"
+         },
+         {
+          "type": "text",
+          "text": "CLASSIFIEDS",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.12,
+          "action": "queue"
+         },
+         {
+          "type": "text",
+          "text": "STORY",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.12,
+          "action": "sheet:article"
+         },
+         {
+          "type": "text",
+          "text": "MORE",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.12,
+          "menu": {
+           "items": [
+            "share",
+            "add_to_playlist",
+            "download",
+            "radio",
+            "sleep_timer",
+            "speed",
+            "equalizer",
+            "output",
+            "details"
+           ],
+           "layout": "grid",
+           "columns": 3,
+           "dim": 0.35,
+           "fill": "$paper",
+           "ink": "$ink",
+           "corner": 0,
+           "borderWidth": 1,
+           "borderColor": "$rule"
+          }
+         }
+        ]
+       },
+       {
+        "type": "box",
+        "width": 0.94,
+        "padding": 8,
+        "color": "$red",
+        "children": [
+         {
+          "type": "text",
+          "text": "{$masthead}",
+          "textSize": "$mastsize",
+          "font": "$mastfont",
+          "color": "$paper",
+          "width": 0.9
+         }
+        ]
+       },
+       {
+        "type": "row",
+        "width": 0.94,
+        "arrange": "between",
+        "children": [
+         {
+          "type": "text",
+          "text": "EXCLUSIVE",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "color": "$red",
+          "spacing": 0.2
+         },
+         {
+          "type": "text",
+          "text": "{date}",
+          "textSize": 11,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "color": "$grey"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "{title}",
+        "textSize": "$tabloidhead",
+        "font": "fonts/PlayfairDisplay.ttf",
+        "bold": true,
+        "width": 0.94,
+        "spacing": -0.02,
+        "enter": {
+         "animation": "slam",
+         "eachSong": true
+        }
+       },
+       {
+        "type": "text",
+        "text": "{artist} tells all",
+        "textSize": 17,
+        "font": "fonts/OldStandard-Bold.ttf",
+        "width": 0.94,
+        "color": "$red"
+       },
+       {
+        "type": "artwork",
+        "width": 0.94
+       },
+       {
+        "type": "visualizer",
+        "width": 0.94,
+        "when": "$pressrun"
+       },
+       {
+        "type": "spacer"
+       },
+       {
+        "type": "row",
+        "width": 0.94,
+        "gap": 10,
+        "align": "center",
+        "children": [
+         {
+          "type": "time",
+          "text": "{time}",
+          "textSize": 13,
+          "font": "fonts/SpecialElite-Regular.ttf"
+         },
+         {
+          "type": "progress",
+          "style": "segments",
+          "steps": 40,
+          "seek": true,
+          "thickness": 6,
+          "track": "$grey",
+          "color": "$red",
+          "weight": 1
+         },
+         {
+          "type": "time",
+          "text": "-{left}",
+          "textSize": 13,
+          "font": "fonts/SpecialElite-Regular.ttf"
+         }
+        ]
+       },
+       {
+        "type": "row",
+        "width": 0.92,
+        "arrange": "evenly",
+        "align": "center",
+        "children": [
+         {
+          "type": "button",
+          "action": "shuffle",
+          "size": 44
+         },
+         {
+          "type": "button",
+          "action": "previous",
+          "size": 52
+         },
+         {
+          "type": "button",
+          "action": "play",
+          "size": 72
+         },
+         {
+          "type": "button",
+          "action": "next",
+          "size": 52
+         },
+         {
+          "type": "button",
+          "action": "repeat",
+          "size": 44
+         }
+        ]
+       },
+       {
+        "type": "row",
+        "width": 0.92,
+        "arrange": "between",
+        "align": "center",
+        "children": [
+         {
+          "type": "text",
+          "text": "Clip this story",
+          "textSize": 14,
+          "font": "fonts/OldStandard-Italic.ttf",
+          "color": "$grey",
+          "action": "like",
+          "when": "!liked"
+         },
+         {
+          "type": "text",
+          "text": "Clipped and kept",
+          "textSize": 14,
+          "font": "fonts/OldStandard-Italic.ttf",
+          "color": "$red",
+          "action": "like",
+          "when": "liked"
+         },
+         {
+          "type": "text",
+          "text": "{clock}",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "color": "$grey"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "box",
+      "x": 0.72,
+      "y": 0.47,
+      "rotation": 11,
+      "padding": 6,
+      "color": "$paper",
+      "borderWidth": 3,
+      "borderColor": "$red",
+      "when": "$stamp",
+      "on": {
+       "like": "slam"
+      },
+      "states": [
+       {
+        "when": "!liked",
+        "opacity": 0,
+        "scale": 1.7,
+        "transition": {
+         "seconds": 0.15
+        }
+       },
+       {
+        "when": "liked",
+        "opacity": 0.92,
+        "scale": 1,
+        "transition": "spring"
+       }
+      ],
+      "children": [
+       {
+        "type": "text",
+        "text": "EDITOR'S PICK",
+        "textSize": 15,
+        "font": "fonts/PlayfairDisplay.ttf",
+        "bold": true,
+        "color": "$red",
+        "spacing": 0.14
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "type": "column",
+      "x": 0.5,
+      "y": 0.5,
+      "width": 0.92,
+      "height": 0.97,
+      "gap": 6,
+      "align": "center",
+      "children": [
+       {
+        "type": "row",
+        "width": 0.92,
+        "arrange": "between",
+        "align": "center",
+        "children": [
+         {
+          "type": "text",
+          "text": "CLOSE",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.12,
+          "action": "collapse"
+         },
+         {
+          "type": "text",
+          "text": "LYRICS",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.12,
+          "action": "lyrics"
+         },
+         {
+          "type": "text",
+          "text": "CLASSIFIEDS",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.12,
+          "action": "queue"
+         },
+         {
+          "type": "text",
+          "text": "STORY",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.12,
+          "action": "sheet:article"
+         },
+         {
+          "type": "text",
+          "text": "MORE",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.12,
+          "menu": {
+           "items": [
+            "share",
+            "add_to_playlist",
+            "download",
+            "radio",
+            "sleep_timer",
+            "speed",
+            "equalizer",
+            "output",
+            "details"
+           ],
+           "layout": "grid",
+           "columns": 3,
+           "dim": 0.35,
+           "fill": "$paper",
+           "ink": "$ink",
+           "corner": 0,
+           "borderWidth": 1,
+           "borderColor": "$rule"
+          }
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "THE WORDS",
+        "textSize": 11,
+        "font": "fonts/SpecialElite-Regular.ttf",
+        "color": "$red",
+        "spacing": 0.2
+       },
+       {
+        "type": "text",
+        "text": "{title}",
+        "textSize": 22,
+        "font": "fonts/PlayfairDisplay.ttf",
+        "bold": true,
+        "width": 0.92
+       },
+       {
+        "type": "text",
+        "text": "as performed by {artist}",
+        "textSize": 13,
+        "font": "fonts/OldStandard-Italic.ttf",
+        "color": "$grey"
+       },
+       {
+        "type": "column",
+        "width": 0.92,
+        "gap": 2,
+        "children": [
+         {
+          "type": "box",
+          "width": 0.92,
+          "height": 0.0022,
+          "color": "$rule"
+         },
+         {
+          "type": "box",
+          "width": 0.92,
+          "height": 0.0008,
+          "color": "$rule"
+         }
+        ]
+       },
+       {
+        "type": "lyrics",
+        "width": 0.92,
+        "weight": 1,
+        "when": "lyrics"
+       },
+       {
+        "type": "column",
+        "width": 0.92,
+        "weight": 1,
+        "align": "center",
+        "arrange": "center",
+        "when": "!lyrics",
+        "children": [
+         {
+          "type": "text",
+          "text": "No words for this one.",
+          "textSize": 20,
+          "font": "fonts/PlayfairDisplay.ttf",
+          "color": "$grey"
+         },
+         {
+          "type": "text",
+          "text": "The press is waiting for a statement.",
+          "textSize": 13,
+          "font": "fonts/OldStandard-Italic.ttf",
+          "color": "$grey"
+         }
+        ]
+       },
+       {
+        "type": "box",
+        "width": 0.92,
+        "height": 0.0016,
+        "color": "$rule"
+       },
+       {
+        "type": "row",
+        "width": 0.92,
+        "gap": 10,
+        "align": "center",
+        "children": [
+         {
+          "type": "time",
+          "text": "{time}",
+          "textSize": 13,
+          "font": "fonts/SpecialElite-Regular.ttf"
+         },
+         {
+          "type": "progress",
+          "style": "line",
+          "seek": true,
+          "thickness": 2,
+          "track": "$grey",
+          "color": "$ink",
+          "weight": 1
+         },
+         {
+          "type": "time",
+          "text": "{duration}",
+          "textSize": 13,
+          "font": "fonts/SpecialElite-Regular.ttf"
+         }
+        ]
+       },
+       {
+        "type": "row",
+        "width": 0.92,
+        "arrange": "evenly",
+        "align": "center",
+        "children": [
+         {
+          "type": "button",
+          "action": "shuffle",
+          "size": 44
+         },
+         {
+          "type": "button",
+          "action": "previous",
+          "size": 52
+         },
+         {
+          "type": "button",
+          "action": "play",
+          "size": 72
+         },
+         {
+          "type": "button",
+          "action": "next",
+          "size": 52
+         },
+         {
+          "type": "button",
+          "action": "repeat",
+          "size": 44
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "type": "column",
+      "x": 0.5,
+      "y": 0.5,
+      "width": 0.92,
+      "height": 0.97,
+      "gap": 6,
+      "align": "center",
+      "children": [
+       {
+        "type": "row",
+        "width": 0.92,
+        "arrange": "between",
+        "align": "center",
+        "children": [
+         {
+          "type": "text",
+          "text": "CLOSE",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.12,
+          "action": "collapse"
+         },
+         {
+          "type": "text",
+          "text": "LYRICS",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.12,
+          "action": "lyrics"
+         },
+         {
+          "type": "text",
+          "text": "CLASSIFIEDS",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.12,
+          "action": "queue"
+         },
+         {
+          "type": "text",
+          "text": "STORY",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.12,
+          "action": "sheet:article"
+         },
+         {
+          "type": "text",
+          "text": "MORE",
+          "textSize": 12,
+          "font": "fonts/SpecialElite-Regular.ttf",
+          "spacing": 0.12,
+          "menu": {
+           "items": [
+            "share",
+            "add_to_playlist",
+            "download",
+            "radio",
+            "sleep_timer",
+            "speed",
+            "equalizer",
+            "output",
+            "details"
+           ],
+           "layout": "grid",
+           "columns": 3,
+           "dim": 0.35,
+           "fill": "$paper",
+           "ink": "$ink",
+           "corner": 0,
+           "borderWidth": 1,
+           "borderColor": "$rule"
+          }
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "CLASSIFIEDS",
+        "textSize": 30,
+        "font": "fonts/PlayfairDisplay.ttf",
+        "bold": true,
+        "spacing": 0.06
+       },
+       {
+        "type": "text",
+        "text": "Wanted: more songs. {queueleft} listings remain. Apply within.",
+        "textSize": 13,
+        "font": "fonts/OldStandard-Italic.ttf",
+        "color": "$grey",
+        "width": 0.92
+       },
+       {
+        "type": "column",
+        "width": 0.92,
+        "gap": 2,
+        "children": [
+         {
+          "type": "box",
+          "width": 0.92,
+          "height": 0.0022,
+          "color": "$rule"
+         },
+         {
+          "type": "box",
+          "width": 0.92,
+          "height": 0.0008,
+          "color": "$rule"
+         }
+        ]
+       },
+       {
+        "type": "row",
+        "width": 0.92,
+        "gap": 8,
+        "children": [
+         {
+          "type": "column",
+          "weight": 1,
+          "gap": 3,
+          "when": "hasnext",
+          "children": [
+           {
+            "type": "image",
+            "source": "next1",
+            "width": 0.28,
+            "image": "img/empty.png"
+           },
+           {
+            "type": "text",
+            "text": "{nexttitle}",
+            "textSize": 11,
+            "font": "fonts/OldStandard-Bold.ttf",
+            "align": "start",
+            "width": 0.28
+           }
+          ]
+         },
+         {
+          "type": "column",
+          "weight": 1,
+          "gap": 3,
+          "when": "hasnext",
+          "children": [
+           {
+            "type": "image",
+            "source": "next2",
+            "width": 0.28,
+            "image": "img/empty.png"
+           },
+           {
+            "type": "text",
+            "text": "{next2title}",
+            "textSize": 11,
+            "font": "fonts/OldStandard-Bold.ttf",
+            "align": "start",
+            "width": 0.28
+           }
+          ]
+         },
+         {
+          "type": "column",
+          "weight": 1,
+          "gap": 3,
+          "when": "hasnext",
+          "children": [
+           {
+            "type": "image",
+            "source": "next3",
+            "width": 0.28,
+            "image": "img/empty.png"
+           },
+           {
+            "type": "text",
+            "text": "{next3title}",
+            "textSize": 11,
+            "font": "fonts/OldStandard-Bold.ttf",
+            "align": "start",
+            "width": 0.28
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "box",
+        "width": 0.92,
+        "height": 0.0016,
+        "color": "$rule"
+       },
+       {
+        "type": "queue",
+        "width": 0.92,
+        "weight": 1
+       },
+       {
+        "type": "row",
+        "width": 0.92,
+        "arrange": "evenly",
+        "align": "center",
+        "children": [
+         {
+          "type": "button",
+          "action": "shuffle",
+          "size": 44
+         },
+         {
+          "type": "button",
+          "action": "previous",
+          "size": 52
+         },
+         {
+          "type": "button",
+          "action": "play",
+          "size": 72
+         },
+         {
+          "type": "button",
+          "action": "next",
+          "size": 52
+         },
+         {
+          "type": "button",
+          "action": "repeat",
+          "size": 44
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   ],
+   "variants": [
+    {
+     "id": "morning",
+     "name": "Morning edition",
+     "patch": {},
+     "values": {
+      "paper": "#F3EEE2",
+      "ink": "#161412",
+      "red": "#B3201B",
+      "grey": "#6B655C",
+      "rule": "#2A2724",
+      "inkr": 0.086,
+      "inkg": 0.078,
+      "inkb": 0.071
+     }
+    },
+    {
+     "id": "evening",
+     "name": "Late edition",
+     "patch": {},
+     "values": {
+      "paper": "#15140F",
+      "ink": "#EDE6D6",
+      "red": "#FF6E5E",
+      "grey": "#A49D8F",
+      "rule": "#CFC7B6",
+      "inkr": 0.93,
+      "inkg": 0.9,
+      "inkb": 0.84
+     }
+    },
+    {
+     "id": "archive",
+     "name": "Archive (sepia)",
+     "patch": {},
+     "values": {
+      "paper": "#E6D7B9",
+      "ink": "#3A2C1C",
+      "red": "#8C3A14",
+      "grey": "#7A6A52",
+      "rule": "#4A3A28",
+      "inkr": 0.227,
+      "inkg": 0.172,
+      "inkb": 0.11
+     }
+    },
+    {
+     "id": "salmon",
+     "name": "Financial pink",
+     "patch": {},
+     "values": {
+      "paper": "#F4DCCB",
+      "ink": "#1C1816",
+      "red": "#0B6B6B",
+      "grey": "#6E5F56",
+      "rule": "#2B2522",
+      "inkr": 0.11,
+      "inkg": 0.094,
+      "inkb": 0.086
+     }
+    },
+    {
+     "id": "custom",
+     "name": "Custom (your colours)",
+     "patch": {},
+     "values": {}
+    }
+   ]
+  }
+ ],
+ "miniPlayer": {
+  "height": 64,
+  "margin": 0,
+  "corner": 0,
+  "background": "$paper",
+  "foreground": "$ink",
+  "borderWidth": 1,
+  "borderColor": "$rule",
+  "artworkShape": "square",
+  "progress": false,
+  "blocks": [
+   {
+    "type": "row",
+    "x": 0.5,
+    "y": 0.5,
+    "width": 1,
+    "height": 1,
+    "padding": 8,
+    "gap": 10,
+    "align": "center",
+    "children": [
+     {
+      "type": "box",
+      "padding": 4,
+      "color": "$red",
+      "children": [
+       {
+        "type": "text",
+        "text": "EXTRA",
+        "textSize": 9,
+        "font": "fonts/SpecialElite-Regular.ttf",
+        "color": "$paper",
+        "spacing": 0.1
+       }
+      ]
+     },
+     {
+      "type": "column",
+      "weight": 1,
+      "children": [
+       {
+        "type": "text",
+        "text": "{title}",
+        "textSize": 15,
+        "font": "fonts/PlayfairDisplay.ttf",
+        "bold": true,
+        "align": "start"
+       },
+       {
+        "type": "text",
+        "text": "{artist}",
+        "textSize": 12,
+        "font": "fonts/OldStandard-Italic.ttf",
+        "color": "$grey",
+        "align": "start"
+       }
+      ]
+     },
+     {
+      "type": "button",
+      "action": "play",
+      "size": 44
+     }
+    ]
+   }
+  ]
+ },
+ "sheets": [
+  {
+   "id": "article",
+   "title": "The full story",
+   "look": "own",
+   "height": 0.6,
+   "corner": 0,
+   "dim": 0.45,
+   "background": {
+    "type": "color",
+    "color": "$paper"
+   },
+   "elements": [
+    {
+     "type": "column",
+     "x": 0.5,
+     "y": 0.5,
+     "width": 0.9,
+     "height": 0.92,
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "text": "THE FULL STORY",
+       "textSize": 11,
+       "font": "fonts/SpecialElite-Regular.ttf",
+       "color": "$red",
+       "spacing": 0.2,
+       "align": "start"
+      },
+      {
+       "type": "text",
+       "text": "{title}",
+       "textSize": 26,
+       "font": "fonts/PlayfairDisplay.ttf",
+       "bold": true,
+       "align": "start",
+       "width": 0.9
+      },
+      {
+       "type": "text",
+       "text": "{artist} · {album}",
+       "textSize": 14,
+       "font": "fonts/OldStandard-Italic.ttf",
+       "color": "$grey",
+       "align": "start",
+       "width": 0.9
+      },
+      {
+       "type": "box",
+       "width": 0.92,
+       "height": 0.0016,
+       "color": "$rule"
+      },
+      {
+       "type": "text",
+       "text": "Format: {codec}",
+       "textSize": 13,
+       "font": "fonts/SpecialElite-Regular.ttf",
+       "align": "start"
+      },
+      {
+       "type": "text",
+       "text": "Quality: {samplerate} kHz, {bitdepth}-bit, {bitrate} kbps",
+       "textSize": 13,
+       "font": "fonts/SpecialElite-Regular.ttf",
+       "align": "start",
+       "when": "lossless"
+      },
+      {
+       "type": "text",
+       "text": "Genre: {genres}",
+       "textSize": 13,
+       "font": "fonts/SpecialElite-Regular.ttf",
+       "align": "start",
+       "when": "genres"
+      },
+      {
+       "type": "text",
+       "text": "Read {time} of {duration} ({percent}%)",
+       "textSize": 13,
+       "font": "fonts/SpecialElite-Regular.ttf",
+       "align": "start"
+      },
+      {
+       "type": "text",
+       "text": "Filed {date}, {clock}",
+       "textSize": 13,
+       "font": "fonts/SpecialElite-Regular.ttf",
+       "align": "start",
+       "color": "$grey"
+      },
+      {
+       "type": "spacer"
+      },
+      {
+       "type": "row",
+       "width": 0.9,
+       "arrange": "evenly",
+       "children": [
+        {
+         "type": "button",
+         "action": "share"
+        },
+        {
+         "type": "button",
+         "action": "add_to_playlist"
+        },
+        {
+         "type": "button",
+         "action": "radio"
+        },
+        {
+         "type": "button",
+         "action": "artist"
+        },
+        {
+         "type": "button",
+         "action": "album"
+        },
+        {
+         "type": "button",
+         "action": "download"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "More from {artist} in the archive",
+       "textSize": 14,
+       "font": "fonts/OldStandard-Italic.ttf",
+       "color": "$red",
+       "action": "search:{artist}"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "navBar": {
+  "background": "$paper",
+  "borderWidth": 1,
+  "borderColor": "$rule",
+  "corner": 0,
+  "margin": 0,
+  "height": 60,
+  "labels": "always",
+  "ink": "$grey",
+  "active": "$ink",
+  "indicator": "line",
+  "indicatorColor": "$red",
+  "animations": {
+   "select": {
+    "seconds": 0.3,
+    "easing": "back-out",
+    "keyframes": [
+     {
+      "y": -4
+     },
+     {
+      "y": 0
+     }
+    ]
+   }
+  }
+ },
+ "sheet": {
+  "surface": "$paper",
+  "ink": "$ink",
+  "accent": "$red",
+  "corner": 0,
+  "borderWidth": 1,
+  "borderColor": "$rule",
+  "dim": 0.45,
+  "handleColor": "$ink"
+ },
+ "menu": {
+  "surface": "$paper",
+  "ink": "$ink",
+  "accent": "$red",
+  "corner": 0,
+  "borderWidth": 1,
+  "borderColor": "$rule"
+ },
+ "dialog": {
+  "surface": "$paper",
+  "ink": "$ink",
+  "accent": "$red",
+  "corner": 0,
+  "borderWidth": 1,
+  "borderColor": "$rule"
+ },
+ "startup": {
+  "lines": [
+   "STOP THE PRESSES.",
+   "Setting type for {$masthead}...",
+   "Hot off the press."
+  ],
+  "font": "fonts/SpecialElite-Regular.ttf",
+  "size": 15,
+  "background": "$paper",
+  "color": "$ink",
+  "cursor": true,
+  "letterMs": 24,
+  "seconds": 2.6
+ },
+ "looks": {
+  "menuBlur": false
+ },
+ "settings": [
+  {
+   "id": "masthead",
+   "type": "text",
+   "name": "Paper's name",
+   "group": "Masthead",
+   "default": "The Daily Wave"
+  },
+  {
+   "id": "motto",
+   "type": "text",
+   "name": "Motto",
+   "group": "Masthead",
+   "default": "Printed to the beat"
+  },
+  {
+   "id": "mastfont",
+   "type": "choice",
+   "name": "Masthead type",
+   "group": "Masthead",
+   "default": "fonts/UnifrakturMaguntia-Book.ttf",
+   "choices": [
+    {
+     "id": "fonts/UnifrakturMaguntia-Book.ttf",
+     "name": "Blackletter"
+    },
+    {
+     "id": "fonts/PlayfairDisplay.ttf",
+     "name": "Serif display"
+    },
+    {
+     "id": "fonts/SpecialElite-Regular.ttf",
+     "name": "Typewriter"
+    }
+   ]
+  },
+  {
+   "id": "mastsize",
+   "type": "slider",
+   "name": "Masthead size",
+   "group": "Masthead",
+   "min": 26,
+   "max": 64,
+   "step": 1,
+   "default": 44,
+   "unit": "sp"
+  },
+  {
+   "id": "dateline",
+   "type": "switch",
+   "name": "Dateline under the masthead",
+   "group": "Masthead",
+   "default": true
+  },
+  {
+   "id": "paper",
+   "type": "color",
+   "name": "Paper",
+   "group": "Custom edition",
+   "default": "#F3EEE2",
+   "description": "Used by the Custom edition (pick it in Player style)"
+  },
+  {
+   "id": "ink",
+   "type": "color",
+   "name": "Ink",
+   "group": "Custom edition",
+   "default": "#161412"
+  },
+  {
+   "id": "red",
+   "type": "color",
+   "name": "Spot colour",
+   "group": "Custom edition",
+   "default": "#B3201B",
+   "description": "Kickers, the stamp, the seek bar"
+  },
+  {
+   "id": "grey",
+   "type": "color",
+   "name": "Second ink",
+   "group": "Custom edition",
+   "default": "#6B655C",
+   "description": "Captions, bylines, unsung words"
+  },
+  {
+   "id": "rule",
+   "type": "color",
+   "name": "Rules and frames",
+   "group": "Custom edition",
+   "default": "#2A2724"
+  },
+  {
+   "id": "inkadv",
+   "type": "switch",
+   "name": "Set the photo ink by hand",
+   "group": "Custom edition",
+   "default": false
+  },
+  {
+   "id": "inkr",
+   "type": "slider",
+   "name": "Photo ink: red",
+   "group": "Custom edition",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0.086,
+   "when": "$inkadv"
+  },
+  {
+   "id": "inkg",
+   "type": "slider",
+   "name": "Photo ink: green",
+   "group": "Custom edition",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0.078,
+   "when": "$inkadv"
+  },
+  {
+   "id": "inkb",
+   "type": "slider",
+   "name": "Photo ink: blue",
+   "group": "Custom edition",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0.071,
+   "when": "$inkadv"
+  },
+  {
+   "id": "grain",
+   "type": "slider",
+   "name": "Paper grain",
+   "group": "Paper",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 55,
+   "unit": "%"
+  },
+  {
+   "id": "age",
+   "type": "slider",
+   "name": "Age",
+   "group": "Paper",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 15,
+   "unit": "%",
+   "description": "Yellows the page toward its edges"
+  },
+  {
+   "id": "crease",
+   "type": "slider",
+   "name": "Fold",
+   "group": "Paper",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 35,
+   "unit": "%"
+  },
+  {
+   "id": "grainapp",
+   "type": "switch",
+   "name": "Newsprint over the whole app",
+   "group": "Paper",
+   "default": false
+  },
+  {
+   "id": "photo",
+   "type": "choice",
+   "name": "Photo print",
+   "group": "Photo",
+   "default": "shaders/halftone.agsl",
+   "choices": [
+    {
+     "id": "shaders/halftone.agsl",
+     "name": "Halftone dots"
+    },
+    {
+     "id": "shaders/engraving.agsl",
+     "name": "Engraving"
+    },
+    {
+     "id": "colour",
+     "name": "Full colour"
+    }
+   ]
+  },
+  {
+   "id": "dots",
+   "type": "slider",
+   "name": "Screen fineness",
+   "group": "Photo",
+   "min": 24,
+   "max": 140,
+   "step": 2,
+   "default": 70,
+   "when": "$photo!=colour"
+  },
+  {
+   "id": "halfapp",
+   "type": "switch",
+   "name": "Print every cover in the app",
+   "group": "Photo",
+   "default": false,
+   "when": "$photo!=colour"
+  },
+  {
+   "id": "stamp",
+   "type": "switch",
+   "name": "Editor's pick stamp on liked songs",
+   "group": "Photo",
+   "default": true
+  },
+  {
+   "id": "head",
+   "type": "slider",
+   "name": "Headline size",
+   "group": "Type",
+   "min": 22,
+   "max": 60,
+   "step": 1,
+   "default": 36,
+   "unit": "sp"
+  },
+  {
+   "id": "tabloidhead",
+   "type": "slider",
+   "name": "Tabloid headline size",
+   "group": "Type",
+   "min": 32,
+   "max": 80,
+   "step": 1,
+   "default": 54,
+   "unit": "sp"
+  },
+  {
+   "id": "lyricfont",
+   "type": "choice",
+   "name": "Lyrics type",
+   "group": "Type",
+   "default": "fonts/OldStandard-Regular.ttf",
+   "choices": [
+    {
+     "id": "fonts/OldStandard-Regular.ttf",
+     "name": "Book serif"
+    },
+    {
+     "id": "fonts/PlayfairDisplay.ttf",
+     "name": "Display serif"
+    },
+    {
+     "id": "fonts/SpecialElite-Regular.ttf",
+     "name": "Typewriter"
+    }
+   ]
+  },
+  {
+   "id": "lyricsize",
+   "type": "slider",
+   "name": "Lyrics size",
+   "group": "Type",
+   "min": 16,
+   "max": 40,
+   "step": 1,
+   "default": 24,
+   "unit": "sp"
+  },
+  {
+   "id": "wordfx",
+   "type": "choice",
+   "name": "Sung words",
+   "group": "Type",
+   "default": "stamp",
+   "choices": [
+    {
+     "id": "plain",
+     "name": "Plain sweep",
+     "patch": {
+      "theme": {
+       "lyrics": {
+        "word": null
+       }
+      }
+     }
+    },
+    {
+     "id": "stamp",
+     "name": "Ink stamp"
+    },
+    {
+     "id": "typed",
+     "name": "Typed in",
+     "patch": {
+      "theme": {
+       "lyrics": {
+        "word": {
+         "animation": {
+          "easing": "linear",
+          "keyframes": [
+           {
+            "opacity": 0,
+            "x": -3,
+            "color": "$grey"
+           },
+           {
+            "at": 0.12,
+            "opacity": 1,
+            "x": 0,
+            "color": "$ink"
+           },
+           {
+            "opacity": 1,
+            "x": 0,
+            "color": "$ink"
+           }
+          ]
+         },
+         "upcoming": {
+          "opacity": 0.25
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "appfont",
+   "type": "choice",
+   "name": "Type across the app",
+   "group": "Type",
+   "default": "fonts/OldStandard-Regular.ttf",
+   "choices": [
+    {
+     "id": "fonts/OldStandard-Regular.ttf",
+     "name": "Book serif"
+    },
+    {
+     "id": "fonts/SpecialElite-Regular.ttf",
+     "name": "Typewriter"
+    },
+    {
+     "id": "system",
+     "name": "LastWave's own"
+    }
+   ]
+  },
+  {
+   "id": "transition",
+   "type": "choice",
+   "name": "Page changes",
+   "group": "Type",
+   "default": "fade",
+   "choices": [
+    {
+     "id": "fade",
+     "name": "Fade"
+    },
+    {
+     "id": "cut",
+     "name": "Hard cut"
+    },
+    {
+     "id": "flicker",
+     "name": "Press flicker"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "switch",
+   "name": "Live lyrics beside the photo",
+   "group": "Front page",
+   "default": true
+  },
+  {
+   "id": "upnext",
+   "type": "switch",
+   "name": "Continued on the next song",
+   "group": "Front page",
+   "default": true
+  },
+  {
+   "id": "tech",
+   "type": "switch",
+   "name": "Print the source and format",
+   "group": "Front page",
+   "default": true
+  },
+  {
+   "id": "pressrun",
+   "type": "switch",
+   "name": "Press-run dots on the tabloid",
+   "group": "Front page",
+   "default": true
+  },
+  {
+   "id": "volume",
+   "type": "slider",
+   "name": "Paper sounds volume",
+   "group": "Sound",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 0.45
+  }
+ ],
+ "options": [
+  {
+   "id": "sounds",
+   "name": "Paper sounds",
+   "off": {
+    "theme": {
+     "sounds": null
+    }
+   }
+  },
+  {
+   "id": "intro",
+   "name": "Press-room intro",
+   "off": {
+    "startup": null
+   }
+  },
+  {
+   "id": "wetink",
+   "name": "Wet ink on the sung words",
+   "on": {
+    "theme": {
+     "lyrics": {
+      "textShader": "shaders/wetink.agsl"
+     }
+    }
+   }
+  },
+  {
+   "id": "chrome",
+   "name": "Newsprint tabs, sheets and menus",
+   "off": {
+    "navBar": null,
+    "sheet": null,
+    "menu": null,
+    "dialog": null
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+uniform shader content;
+uniform float2 resolution;
+uniform float dots;
+uniform float inkR, inkG, inkB;
+
+// An engraved portrait: wavy horizontal lines, thicker where the cover is darker.
+half4 main(float2 p) {
+    float pitch = max(resolution.x / max(dots, 8.0), 2.0);
+    half3 rgb = content.eval(p).rgb;
+    float dark = 1.0 - dot(float3(rgb), float3(0.299, 0.587, 0.114));
+    float wave = sin(p.x / resolution.x * 18.0 + p.y / pitch * 0.3) * pitch * 0.18;
+    float d = abs(fract((p.y + wave) / pitch) - 0.5) * 2.0;
+    float width = clamp(dark * 1.1, 0.0, 1.0);
+    float aa = 1.5 / pitch;
+    float ink = 1.0 - smoothstep(width - aa, width + aa, d);
+    return half4(half3(inkR, inkG, inkB) * half(ink), half(ink));
+}

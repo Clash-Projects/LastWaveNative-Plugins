@@ -1,0 +1,13 @@
+uniform float2 resolution;
+uniform float word;
+layout(color) uniform half4 sung;
+
+float hash(float2 p) { return fract(sin(dot(p, float2(12.9898, 78.233))) * 43758.5453); }
+
+// Freshly printed words: the ink is full and glossy as a word is sung, and settles to a dry, slightly uneven press.
+half4 main(float2 p) {
+    float press = 0.86 + 0.14 * hash(floor(p / 1.5));
+    float wet = 1.0 - smoothstep(0.0, 1.0, word);
+    half3 ink = sung.rgb * half(mix(press, 0.78, wet));
+    return half4(ink, half(mix(press, 1.0, wet)));
+}

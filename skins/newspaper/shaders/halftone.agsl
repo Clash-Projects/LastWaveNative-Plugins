@@ -1,0 +1,19 @@
+uniform shader content;
+uniform float2 resolution;
+uniform float dots;              // dots across the photo
+uniform float inkR, inkG, inkB;  // the edition's ink, 0-1
+
+// A news photo: round ink dots on a 45 degree screen, larger where the cover is darker; the paper shows between them.
+half4 main(float2 p) {
+    float cell = max(resolution.x / max(dots, 8.0), 2.0);
+    float2x2 turn = float2x2(0.7071, 0.7071, -0.7071, 0.7071);
+    float2 q = (turn * p) / cell;
+    float2 mid = floor(q) + 0.5;
+    float2 src = clamp((mid * turn) * cell, float2(0.0), resolution - 1.0);
+    half3 rgb = content.eval(src).rgb;
+    float dark = 1.0 - dot(float3(rgb), float3(0.299, 0.587, 0.114));
+    float radius = sqrt(clamp(dark * 1.08, 0.0, 1.0)) * 0.71;
+    float aa = 1.2 / cell;
+    float ink = 1.0 - smoothstep(radius - aa, radius + aa, length(q - mid));
+    return half4(half3(inkR, inkG, inkB) * half(ink), half(ink));
+}

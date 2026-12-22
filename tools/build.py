@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FORMAT = 1
 # What LastWave keeps from a skin zip; anything else would be dropped on import anyway.
-KINDS = {"png", "jpg", "jpeg", "webp", "gif", "json", "ttf", "otf", "agsl", "ogg", "wav", "mp3", "mp4", "dex"}
+KINDS = {"png", "jpg", "jpeg", "webp", "gif", "json", "ttf", "otf", "agsl", "ogg", "wav", "mp3", "mp4", "dex", "txt"}  # txt: font licences ride along; the app skips them on import
 MAX_FILES = 300
 MAX_FILE = 24 * 1024 * 1024
 MAX_DEX = 8 * 1024 * 1024

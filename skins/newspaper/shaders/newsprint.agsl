@@ -1,0 +1,31 @@
+uniform shader content;
+uniform float2 resolution;
+uniform float grain;   // 0-100: fibres and speckle in the paper
+uniform float age;     // 0-100: yellowed, darker edges
+uniform float crease;  // 0-100: the fold across the middle
+
+float hash(float2 p) { return fract(sin(dot(p, float2(41.3, 289.1))) * 43758.5453); }
+
+float noise(float2 p) {
+    float2 i = floor(p), f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + float2(1, 0)), u.x), mix(hash(i + float2(0, 1)), hash(i + float2(1, 1)), u.x), u.y);
+}
+
+// Newsprint: fine speckle, long pulp fibres, a soft fold, and age that browns the edges.
+half4 main(float2 p) {
+    half4 c = content.eval(p);
+    float2 uv = p / resolution;
+    float g = grain / 100.0;
+    float speckle = hash(floor(p)) - 0.5;
+    float fibres = noise(float2(p.x * 0.012, p.y * 0.35)) * noise(float2(p.x * 0.3, p.y * 0.01));
+    float shade = 1.0 + g * (speckle * 0.09 - fibres * 0.10);
+    float t1 = (uv.y - 0.5) * 60.0;
+    float t2 = (uv.y - 0.503) * 40.0;
+    float fold = crease / 100.0 * (exp(-t1 * t1) * 0.10 - exp(-t2 * t2) * 0.04);
+    float a = age / 100.0;
+    float edge = smoothstep(0.35, 0.95, length((uv - 0.5) * float2(1.0, 0.8)) * 1.4);
+    half3 col = c.rgb * half(shade - fold);
+    col = mix(col, col * half3(0.93, 0.83, 0.62), half(a * (0.35 + 0.65 * edge)));
+    return half4(col, c.a);
+}
