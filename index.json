@@ -1,5 +1,18 @@
 [
   {
+    "id": "misprint",
+    "name": "Misprint",
+    "author": "LastWave",
+    "version": "1.0",
+    "description": "A two-ink print shop. Covers and Canvas are screen-printed live, the second ink slips on every bass hit, and eight ink pairs recolour the whole app. Three players: The Press, Big Wheel and Billboard",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/misprint/preview.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/misprint-1.0-4953f62b3790.lwp",
+    "sha256": "4953f62b37907c89ede602a48a6a1b96ae6ae99af6d1db4e5775999a91c83ad8",
+    "size": 1752760,
+    "format": 1,
+    "code": false
+  },
+  {
     "id": "newspaper",
     "name": "The Daily Wave",
     "author": "LastWave",
@@ -9,6 +22,19 @@
     "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/newspaper-1.0-2a3f3ac80626.lwp",
     "sha256": "2a3f3ac80626c3bab98e56c8997089bc04874f565cb97a61aeb0b9916a02f0e0",
     "size": 736022,
+    "format": 1,
+    "code": false
+  },
+  {
+    "id": "papercut",
+    "name": "Papercut",
+    "author": "LastWave",
+    "version": "1.0",
+    "description": "A living paper collage. Hills, suns and seaweed cut from the cover's own colours move with the music, and a paper boat sails through every song. Three players: Pop-Up Book, Scissors and Light Box",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/papercut/preview.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/papercut-1.0-d678bf100634.lwp",
+    "sha256": "d678bf100634d0ab7389eb175ccbf85dece3f9b010039c8376291e587e5f9a92",
+    "size": 1722364,
     "format": 1,
     "code": false
   },
@@ -106,12 +132,12 @@
     "id": "saturday-toon",
     "name": "Saturday Toon",
     "author": "LastWave, after pinakiroy695-boop",
-    "version": "1.0",
+    "version": "1.0.1",
     "description": "A hand-inked Saturday-morning cartoon: the Toon-O-Vision set with a film-leader countdown, a 45 RPM deck and a full-screen comic page. POW! bursts, a live ticker and four paper stocks",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/saturday-toon/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/saturday-toon-1.0-e6df36483f28.lwp",
-    "sha256": "e6df36483f28e4984915ddc7e39d7af15d78dd9abe29be25bffc4d4a4d895352",
-    "size": 2034107,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/saturday-toon-1.0.1-ddf4a823aab9.lwp",
+    "sha256": "ddf4a823aab98784743f3aa50dfa4936da7dae3bda5803438af89511f7d15437",
+    "size": 2034135,
     "format": 1,
     "code": false
   }
