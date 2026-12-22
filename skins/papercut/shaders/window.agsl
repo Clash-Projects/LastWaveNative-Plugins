@@ -1,0 +1,80 @@
+// A light box: sheet behind sheet of cut paper, with the moving picture glowing at the back.
+uniform shader content;
+uniform float2 resolution;
+uniform float time;
+uniform float bass;
+uniform float mid;
+uniform float treble;
+uniform float papern;
+uniform float an;
+uniform float bn;
+uniform float cn;
+uniform float dn;
+uniform float tint;
+uniform float dark;
+uniform float depth;
+uniform float fit;
+// Edition colours arrive as one number each, 0xRRGGBB.
+float3 rgb(float v) { return float3(floor(v / 65536.0), floor(mod(v, 65536.0) / 256.0), mod(v, 256.0)) / 255.0; }
+float hash(float2 p) { p = fract(p * float2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+float noise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + float2(1.0, 0.0)), f.x), mix(hash(i + float2(0.0, 1.0)), hash(i + float2(1.0, 1.0)), f.x), f.y);
+}
+// Paper tooth: a little fibre, a little grain.
+float tooth(float2 p) { return 0.965 + 0.045 * noise(p * 0.9) + 0.03 * noise(p * float2(0.07, 0.6)); }
+// d < 0 is inside the sheet. Lays it over what is below, with a lit rim and the shadow it throws.
+float3 lay(float3 under, float3 sheet, float d, float unit, float lift) {
+    float shade = 1.0 - 0.42 * lift * (1.0 - smoothstep(0.0, 15.0 * unit * lift, d));
+    float3 c = under * mix(1.0, shade, step(0.0, d));
+    float inside = smoothstep(0.7 * unit, -0.7 * unit, d);
+    float rim = smoothstep(-2.4 * unit, -0.4 * unit, d);
+    return mix(c, mix(sheet, float3(1.0), rim * 0.38), inside);
+}
+// One of the cover's own colours, made bright enough to be coloured paper.
+float3 pick(float2 u) {
+    float3 s = float3(0.0);
+    s += float3(content.eval(resolution * u).rgb);
+    s += float3(content.eval(resolution * (u + float2(0.07, 0.03))).rgb);
+    s += float3(content.eval(resolution * (u - float2(0.05, 0.04))).rgb);
+    return s / 3.0;
+}
+float3 dye(float3 cover, float3 own, float amount, float light) {
+    float g = dot(cover, float3(0.30, 0.59, 0.11));
+    float3 v = clamp(g + (cover - g) * 1.7, 0.0, 1.0);
+    float3 c = mix(own, mix(v, own, 0.18), amount);
+    float l = max(dot(c, float3(0.30, 0.59, 0.11)), 0.02);
+    return clamp(mix(c * (light / l), c + (light - l), 0.55), 0.0, 1.0);
+}
+half4 main(float2 p) {
+    float unit = min(resolution.x, resolution.y) / 400.0;
+    float2 q = p / unit;
+    float H = resolution.y / unit;
+    float W = resolution.x / unit;
+    float wide = step(H, W);
+    float2 mid_ = mix(float2(W * 0.5, H * (0.30 - 0.025 * fit)), float2(W * 0.27, H * 0.5), wide);
+    float2 half_ = mix(float2(W * 0.44, H * (0.195 - 0.025 * fit)), float2(W * 0.205, H * 0.38), wide);
+    float2 d0 = q - mid_;
+    float ang = atan(d0.y / half_.y, d0.x / half_.x);
+    float3 c = float3(content.eval(clamp(p, float2(0.5), resolution - 0.5)).rgb);
+    float k = 1.0 - 0.35 * dark;
+    float3 s1 = dye(pick(float2(0.50, 0.22)), rgb(bn), tint, 0.40 * k);
+    float3 s2 = dye(pick(float2(0.75, 0.40)), rgb(cn), tint, 0.52 * k);
+    float3 s3 = dye(pick(float2(0.25, 0.50)), rgb(an), tint, 0.64 * k);
+    float3 s4 = dye(pick(float2(0.60, 0.15)), rgb(dn), tint, 0.78 * k);
+    // Each opening is a rounded box with its own waves; the inner ones move most.
+    for (int i = 0; i < 5; i++) {
+        float n = float(i);
+        float grow = n * 13.0 * depth;
+        float push = i == 0 ? bass : i == 1 ? mid : i == 2 ? treble : bass * 0.3;
+        float wave = (7.0 - n) * sin(ang * (5.0 + n * 2.0) + time * (0.35 - n * 0.06) + n * 1.7) + push * 12.0 * sin(ang * (3.0 + n) - time * 0.8);
+        float2 b = half_ - 52.0 * depth + grow - 40.0;
+        float2 e = abs(d0) - b;
+        float box = length(max(e, 0.0)) + min(max(e.x, e.y), 0.0) - 40.0;
+        float3 s = i == 0 ? s1 : i == 1 ? s2 : i == 2 ? s3 : i == 3 ? s4 : rgb(papern);
+        c = lay(c, s, (wave * (i == 4 ? 0.45 : 1.0) - box) * unit * 0.9, unit, 1.1);
+    }
+    return half4(half3(c * mix(1.0, tooth(q), 0.8)), 1.0);
+}

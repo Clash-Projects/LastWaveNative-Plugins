@@ -1,0 +1,77 @@
+// The front sheet the controls sit on, cut as a wave, with a paper boat that sails across it as the song plays.
+uniform float2 resolution;
+uniform float time;
+uniform float bass;
+uniform float mid;
+uniform float progress;
+uniform float papern;
+uniform float an;
+uniform float bn;
+uniform float cn;
+uniform float boat;
+uniform float base;
+// Edition colours arrive as one number each, 0xRRGGBB.
+float3 rgb(float v) { return float3(floor(v / 65536.0), floor(mod(v, 65536.0) / 256.0), mod(v, 256.0)) / 255.0; }
+float hash(float2 p) { p = fract(p * float2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+float noise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + float2(1.0, 0.0)), f.x), mix(hash(i + float2(0.0, 1.0)), hash(i + float2(1.0, 1.0)), f.x), f.y);
+}
+// Paper tooth: a little fibre, a little grain.
+float tooth(float2 p) { return 0.965 + 0.045 * noise(p * 0.9) + 0.03 * noise(p * float2(0.07, 0.6)); }
+// d < 0 is inside the sheet. Lays it over what is below, with a lit rim and the shadow it throws.
+float3 lay(float3 under, float3 sheet, float d, float unit, float lift) {
+    float shade = 1.0 - 0.42 * lift * (1.0 - smoothstep(0.0, 15.0 * unit * lift, d));
+    float3 c = under * mix(1.0, shade, step(0.0, d));
+    float inside = smoothstep(0.7 * unit, -0.7 * unit, d);
+    float rim = smoothstep(-2.4 * unit, -0.4 * unit, d);
+    return mix(c, mix(sheet, float3(1.0), rim * 0.38), inside);
+}
+float wave(float x, float n) { return 9.0 * sin(x * 0.021 + time * (0.5 + n * 0.2) + n * 2.0) + (3.0 + 7.0 * mid) * sin(x * 0.047 - time * 0.9 + n); }
+float tri(float2 p, float2 a, float2 b, float2 c) {
+    float2 e0 = b - a; float2 e1 = c - b; float2 e2 = a - c;
+    float s = sign(e0.x * e2.y - e0.y * e2.x);
+    float d0 = s * ((p.x - a.x) * e0.y - (p.y - a.y) * e0.x) / length(e0);
+    float d1 = s * ((p.x - b.x) * e1.y - (p.y - b.y) * e1.x) / length(e1);
+    float d2 = s * ((p.x - c.x) * e2.y - (p.y - c.y) * e2.x) / length(e2);
+    return -min(min(d0, d1), d2);
+}
+half4 main(float2 p) {
+    float unit = base > 0.0 ? resolution.x / base : resolution.x / 400.0;
+    float2 q = p / unit;
+    float W = resolution.x / unit;
+    float top = 62.0;
+    float4 o = float4(0.0);
+    // Back wave, front wave: colour under paper.
+    float y1 = top - 13.0 - 5.0 * bass + wave(q.x + 60.0, 1.0);
+    float y2 = top + wave(q.x, 0.0);
+    float d1 = y1 - q.y;
+    float shade = (1.0 - smoothstep(0.0, 15.0, d1)) * 0.30;
+    o = float4(0.0, 0.0, 0.0, shade * step(0.0, d1));
+    float in1 = smoothstep(0.7, -0.7, d1);
+    float rim1 = smoothstep(-2.4, -0.4, d1) * 0.4;
+    o = mix(o, float4(mix(rgb(cn), float3(1.0), rim1), 1.0), in1);
+    if (boat > 0.5) {
+        float bx = 34.0 + (W - 68.0) * progress;
+        float by = top - 4.0 + wave(bx, 0.0);
+        float tilt = (wave(bx + 8.0, 0.0) - wave(bx - 8.0, 0.0)) / 16.0;
+        float2 b = q - float2(bx, by);
+        b = float2(b.x + b.y * tilt, b.y - b.x * tilt);
+        float hull = max(max(-b.y - 13.0, b.y - 8.0), abs(b.x) - 26.0 + (b.y + 13.0) * 0.7);
+        float sail = tri(b, float2(-1.0, -48.0), float2(-1.0, -15.0), float2(-19.0, -15.0));
+        float jib = tri(b, float2(2.0, -40.0), float2(18.0, -15.0), float2(2.0, -15.0));
+        float all = min(hull, min(sail, jib));
+        o = mix(o, float4(0.0, 0.0, 0.0, max(o.a, 0.30)) + float4(o.rgb * 0.7, 0.0), (1.0 - smoothstep(0.0, 6.0, all)) * step(0.0, all));
+        o = mix(o, float4(rgb(bn), 1.0), smoothstep(0.7, -0.7, sail));
+        o = mix(o, float4(float3(1.0, 0.985, 0.95), 1.0), smoothstep(0.7, -0.7, jib));
+        o = mix(o, float4(rgb(an) * (b.x > 0.0 ? 0.93 : 1.0), 1.0), smoothstep(0.7, -0.7, hull));
+    }
+    float d2 = y2 - q.y;
+    o = float4(o.rgb * (1.0 - 0.36 * (1.0 - smoothstep(0.0, 13.0, d2)) * step(0.0, d2)), o.a);
+    float in2 = smoothstep(0.7, -0.7, d2);
+    float3 sheet = rgb(papern) * tooth(q);
+    o = mix(o, float4(mix(sheet, float3(1.0), smoothstep(-2.4, -0.4, d2) * 0.35), 1.0), in2);
+    return half4(half3(o.rgb * o.a), o.a);
+}
