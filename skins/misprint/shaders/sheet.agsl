@@ -1,0 +1,52 @@
+// Printed paper. A sun of dots and a field of stripes in the second ink; loud 0 leaves only the paper and a few dots.
+uniform float2 resolution;
+uniform float time;
+uniform float bass;
+uniform float mid;
+uniform float paper;
+uniform float ink;
+uniform float spot;
+uniform float loud;
+// Edition colours arrive as one number each, 0xRRGGBB.
+float3 rgb(float v) { return float3(floor(v / 65536.0), floor(mod(v, 65536.0) / 256.0), mod(v, 256.0)) / 255.0; }
+float hash(float2 p) { p = fract(p * float2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+float noise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + float2(1.0, 0.0)), f.x), mix(hash(i + float2(0.0, 1.0)), hash(i + float2(1.0, 1.0)), f.x), f.y);
+}
+float2 turn(float2 p, float a) { float s = sin(a); float c = cos(a); return float2(p.x * c + p.y * s, p.y * c - p.x * s); }
+float screen(float2 p, float cell, float a) { return length(fract(turn(p, a) / cell) - 0.5); }
+// How much of a dot of this size is ink: grows to solid as the tone reaches 1.
+float dotInk(float d, float tone, float soft) { float r = sqrt(clamp(tone, 0.0, 1.0)) * 0.74; return smoothstep(r + soft, r - soft, d) * step(0.015, tone); }
+float3 press(float3 paper, float3 ink, float3 spot, float a, float b) {
+    float3 both = dot(paper, float3(0.333)) > 0.5 ? ink * mix(float3(1.0), spot, 0.45) : max(ink, spot);
+    return mix(mix(paper, spot, b * (1.0 - a)), mix(ink, both, b), a);
+}
+half4 main(float2 p) {
+    float3 P = rgb(paper);
+    float3 I = rgb(ink);
+    float3 S = rgb(spot);
+    float unit = min(resolution.x, resolution.y) / 400.0;
+    float grain = noise(p / unit * 1.4) * 0.6 + noise(p / unit * 0.25) * 0.4;
+    float b = 0.0;
+    float a = 0.0;
+    float2 slip = float2(2.5, 1.5) * unit * (1.0 + 3.0 * bass);
+    // The sun, top right, its dots shrinking towards the middle of the sheet.
+    float2 sun = float2(resolution.x * 0.98, resolution.y * 0.17);
+    float R = (215.0 + 26.0 * bass) * unit;
+    float d = length(p - slip - sun);
+    b = dotInk(screen(p - slip, 11.0 * unit, 0.45 + time * 0.01), (1.0 - smoothstep(0.0, R, d)) * 0.95, 0.07) * step(d, R);
+    // Waves of stripes, bottom left.
+    float2 q = float2(p.x, resolution.y - p.y) / unit;
+    float hill = 150.0 + 26.0 * sin(q.x * 0.018 + time * 0.22) + 34.0 * mid - q.x * 0.34;
+    float stripe = step(fract((q.y + 7.0 * sin(q.x * 0.018 + time * 0.22)) / 11.0), 0.34);
+    float onHill = step(q.y, hill);
+    a = onHill * stripe * 0.26;
+    b = max(b, onHill * step(hill - 9.0, q.y));
+    float3 c = press(P, I, S, a * loud, b * loud * (0.78 + 0.22 * grain));
+    float speck = step(0.985, noise(p / unit * 0.9 + 40.0)) * 0.25;
+    c = mix(c, I, speck * 0.6);
+    return half4(half3(c * (0.975 + 0.025 * grain)), 1.0);
+}
