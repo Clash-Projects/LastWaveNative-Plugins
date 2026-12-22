@@ -13,6 +13,19 @@
     "code": false
   },
   {
+    "id": "pixel-night",
+    "name": "Pixel Night",
+    "author": "LastWave",
+    "version": "1.0",
+    "description": "A night in an 8-bit town: covers play on a CRT television, lyrics in an RPG dialog box, progress as an XP bar. Three players: Living room, Drive-in and Pocket",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/pixel-night/preview.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/pixel-night-1.0-c687464c33dd.lwp",
+    "sha256": "c687464c33dd9df3fb8b4ebbd44e48fc3c742af5f5762de5c86f6c1e366c8cba",
+    "size": 176141,
+    "format": 1,
+    "code": false
+  },
+  {
     "id": "sample-blueprint",
     "name": "Blueprint",
     "author": "LastWave",
