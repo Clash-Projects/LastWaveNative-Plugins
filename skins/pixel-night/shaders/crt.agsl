@@ -1,0 +1,17 @@
+// The picture on the television: a slight bulge, split colour at the edges and a phosphor grain.
+uniform shader content;
+uniform float2 resolution;
+uniform float bend;
+
+half4 main(float2 p) {
+    float2 uv = p / resolution * 2.0 - 1.0;
+    uv *= 1.0 + bend * 0.05 * uv.yx * uv.yx;
+    float2 q = (uv + 1.0) * 0.5 * resolution;
+    if (max(abs(uv.x), abs(uv.y)) > 1.0) return half4(0.02, 0.024, 0.04, 1.0);
+    float split = resolution.x * 0.0022 * (0.4 + dot(uv, uv));
+    half4 mid = content.eval(q);
+    half3 c = half3(content.eval(q + float2(split, 0.0)).r, mid.g, content.eval(q - float2(split, 0.0)).b);
+    float stripe = mod(floor(p.x / max(1.0, floor(resolution.x / 360.0))), 3.0);
+    c *= half3(stripe < 0.5 ? 1.06 : 0.97, stripe > 0.5 && stripe < 1.5 ? 1.06 : 0.97, stripe > 1.5 ? 1.06 : 0.97);
+    return half4(saturate(c * 1.06), 1.0);
+}
