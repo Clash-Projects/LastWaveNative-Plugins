@@ -1,0 +1,16 @@
+uniform shader content;
+uniform float2 resolution;
+uniform float dotAlpha;
+
+half4 main(float2 p) {
+    half4 c = content.eval(p);
+    // Subtle neo-brutalist editorial dot-grid on warm paper
+    float spacing = 28.0;
+    float2 cell = mod(p, spacing) - spacing * 0.5;
+    float dist = length(cell);
+    float dot = 1.0 - smoothstep(1.4, 2.2, dist);
+    float lum = dot(c.rgb, half3(0.299, 0.587, 0.114));
+    half3 dotColor = lum > 0.5 ? half3(0.07, 0.07, 0.07) : half3(0.96, 0.89, 0.42);
+    half3 outRgb = mix(c.rgb, dotColor, half(dot * dotAlpha));
+    return half4(outRgb, c.a);
+}
