@@ -1,0 +1,49 @@
+// The stage behind the player: a sunburst that turns and swells with the bass, and halftone dots at the edges.
+uniform float2 resolution;
+uniform float time;
+uniform float bass;
+uniform float stock;
+uniform float rays;
+uniform float cx;
+uniform float cy;
+float3 inkOf(float s) { return s < 0.5 ? float3(0.090, 0.075, 0.059) : s < 1.5 ? float3(0.945, 0.922, 0.859) : s < 2.5 ? float3(0.086, 0.082, 0.078) : float3(0.090, 0.063, 0.122); }
+float3 cardOf(float s) { return s < 0.5 ? float3(1.0, 0.980, 0.941) : s < 1.5 ? float3(0.129, 0.118, 0.102) : s < 2.5 ? float3(0.925, 0.914, 0.878) : float3(1.0, 0.992, 0.953); }
+float hash(float2 p) { return fract(sin(dot(p, float2(41.3, 289.1))) * 43758.5453); }
+float noise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + float2(1.0, 0.0)), f.x), mix(hash(i + float2(0.0, 1.0)), hash(i + float2(1.0, 1.0)), f.x), f.y);
+}
+half4 main(float2 p) {
+    float unit = min(resolution.x, resolution.y);
+    float2 c = float2(resolution.x * cx, resolution.y * cy);
+    float2 d = (p - c) / unit;
+    float r = length(d);
+    float a = atan(d.y, d.x) + time * 0.07;
+    float wobble = (noise(d * 7.0 + floor(time * 6.0) * 3.1) - 0.5) * 0.10;
+    float wave = sin(a * 18.0 + wobble / max(r, 0.2));
+    float edge = 0.014 / max(r, 0.05) * 1.6;
+    float ray = smoothstep(-edge, edge, wave);
+    float reach = 0.62 + bass * 0.30;
+    float fade = 1.0 - smoothstep(reach * 0.55, reach + 0.55, r);
+    float3 col = inkOf(stock);
+    float alpha = ray * fade * (stock > 0.5 && stock < 1.5 ? 0.16 : 0.13) * rays;
+    if (stock > 2.5) {
+        // Sunday funnies: red, sky and white rays instead of ink ones.
+        float slot = mod(floor((a * 18.0 + wobble / max(r, 0.2)) / 6.28318), 3.0);
+        col = slot < 0.5 ? float3(0.91, 0.15, 0.17) : slot < 1.5 ? float3(0.12, 0.68, 0.90) : float3(1.0, 0.99, 0.95);
+        alpha = ray * fade * 0.82 * rays;
+    }
+    // Halftone: dots that grow towards the bottom corner.
+    float cell = unit / 46.0;
+    float2 q = float2(p.x * 0.788 + p.y * 0.616, -p.x * 0.616 + p.y * 0.788) / cell;
+    float size = smoothstep(0.55, 1.25, p.y / resolution.y + abs(d.x) * 0.25) * 0.55;
+    float dot0 = 1.0 - smoothstep(size - 0.08, size + 0.08, length(fract(q) - 0.5) + 0.02);
+    float dots = dot0 * step(0.05, size) * 0.13;
+    float grain = (hash(floor(p / 2.0) + floor(time * 8.0)) - 0.5) * 0.045;
+    float3 ink = inkOf(stock);
+    float total = alpha + dots * (1.0 - alpha) + abs(grain);
+    float3 mixed = (col * alpha + ink * dots * (1.0 - alpha) + (grain > 0.0 ? 1.0 : 0.0) * abs(grain)) / max(total, 0.001);
+    return half4(half3(mixed * total), total);
+}

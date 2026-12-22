@@ -1,0 +1,37 @@
+// The cover as a cartoon broadcast. mode 0 colour, 1 black and white, 2 printed comic dots.
+uniform shader content;
+uniform float2 resolution;
+uniform float time;
+uniform float mode;
+uniform float scan;
+half4 main(float2 p) {
+    float2 u = p / resolution;
+    float unit = resolution.x / 150.0;
+    // Gate weave: the film never sits quite still in the projector.
+    float gate = floor(time * 9.0);
+    float2 weave = float2(sin(gate * 12.9), cos(gate * 7.7)) * unit * 0.35;
+    float3 c = float3(content.eval(clamp(p + weave, float2(0.5), resolution - 0.5)).rgb);
+    float g = dot(c, float3(0.299, 0.587, 0.114));
+    if (mode > 1.5) {
+        float cell = resolution.x / 64.0;
+        float2 q = float2(p.x * 0.707 + p.y * 0.707, -p.x * 0.707 + p.y * 0.707) / cell;
+        float2 mid = (floor(q) + 0.5) * cell;
+        float2 back = float2(mid.x * 0.707 - mid.y * 0.707, mid.x * 0.707 + mid.y * 0.707);
+        float3 s = float3(content.eval(clamp(back, float2(0.5), resolution - 0.5)).rgb);
+        float l = dot(s, float3(0.299, 0.587, 0.114));
+        float3 flat0 = floor(pow(c, float3(0.8)) * 4.0 + 0.5) / 4.0;
+        flat0 = clamp(mix(float3(dot(flat0, float3(0.333))), flat0, 1.45), 0.0, 1.0);
+        float d = length(fract(q) - 0.5);
+        float radius = sqrt(1.0 - l) * 0.56;
+        float ink = 1.0 - smoothstep(radius - 0.12, radius + 0.12, d);
+        c = mix(flat0 * 0.85 + 0.15, float3(0.09, 0.075, 0.06), ink * 0.72);
+    } else if (mode > 0.5) {
+        g = smoothstep(0.03, 0.95, g);
+        c = float3(g) * float3(1.0, 0.975, 0.92);
+    }
+    float lines = 0.5 + 0.5 * sin(u.y * 400.0);
+    c *= 1.0 - scan * (0.14 * lines + 0.05 * step(0.985, fract(u.y * 0.7 - time * 0.12)));
+    float2 v = u * (1.0 - u);
+    c *= mix(1.0, clamp(pow(v.x * v.y * 18.0, 0.22), 0.0, 1.0), 0.55);
+    return half4(half3(c), 1.0);
+}
