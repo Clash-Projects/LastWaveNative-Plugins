@@ -1,0 +1,53 @@
+// Reprints a two-ink picture with its second plate wandering. The picture itself stands in below Android 13.
+uniform shader content;
+uniform float2 resolution;
+uniform float time;
+uniform float paper;
+uniform float ink;
+uniform float spot;
+// Edition colours arrive as one number each, 0xRRGGBB.
+float3 rgb(float v) { return float3(floor(v / 65536.0), floor(mod(v, 65536.0) / 256.0), mod(v, 256.0)) / 255.0; }
+float hash(float2 p) { p = fract(p * float2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+float noise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + float2(1.0, 0.0)), f.x), mix(hash(i + float2(0.0, 1.0)), hash(i + float2(1.0, 1.0)), f.x), f.y);
+}
+float2 turn(float2 p, float a) { float s = sin(a); float c = cos(a); return float2(p.x * c + p.y * s, p.y * c - p.x * s); }
+float screen(float2 p, float cell, float a) { return length(fract(turn(p, a) / cell) - 0.5); }
+// How much of a dot of this size is ink: grows to solid as the tone reaches 1.
+float dotInk(float d, float tone, float soft) { float r = sqrt(clamp(tone, 0.0, 1.0)) * 0.74; return smoothstep(r + soft, r - soft, d) * step(0.015, tone); }
+float3 press(float3 paper, float3 ink, float3 spot, float a, float b) {
+    float3 both = dot(paper, float3(0.333)) > 0.5 ? ink * mix(float3(1.0), spot, 0.45) : max(ink, spot);
+    return mix(mix(paper, spot, b * (1.0 - a)), mix(ink, both, b), a);
+}
+// Splits a colour into the two plates that come closest to it on this paper.
+float2 plates(float3 c, float3 paper, float3 ink, float3 spot) {
+    float3 v1 = ink - paper;
+    float3 v2 = spot - paper;
+    float3 t = c - paper;
+    float a11 = dot(v1, v1);
+    float a22 = dot(v2, v2);
+    float a12 = dot(v1, v2);
+    float b1 = dot(v1, t);
+    float b2 = dot(v2, t);
+    float det = max(a11 * a22 - a12 * a12, 0.001);
+    float a = (b1 * a22 - b2 * a12) / det;
+    float b = (b2 * a11 - b1 * a12) / det;
+    if (a < 0.0) { a = 0.0; b = b2 / a22; }
+    if (b < 0.0) { b = 0.0; a = b1 / a11; }
+    return clamp(float2(a, b), 0.0, 1.0);
+}
+float3 at(float2 p) { return float3(content.eval(clamp(p, float2(0.5), resolution - 0.5)).rgb); }
+half4 main(float2 p) {
+    float3 P = rgb(paper);
+    float3 I = rgb(ink);
+    float3 S = rgb(spot);
+    float unit = resolution.x / 400.0;
+    float2 off = float2(sin(time * 0.9) * 3.0 + 1.0, cos(time * 0.7) * 2.2) * unit;
+    float a = plates(at(p), P, I, S).x;
+    float b = plates(at(p - off), P, I, S).y;
+    float grain = noise(p / unit * 1.4);
+    return half4(half3(press(P, I, S, a, b * (0.86 + 0.14 * grain))), 1.0);
+}

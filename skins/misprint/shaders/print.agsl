@@ -1,0 +1,82 @@
+// The cover, printed. mode 0 two inks, 1 full-colour screen print, 2 untouched, 3 two inks without dots for small covers.
+uniform shader content;
+uniform float2 resolution;
+uniform float bass;
+uniform float paper;
+uniform float ink;
+uniform float spot;
+uniform float dots;
+uniform float slip;
+uniform float mode;
+// Edition colours arrive as one number each, 0xRRGGBB.
+float3 rgb(float v) { return float3(floor(v / 65536.0), floor(mod(v, 65536.0) / 256.0), mod(v, 256.0)) / 255.0; }
+float hash(float2 p) { p = fract(p * float2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+float noise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + float2(1.0, 0.0)), f.x), mix(hash(i + float2(0.0, 1.0)), hash(i + float2(1.0, 1.0)), f.x), f.y);
+}
+float2 turn(float2 p, float a) { float s = sin(a); float c = cos(a); return float2(p.x * c + p.y * s, p.y * c - p.x * s); }
+float screen(float2 p, float cell, float a) { return length(fract(turn(p, a) / cell) - 0.5); }
+// How much of a dot of this size is ink: grows to solid as the tone reaches 1.
+float dotInk(float d, float tone, float soft) { float r = sqrt(clamp(tone, 0.0, 1.0)) * 0.74; return smoothstep(r + soft, r - soft, d) * step(0.015, tone); }
+float3 press(float3 paper, float3 ink, float3 spot, float a, float b) {
+    float3 both = dot(paper, float3(0.333)) > 0.5 ? ink * mix(float3(1.0), spot, 0.45) : max(ink, spot);
+    return mix(mix(paper, spot, b * (1.0 - a)), mix(ink, both, b), a);
+}
+// Splits a colour into the two plates that come closest to it on this paper.
+float2 plates(float3 c, float3 paper, float3 ink, float3 spot) {
+    float3 v1 = ink - paper;
+    float3 v2 = spot - paper;
+    float3 t = c - paper;
+    float a11 = dot(v1, v1);
+    float a22 = dot(v2, v2);
+    float a12 = dot(v1, v2);
+    float b1 = dot(v1, t);
+    float b2 = dot(v2, t);
+    float det = max(a11 * a22 - a12 * a12, 0.001);
+    float a = (b1 * a22 - b2 * a12) / det;
+    float b = (b2 * a11 - b1 * a12) / det;
+    if (a < 0.0) { a = 0.0; b = b2 / a22; }
+    if (b < 0.0) { b = 0.0; a = b1 / a11; }
+    return clamp(float2(a, b), 0.0, 1.0);
+}
+float3 at(float2 p) { return float3(content.eval(clamp(p, float2(0.5), resolution - 0.5)).rgb); }
+half4 main(float2 p) {
+    float alpha = content.eval(clamp(p, float2(0.5), resolution - 0.5)).a;
+    if (mode > 1.5 && mode < 2.5) return content.eval(p);
+    float3 P = rgb(paper);
+    float3 I = rgb(ink);
+    float3 S = rgb(spot);
+    float cell = resolution.x / dots;
+    float unit = resolution.x / 340.0;
+    // The second plate never lands quite where the first did, and the bass knocks it further.
+    float2 off = float2(1.6, 1.1) * unit * slip * (1.0 + 3.2 * bass);
+    float grain = noise(p / unit * 1.7) * 0.5 + noise(p / unit * 0.35) * 0.5;
+    float3 c;
+    if (mode > 2.5) {
+        float2 k = plates(at(p), P, I, S);
+        c = press(P, I, S, smoothstep(0.04, 0.96, k.x), k.y * 0.95);
+    } else if (mode > 0.5) {
+        float3 a = at(p);
+        float3 b = at(p + off);
+        float3 cmy = 1.0 - float3(b.r, a.g, a.b);
+        float k = min(min(cmy.r, cmy.g), cmy.b) * 0.8;
+        cmy = cmy - k * 0.7;
+        c = float3(0.975, 0.955, 0.91);
+        c *= mix(float3(1.0), float3(0.0, 0.62, 0.86), dotInk(screen(p, cell, 0.26), cmy.r, 0.10));
+        c *= mix(float3(1.0), float3(0.93, 0.10, 0.48), dotInk(screen(p, cell, 1.31), cmy.g, 0.10));
+        c *= mix(float3(1.0), float3(1.0, 0.88, 0.05), dotInk(screen(p, cell, 0.0), cmy.b, 0.10));
+        c *= 1.0 - 0.88 * dotInk(screen(p, cell, 0.785), k, 0.10);
+        c = mix(c, a, 0.34);
+    } else {
+        float2 k1 = plates(at(p), P, I, S);
+        float2 k2 = plates(at(p - off), P, I, S);
+        // Deep tones flood solid, the rest is dots.
+        float a = max(dotInk(screen(p, cell, 0.785), smoothstep(0.05, 0.98, k1.x), 0.09), smoothstep(0.80, 0.92, k1.x));
+        float b = max(dotInk(screen(p - off, cell, 0.26), k2.y, 0.09), smoothstep(0.86, 0.97, k2.y));
+        c = press(P, I, S, a * (0.90 + 0.10 * grain), b * (0.84 + 0.16 * grain));
+    }
+    return half4(half3(c * alpha), alpha);
+}

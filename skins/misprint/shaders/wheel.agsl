@@ -1,0 +1,63 @@
+// A record made of printed rings: bass, mid and treble each push their own band of grooves.
+uniform float2 resolution;
+uniform float time;
+uniform float bass;
+uniform float mid;
+uniform float treble;
+uniform float paper;
+uniform float ink;
+uniform float spot;
+// Edition colours arrive as one number each, 0xRRGGBB.
+float3 rgb(float v) { return float3(floor(v / 65536.0), floor(mod(v, 65536.0) / 256.0), mod(v, 256.0)) / 255.0; }
+float hash(float2 p) { p = fract(p * float2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+float noise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + float2(1.0, 0.0)), f.x), mix(hash(i + float2(0.0, 1.0)), hash(i + float2(1.0, 1.0)), f.x), f.y);
+}
+float2 turn(float2 p, float a) { float s = sin(a); float c = cos(a); return float2(p.x * c + p.y * s, p.y * c - p.x * s); }
+float screen(float2 p, float cell, float a) { return length(fract(turn(p, a) / cell) - 0.5); }
+// How much of a dot of this size is ink: grows to solid as the tone reaches 1.
+float dotInk(float d, float tone, float soft) { float r = sqrt(clamp(tone, 0.0, 1.0)) * 0.74; return smoothstep(r + soft, r - soft, d) * step(0.015, tone); }
+float3 press(float3 paper, float3 ink, float3 spot, float a, float b) {
+    float3 both = dot(paper, float3(0.333)) > 0.5 ? ink * mix(float3(1.0), spot, 0.45) : max(ink, spot);
+    return mix(mix(paper, spot, b * (1.0 - a)), mix(ink, both, b), a);
+}
+half4 main(float2 p) {
+    float3 P = rgb(paper);
+    float3 I = rgb(ink);
+    float3 S = rgb(spot);
+    float R = min(resolution.x, resolution.y * 1.5) * 0.5;
+    float2 q = p - resolution * 0.5;
+    float px = R / 300.0;
+    float2 slip = float2(4.0, 5.0) * px * (1.0 + 2.2 * bass);
+    float r = length(q) / R;
+    float rs = length(q - slip) / R;
+    float ang = atan(q.y, q.x);
+    float edge = 1.4 / 300.0;
+    float disc = smoothstep(0.965 + edge, 0.965 - edge, r);
+    float under = smoothstep(0.965 + edge, 0.965 - edge, rs);
+    float3 c = S;
+    float alpha = under;
+    c = mix(c, I, disc);
+    alpha = max(alpha, disc);
+    // Grooves: paper-coloured lines that wobble with the sound.
+    float band = r < 0.62 ? bass : r < 0.80 ? mid : treble;
+    float petals = r < 0.62 ? 5.0 : r < 0.80 ? 9.0 : 16.0;
+    float wob = r + band * 0.022 * sin(ang * petals + time * 1.4);
+    float line = smoothstep(0.20, 0.10, abs(fract(wob * 25.0) - 0.5));
+    float gap = step(0.030, abs(r - 0.62)) * step(0.026, abs(r - 0.80));
+    c = mix(c, P, line * gap * disc * 0.55 * step(r, 0.93));
+    // A wedge of dots in the second ink turns with the record.
+    float a2 = mod(ang - time * 0.55, 3.14159) - 1.5708;
+    float wedge = 1.0 - smoothstep(0.10, 0.46, abs(a2));
+    float dots = dotInk(screen(q, 9.0 * px, 0.4), wedge * 0.9, 0.09);
+    c = mix(c, S, dots * disc * step(r, 0.95));
+    // Label ring.
+    float lab = smoothstep(0.505 + edge, 0.505 - edge, r);
+    c = mix(c, S, lab);
+    float grain = noise(p / px * 1.2);
+    c = mix(c, P, 0.07 * grain * alpha);
+    return half4(half3(c * alpha), alpha);
+}
