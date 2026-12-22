@@ -26,6 +26,19 @@
     "code": false
   },
   {
+    "id": "pop-cast",
+    "name": "Pop Cast",
+    "author": "LastWave",
+    "version": "1.0",
+    "description": "Neo-brutalist pop-art audio studio: thick ink borders, hard shadows, pastel Mint, Buttercup & Lavender cards, custom home deck and 3 player styles.",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/pop-cast/preview.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/pop-cast-1.0-a3ef4071d99f.lwp",
+    "sha256": "a3ef4071d99f8e704818438e49ef6c2cb7a9e1f8821db3e591121788489314c9",
+    "size": 701592,
+    "format": 1,
+    "code": false
+  },
+  {
     "id": "sample-blueprint",
     "name": "Blueprint",
     "author": "LastWave",
