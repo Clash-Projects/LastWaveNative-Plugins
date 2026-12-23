@@ -2,15 +2,74 @@
   "id": "stage",
   "name": "3D Stage",
   "author": "LastWave",
-  "version": "1.0",
-  "about": "Moves the music out of your head and in front of you, like two good speakers.",
+  "version": "2.0",
+  "about": "Takes the music out of your head and puts a band in front of you, in a room you choose. For headphones.",
+  "logo": {
+    "size": 48,
+    "background": ["#0B3B4F", "#12A594"],
+    "shapes": [
+      {"path": "M7 37 L15 24 H33 L41 37 Z", "fill": "#0A2C3B"},
+      {"path": "M7 37 L15 24 H33 L41 37 Z", "stroke": "#8CF0DC", "width": 2},
+      {"path": "M24 24 V37", "stroke": "#2C7F7C", "width": 1.5},
+      {"path": "M19.5 24 L15.6 37 M28.5 24 L32.4 37", "stroke": "#2C7F7C", "width": 1.5},
+      {"path": "M19.8 19 a4.2 4.2 0 1 0 8.4 0 a4.2 4.2 0 1 0 -8.4 0 Z", "fill": "#FFFFFF"},
+      {"path": "M9.8 21 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 Z", "fill": "#FFC857"},
+      {"path": "M31.8 21 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 Z", "fill": "#FF7A6B"},
+      {"path": "M16 10 a11 11 0 0 1 16 0 M19.5 13.5 a6.2 6.2 0 0 1 9 0", "stroke": "#FFFFFF", "width": 2}
+    ]
+  },
   "controls": [
-    { "id": "width", "label": "Width", "min": 40, "max": 170, "default": 100, "unit": "°" },
-    { "id": "distance", "label": "Distance", "min": 1, "max": 3, "default": 1.2 },
-    { "id": "room", "label": "Room", "min": 0, "max": 0.5, "default": 0.12 }
+    {"id": "venue", "label": "Place", "type": "choice", "options": ["Studio", "Living room", "Club", "Concert hall", "Cathedral"], "default": "Living room"},
+    {"id": "room", "label": "Room", "min": 0, "max": 2, "default": 1},
+    {"id": "width", "label": "Width", "min": 30, "max": 170, "default": 105, "unit": "°"},
+    {"id": "near", "label": "Singer's distance", "min": 0.6, "max": 4, "default": 1, "unit": "m", "scale": "log", "group": "Band"},
+    {"id": "far", "label": "Band's distance", "min": 0.8, "max": 6, "default": 1.4, "unit": "m", "scale": "log", "group": "Band"},
+    {"id": "height", "label": "Band's height", "min": -30, "max": 60, "default": 8, "unit": "°", "group": "Band"},
+    {"id": "turn", "label": "Turn the stage", "min": -90, "max": 90, "default": 0, "unit": "°", "group": "Band"},
+    {"id": "sway", "label": "Head movement", "min": 0, "max": 1, "default": 0.25, "group": "Band", "about": "Tiny, slow turns, the way a real head never quite keeps still. It makes the picture more solid."},
+    {"id": "scale", "label": "Room size", "min": 0.5, "max": 1.5, "default": 1, "group": "Room"},
+    {"id": "early", "label": "First echoes", "min": 0, "max": 1, "default": 0.35, "group": "Room"},
+    {"id": "surround", "label": "Sound from behind", "min": 0, "max": 1, "default": 0.25, "group": "Room"},
+    {"id": "bright", "label": "Bright walls", "min": 1500, "max": 12000, "default": 5200, "unit": "Hz", "scale": "log", "group": "Room"},
+    {"id": "presence", "label": "Voice", "min": -6, "max": 8, "default": 1.5, "unit": "dB", "group": "Tone"},
+    {"id": "body", "label": "Bass", "min": -6, "max": 8, "default": 1.5, "unit": "dB", "group": "Tone"},
+    {"id": "punch", "label": "Drums", "min": -8, "max": 10, "default": 2, "unit": "dB", "group": "Tone"}
+  ],
+  "presets": [
+    {"name": "Front row", "values": {"near": 0.8, "far": 1.1, "width": 130, "presence": 2.5, "punch": 4}},
+    {"name": "Sweet spot", "values": {}},
+    {"name": "Intimate studio", "values": {"venue": "Studio", "near": 0.7, "far": 1, "width": 80, "room": 0.7, "surround": 0.1}},
+    {"name": "Sweaty club", "values": {"venue": "Club", "body": 5, "punch": 5, "room": 1.3, "surround": 0.45, "bright": 3500}},
+    {"name": "Back of the hall", "values": {"venue": "Concert hall", "near": 2.4, "far": 3, "width": 70, "room": 1.6, "surround": 0.5}},
+    {"name": "Cathedral", "values": {"venue": "Cathedral", "near": 1.6, "far": 2.4, "room": 1.2, "early": 0.2}}
+  ],
+  "movers": [
+    {"id": "size", "type": "math", "x": {"pick": "$venue", "values": [0.3, 0.55, 0.85, 1.3, 1.35]}, "y": "$scale"},
+    {"id": "decay", "type": "math", "x": {"pick": "$venue", "values": [0.3, 0.55, 0.95, 2.3, 6]}, "y": "$scale"},
+    {"id": "wet", "type": "math", "x": {"pick": "$venue", "values": [0.14, 0.22, 0.28, 0.4, 0.5]}, "y": "$room"},
+    {"id": "wobble", "type": "drift", "rate": 0.22},
+    {"id": "face", "type": "formula", "a": "$turn", "b": {"from": 0, "to": 1, "by": "wobble"}, "c": "$sway", "formula": "a + (b - 0.5) * c * 24"}
   ],
   "blocks": [
-    { "type": "space", "spread": "$width", "distance": "$distance" },
-    { "type": "reverb", "space": "room", "amount": "$room" }
+    {"id": "drums", "type": "punch", "in": "song", "attack": "$punch"},
+    {"id": "bass", "type": "filter", "in": "drums", "shape": "lowpass", "freq": 110},
+    {"id": "rest", "type": "mix", "in": "drums", "with": "bass", "withLevel": -1},
+    {"id": "middle", "type": "width", "in": "rest", "centre": 1, "sides": 0},
+    {"id": "voice", "type": "filter", "in": "middle", "shape": "peak", "freq": 2900, "q": 0.8, "gain": "$presence"},
+    {"id": "front", "type": "space", "in": "voice", "around": {"from": 0, "to": 1, "by": "face"}, "up": 2, "distance": "$near", "spread": 0},
+    {"id": "edges", "type": "width", "in": "rest", "centre": 0, "sides": 1.25},
+    {"id": "band", "type": "space", "in": "edges", "around": {"from": 0, "to": 1, "by": "face"}, "up": "$height", "distance": "$far", "spread": "$width"},
+    {"id": "late", "type": "delay", "in": "rest", "time": 17, "offset": 6, "feedback": 0, "damping": 4200, "cross": 0},
+    {"id": "behind", "type": "space", "in": "late", "around": {"from": 180, "to": 181, "by": "face"}, "up": 15, "distance": 1.6, "spread": 120},
+    {"id": "ahead", "type": "mix", "in": "front", "with": "band"},
+    {"id": "around", "type": "mix", "in": "ahead", "with": "behind", "withLevel": "$surround"},
+    {"id": "echoes", "type": "delay", "in": "around", "time": 11, "offset": 4, "feedback": 0.32, "damping": "$bright", "cross": 1},
+    {"id": "echoesThin", "type": "filter", "in": "echoes", "shape": "highpass", "freq": 280},
+    {"id": "hall", "type": "ambience", "in": "around", "size": {"from": 0, "to": 1, "by": "size"}, "decay": {"from": 0, "to": 1, "by": "decay"}, "predelay": {"pick": "$venue", "values": [4, 9, 14, 28, 45]}, "damping": "$bright", "lowcut": 170, "motion": 0.25, "width": 1},
+    {"id": "lively", "type": "mix", "in": "around", "with": "echoesThin", "withLevel": {"from": 0, "to": 0.55, "by": "$early"}},
+    {"id": "inRoom", "type": "mix", "in": "lively", "with": "hall", "withLevel": {"from": 0, "to": 1, "by": "wet"}},
+    {"id": "bassTone", "type": "filter", "in": "bass", "shape": "lowshelf", "freq": 90, "gain": "$body"},
+    {"id": "whole", "type": "mix", "in": "inRoom", "with": "bassTone"},
+    {"id": "glue", "type": "compressor", "in": "whole", "threshold": -14, "ratio": 1.7, "attack": 30, "release": 240, "knee": 10, "makeup": 1.5}
   ]
 }

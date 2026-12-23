@@ -32,6 +32,8 @@ ID = re.compile(r"^[a-z0-9][a-z0-9._-]{0,47}$")
 VERSION = re.compile(r"^\d+(\.\d+){0,3}$")
 SOUND_ID = re.compile(r"^[a-z][a-z0-9_-]{0,31}$")
 MAX_SOUND = 256 * 1024
+# The list carries every logo, and the app reads 512 KB of list at most.
+MAX_LOGO = 4 * 1024
 CODE_CLASS = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)+$")
 STAMP = (1980, 1, 1, 0, 0, 0)
 
@@ -195,6 +197,9 @@ def build_sound(folder: Path, out_dir: Path, base_url: str):
         raise PluginError(f"format {manifest['format']} is newer than this repository builds ({FORMAT})")
     if not any(manifest.get(part) for part in ("blocks", "crossfade", "automix")):
         raise PluginError("it needs blocks, crossfade or automix")
+    logo = manifest.get("logo")
+    if logo is not None and (not isinstance(logo, dict) or len(json.dumps(logo)) > MAX_LOGO):
+        raise PluginError(f"logo must be an object of {MAX_LOGO} bytes at most")
     digest = hashlib.sha256(data).hexdigest()
     name = f"sound-{sound_id}-{manifest['version']}-{digest[:12]}.json"
     (out_dir / name).write_bytes(data)
@@ -204,6 +209,7 @@ def build_sound(folder: Path, out_dir: Path, base_url: str):
         "author": manifest.get("author"),
         "version": manifest["version"],
         "description": manifest.get("about"),
+        "logo": logo,
         "download": f"{base_url}/{name}",
         "sha256": digest,
         "size": len(data),

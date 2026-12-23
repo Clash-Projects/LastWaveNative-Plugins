@@ -36,13 +36,15 @@ class SoundTest(unittest.TestCase):
             return entry, Path(tmp, entry["download"].removeprefix("u/")).read_bytes()
 
     def test_the_file_is_the_one_in_the_list(self):
-        entry, data = self.build(id="deep", name="Deep", version="1.0", about="Low", blocks=[{"type": "gain"}])
+        logo = {"background": "#102030", "shapes": []}
+        entry, data = self.build(id="deep", name="Deep", version="1.0", about="Low", logo=logo, blocks=[{"type": "gain"}])
+        self.assertEqual(entry["logo"], logo)
         self.assertEqual((entry["description"], entry["size"], entry["sha256"]), ("Low", len(data), hashlib.sha256(data).hexdigest()))
 
     def test_what_the_list_cannot_hold_is_refused(self):
         good = {"id": "deep", "name": "Deep", "version": "1.0", "blocks": [{"type": "gain"}]}
         self.build(**good)
-        for wrong in ({"id": "Deep"}, {"id": "other"}, {"name": " "}, {"version": "new"}, {"format": 2}, {"blocks": []}):
+        for wrong in ({"id": "Deep"}, {"id": "other"}, {"name": " "}, {"version": "new"}, {"format": 2}, {"blocks": []}, {"logo": "a.png"}, {"logo": {"shapes": ["x" * 5000]}}):
             with self.assertRaises(PluginError, msg=wrong):
                 self.build(**{**good, **wrong})
 

@@ -2,21 +2,80 @@
   "id": "dj",
   "name": "DJ Blend",
   "author": "LastWave",
-  "version": "1.0",
-  "about": "Changes nothing until songs meet: then the old one echoes away while the next one opens up. Needs Crossfade or AutoMix on.",
+  "version": "2.0",
+  "about": "Silent until two songs meet, then one leaves with style while the next arrives. Needs Crossfade or AutoMix on.",
+  "logo": {
+    "size": 48,
+    "background": ["#0D0D12", "#30303F"],
+    "shapes": [
+      {"path": "M8 24 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0 Z", "fill": "#17171F"},
+      {"path": "M8 24 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0 Z", "stroke": "#5B5B75", "width": 1.5},
+      {"path": "M12 24 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0 Z", "stroke": "#3A3A4D", "width": 1},
+      {"path": "M15 24 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z", "stroke": "#3A3A4D", "width": 1},
+      {"path": "M24 24 m-6 0 a6 6 0 0 1 12 0 Z", "fill": "#25E0C8"},
+      {"path": "M24 24 m-6 0 a6 6 0 0 0 12 0 Z", "fill": "#FF3D81"},
+      {"path": "M22.4 24 a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0 Z", "fill": "#FFFFFF"},
+      {"path": "M41 9 L34.5 13 L30.5 22", "stroke": "#FFFFFF", "width": 2.4},
+      {"path": "M38.4 9 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0 Z", "fill": "#FFFFFF"}
+    ]
+  },
+  "crossfade": {"seconds": "$length", "curve": "$curve"},
+  "automix": {"seconds": "$mixlength", "bassSwap": "$swap", "beatMatch": "$match"},
   "controls": [
-    { "id": "length", "label": "Crossfade", "min": 3, "max": 12, "default": 8, "unit": "s" },
-    { "id": "echo", "label": "Echo", "min": 0, "max": 1, "default": 0.6 }
+    {"id": "exit", "label": "The old song", "type": "choice", "options": ["Echoes away", "Sweeps up", "Spins down", "Washes out", "Stutters", "Just fades"]},
+    {"id": "entry", "label": "The next song", "type": "choice", "options": ["Opens up", "Comes from afar", "Rises with the bass", "Walks in"]},
+    {"id": "amount", "label": "How much", "min": 0, "max": 1, "default": 0.75},
+    {"id": "bpm", "label": "Tempo of the effects", "min": 70, "max": 180, "default": 120, "unit": "bpm", "step": 1, "group": "Timing", "about": "Echoes and stutters land on this beat."},
+    {"id": "length", "label": "Crossfade", "min": 2, "max": 12, "default": 8, "unit": "s", "step": 0.5, "group": "Timing"},
+    {"id": "curve", "label": "Shape of the crossfade", "type": "choice", "options": [{"label": "Both at once", "value": "overlap"}, {"label": "Smooth", "value": "smooth"}, {"label": "One, then the other", "value": "dip"}], "group": "Timing"},
+    {"id": "mixlength", "label": "AutoMix", "min": 4, "max": 30, "default": 16, "unit": "s", "step": 1, "group": "Timing"},
+    {"id": "swap", "label": "Swap the bass", "type": "switch", "default": true, "group": "AutoMix"},
+    {"id": "match", "label": "Match the beat", "type": "switch", "default": true, "group": "AutoMix"},
+    {"id": "feedback", "label": "Echo repeats", "min": 0.2, "max": 0.85, "default": 0.55, "group": "Effects"},
+    {"id": "tail", "label": "Wash length", "min": 1, "max": 12, "default": 5, "unit": "s", "scale": "log", "group": "Effects"},
+    {"id": "bite", "label": "Filter bite", "min": 0.5, "max": 4, "default": 1.4, "group": "Effects"},
+    {"id": "bassout", "label": "Old bass leaves first", "type": "switch", "default": true, "group": "Effects"}
   ],
-  "crossfade": { "seconds": "$length", "curve": "overlap" },
+  "presets": [
+    {"name": "Club echo", "values": {}},
+    {"name": "Filter ride", "values": {"exit": "Sweeps up", "entry": "Rises with the bass", "length": 10, "bite": 2.2, "mixlength": 24}},
+    {"name": "Record stop", "values": {"exit": "Spins down", "entry": "Walks in", "length": 4, "curve": "One, then the other", "bassout": false}},
+    {"name": "Ambient wash", "values": {"exit": "Washes out", "entry": "Comes from afar", "length": 12, "tail": 9, "bpm": 80, "mixlength": 28}},
+    {"name": "Stutter cut", "values": {"exit": "Stutters", "entry": "Walks in", "length": 5, "bpm": 128, "mixlength": 8}},
+    {"name": "Clean mix", "values": {"exit": "Just fades", "entry": "Walks in", "amount": 0, "length": 6, "curve": "Smooth", "bassout": false}}
+  ],
   "movers": [
-    { "id": "leaving", "type": "blend", "when": "leaving" },
-    { "id": "arriving", "type": "blend", "when": "arriving" },
-    { "id": "echoing", "type": "math", "x": { "from": 0, "to": 1, "by": "leaving" }, "y": "$echo" }
+    {"id": "leaving", "type": "blend", "when": "leaving"},
+    {"id": "arriving", "type": "blend", "when": "arriving"},
+    {"id": "echoing", "type": "formula", "a": {"from": 0, "to": 1, "by": "leaving"}, "b": "$exit", "c": "$amount", "formula": "if(b < 0.5, c * min(1, a * 1.8), 0)"},
+    {"id": "sweeping", "type": "formula", "a": {"from": 0, "to": 1, "by": "leaving"}, "b": "$exit", "c": "$amount", "formula": "if(abs(b - 1) < 0.5, c * a, 0)"},
+    {"id": "spinning", "type": "formula", "a": {"from": 0, "to": 1, "by": "leaving"}, "b": "$exit", "c": "$amount", "formula": "if(abs(b - 2) < 0.5, c * a * a, 0)"},
+    {"id": "washing", "type": "formula", "a": {"from": 0, "to": 1, "by": "leaving"}, "b": "$exit", "c": "$amount", "formula": "if(abs(b - 3) < 0.5, c * min(1, a * 1.5), 0)"},
+    {"id": "chopping", "type": "formula", "a": {"from": 0, "to": 1, "by": "leaving"}, "b": "$exit", "c": "$amount", "formula": "if(abs(b - 4) < 0.5, if(a > 0.25, if(c > 0.05, 1, 0), 0), 0)"},
+    {"id": "chopTime", "type": "formula", "a": {"from": 0, "to": 1, "by": "leaving"}, "b": "$bpm", "formula": "beat = 60000 / b; (if(a < 0.5, beat / 2, if(a < 0.75, beat / 4, beat / 8))) / 1000"},
+    {"id": "echoTime", "type": "formula", "a": "$bpm", "formula": "45000 / a / 700"},
+    {"id": "sweepTo", "type": "formula", "a": {"from": 0, "to": 1, "by": "sweeping"}, "formula": "25 * 160 ^ a"},
+    {"id": "lowsGone", "type": "formula", "a": {"from": 0, "to": 1, "by": "leaving"}, "b": "$bassout", "c": "$amount", "formula": "if(b > 0.5, a * c, 0)"},
+    {"id": "opening", "type": "formula", "a": {"from": 0, "to": 1, "by": "arriving"}, "b": "$entry", "c": "$amount", "formula": "if(b < 0.5, a * c, 0)"},
+    {"id": "openTo", "type": "formula", "a": {"from": 0, "to": 1, "by": "opening"}, "formula": "18000 * 0.016 ^ a"},
+    {"id": "afar", "type": "formula", "a": {"from": 0, "to": 1, "by": "arriving"}, "b": "$entry", "c": "$amount", "formula": "if(abs(b - 1) < 0.5, a * c, 0)"},
+    {"id": "rising", "type": "formula", "a": {"from": 0, "to": 1, "by": "arriving"}, "b": "$entry", "c": "$amount", "formula": "if(abs(b - 2) < 0.5, a * c, 0)"},
+    {"id": "risingTo", "type": "formula", "a": {"from": 0, "to": 1, "by": "rising"}, "formula": "20 * 45 ^ a"}
   ],
   "blocks": [
-    { "type": "filter", "shape": "highpass", "freq": { "from": 30, "to": 900, "by": "leaving" }, "mix": { "from": 0, "to": 4, "by": "leaving" } },
-    { "type": "delay", "time": 375, "feedback": 0.55, "damping": 5000, "cross": 1, "mix": { "from": 0, "to": 0.7, "by": "echoing" } },
-    { "type": "filter", "shape": "lowpass", "freq": { "from": 16000, "to": 400, "by": "arriving" }, "mix": { "from": 0, "to": 4, "by": "arriving" } }
+    {"id": "bassLeaves", "type": "filter", "in": "song", "shape": "lowshelf", "freq": 180, "gain": {"from": 0, "to": -20, "by": "lowsGone"}, "mix": {"from": 0, "to": 20, "by": "lowsGone"}},
+    {"id": "sweep", "type": "filter", "in": "bassLeaves", "shape": "highpass", "freq": {"from": 0, "to": 1, "by": "sweepTo"}, "q": "$bite", "mix": {"from": 0, "to": 20, "by": "sweeping"}},
+    {"id": "slower", "type": "pitch", "in": "sweep", "semitones": {"from": 0, "to": -12, "by": "spinning"}, "mix": {"from": 0, "to": 20, "by": "spinning"}},
+    {"id": "slowerDull", "type": "filter", "in": "slower", "shape": "lowpass", "freq": {"from": 16000, "to": 700, "by": "spinning"}, "mix": {"from": 0, "to": 20, "by": "spinning"}},
+    {"id": "chop", "type": "stutter", "in": "slowerDull", "hold": {"from": 0, "to": 1, "by": "chopping"}, "time": {"from": 0, "to": 1000, "by": "chopTime"}},
+    {"id": "echo", "type": "delay", "in": "chop", "time": {"from": 0, "to": 700, "by": "echoTime"}, "offset": 0, "feedback": "$feedback", "damping": 4500, "cross": 1},
+    {"id": "echoThin", "type": "filter", "in": "echo", "shape": "highpass", "freq": 260},
+    {"id": "echoed", "type": "mix", "in": "chop", "with": "echoThin", "level": {"from": 1, "to": 0.35, "by": "echoing"}, "withLevel": {"from": 0, "to": 0.85, "by": "echoing"}},
+    {"id": "wash", "type": "ambience", "in": "echoed", "size": 1.7, "decay": "$tail", "predelay": 20, "damping": 6500, "lowcut": 180, "motion": 0.6, "width": 1},
+    {"id": "washed", "type": "mix", "in": "echoed", "with": "wash", "level": {"from": 1, "to": 0.15, "by": "washing"}, "withLevel": {"from": 0, "to": 1.1, "by": "washing"}},
+    {"id": "open", "type": "filter", "in": "washed", "shape": "lowpass", "freq": {"from": 0, "to": 1, "by": "openTo"}, "q": "$bite", "mix": {"from": 0, "to": 20, "by": "opening"}},
+    {"id": "rise", "type": "filter", "in": "open", "shape": "highpass", "freq": {"from": 0, "to": 1, "by": "risingTo"}, "q": 0.8, "mix": {"from": 0, "to": 20, "by": "rising"}},
+    {"id": "afarDull", "type": "filter", "in": "rise", "shape": "lowpass", "freq": {"from": 16000, "to": 1800, "by": "afar"}, "mix": {"from": 0, "to": 20, "by": "afar"}},
+    {"id": "afarOut", "type": "mix", "in": "afarDull", "with": "wash", "level": {"from": 1, "to": 0.45, "by": "afar"}, "withLevel": {"from": 0, "to": 0.8, "by": "afar"}}
   ]
 }

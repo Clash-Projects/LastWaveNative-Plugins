@@ -2,13 +2,69 @@
   "id": "singalong",
   "name": "Sing Along",
   "author": "LastWave",
-  "version": "1.0",
-  "about": "Turns down what is in the middle, usually the singer, and keeps the bass. How well depends on the song.",
-  "controls": [{ "id": "voice", "label": "Voice", "min": 0, "max": 1, "default": 0.1 }],
+  "version": "2.0",
+  "about": "Takes the singer out, or leaves only the singer, and moves the song to your key. How well depends on how the song was mixed.",
+  "logo": {
+    "size": 48,
+    "background": ["#FF4F81", "#FF9A3C"],
+    "shapes": [
+      {"path": "M24 7 a7 7 0 0 1 7 7 v8 a7 7 0 0 1 -14 0 v-8 a7 7 0 0 1 7 -7 Z", "fill": "#FFFFFF"},
+      {"path": "M17.5 13 H30.5 M17.5 17 H30.5 M17.5 21 H30.5", "stroke": "#FF6F6A", "width": 1.4},
+      {"path": "M12.5 21 v1.5 a11.5 11.5 0 0 0 23 0 V21 M24 34 v6 M17.5 40.5 h13", "stroke": "#FFFFFF", "width": 2.8},
+      {"path": "M38 8 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 Z", "fill": "#FFF3B0"}
+    ]
+  },
+  "controls": [
+    {"id": "mode", "label": "Leave", "type": "choice", "options": ["The band", "A quiet guide", "Only the singer"]},
+    {"id": "key", "label": "Key", "min": -6, "max": 6, "default": 0, "unit": "semitones", "step": 1, "about": "Down if it is too high for you, up if it is too low."},
+    {"id": "clean", "label": "How thoroughly", "min": 0, "max": 1, "default": 0.9},
+    {"id": "lowkeep", "label": "Keep bass below", "min": 60, "max": 400, "default": 170, "unit": "Hz", "scale": "log", "group": "What stays", "about": "Higher keeps more of the drums and bass, but also more of a deep voice."},
+    {"id": "highkeep", "label": "Keep air above", "min": 3000, "max": 15000, "default": 8500, "unit": "Hz", "scale": "log", "group": "What stays"},
+    {"id": "fill", "label": "Fill the hole", "min": 0, "max": 1, "default": 0.4, "group": "What stays", "about": "Spreads the band into the space the singer left."},
+    {"id": "guide", "label": "Guide level", "min": 0.05, "max": 0.7, "default": 0.3, "group": "Singer"},
+    {"id": "clarity", "label": "Clear words", "min": -3, "max": 9, "default": 3, "unit": "dB", "group": "Singer"},
+    {"id": "echo", "label": "Echo on the singer", "min": 0, "max": 1, "default": 0.15, "group": "Singer"},
+    {"id": "drums", "label": "Drums", "min": -6, "max": 10, "default": 2, "unit": "dB", "group": "Band"},
+    {"id": "bass", "label": "Bass", "min": -6, "max": 8, "default": 1, "unit": "dB", "group": "Band"},
+    {"id": "stage", "label": "Stage", "min": 0, "max": 1, "default": 0.25, "group": "Band"}
+  ],
+  "presets": [
+    {"name": "Karaoke night", "values": {"stage": 0.45, "fill": 0.55, "drums": 3}},
+    {"name": "Practice", "values": {"mode": "A quiet guide", "guide": 0.35}},
+    {"name": "Lower for me", "values": {"key": -3}},
+    {"name": "Higher for me", "values": {"key": 3}},
+    {"name": "Just the voice", "values": {"mode": "Only the singer", "clarity": 4, "echo": 0.25, "stage": 0}},
+    {"name": "Keep the punch", "values": {"lowkeep": 260, "drums": 5, "bass": 2.5, "clean": 0.8}}
+  ],
+  "movers": [
+    {"id": "tuned", "type": "formula", "a": "$key", "formula": "if(abs(a) > 0.2, 1, 0)"},
+    {"id": "voiceLevel", "type": "formula", "a": "$mode", "b": "$clean", "c": "$guide", "formula": "if(a < 0.5, 1 - b, if(a < 1.5, c, 1.35))"},
+    {"id": "bandLevel", "type": "formula", "a": "$mode", "b": "$clean", "formula": "if(a < 1.5, 1.2, 0.12 * (1 - b))"},
+    {"id": "roomLevel", "type": "formula", "a": "$stage", "b": "$mode", "formula": "if(b > 1.5, a * 0.6, a)"}
+  ],
   "blocks": [
-    { "id": "bass", "type": "filter", "shape": "lowpass", "freq": 160 },
-    { "id": "rest", "type": "mix", "in": "song", "with": "bass", "withLevel": -1 },
-    { "id": "band", "type": "width", "centre": "$voice", "sides": 1.3 },
-    { "type": "mix", "in": "band", "with": "bass" }
+    {"id": "low", "type": "filter", "in": "song", "shape": "lowpass", "freq": "$lowkeep"},
+    {"id": "high", "type": "filter", "in": "song", "shape": "highpass", "freq": "$highkeep"},
+    {"id": "notLow", "type": "mix", "in": "song", "with": "low", "withLevel": -1},
+    {"id": "body", "type": "mix", "in": "notLow", "with": "high", "withLevel": -1},
+    {"id": "middle", "type": "width", "in": "body", "centre": 1, "sides": 0},
+    {"id": "edges", "type": "width", "in": "body", "centre": 0, "sides": 1.3},
+    {"id": "edgesLate", "type": "delay", "in": "edges", "time": 13, "offset": 9, "feedback": 0, "damping": 7000, "cross": 0},
+    {"id": "edgesFull", "type": "mix", "in": "edges", "with": "edgesLate", "withLevel": {"from": 0, "to": 0.6, "by": "$fill"}},
+    {"id": "lowHits", "type": "punch", "in": "low", "attack": "$drums"},
+    {"id": "lowTone", "type": "filter", "in": "lowHits", "shape": "lowshelf", "freq": 90, "gain": "$bass"},
+    {"id": "highBand", "type": "width", "in": "high", "centre": {"from": 1, "to": 0.75, "by": "$clean"}, "sides": 1.2},
+    {"id": "band1", "type": "mix", "in": "edgesFull", "with": "lowTone"},
+    {"id": "band", "type": "mix", "in": "band1", "with": "highBand"},
+    {"id": "voice1", "type": "filter", "in": "middle", "shape": "highpass", "freq": 140},
+    {"id": "voice2", "type": "filter", "in": "voice1", "shape": "peak", "freq": 3100, "q": 0.8, "gain": "$clarity"},
+    {"id": "voice3", "type": "gate", "in": "voice2", "threshold": -46, "range": 18, "attack": 3, "release": 180},
+    {"id": "voice", "type": "compressor", "in": "voice3", "threshold": -22, "ratio": 2.2, "attack": 8, "release": 160, "knee": 8, "makeup": 2},
+    {"id": "voiceEcho", "type": "delay", "in": "voice", "time": 330, "offset": 18, "feedback": 0.32, "damping": 3800, "cross": 0.5},
+    {"id": "singer", "type": "mix", "in": "voice", "with": "voiceEcho", "withLevel": {"from": 0, "to": 0.5, "by": "$echo"}},
+    {"id": "joined", "type": "mix", "in": "singer", "with": "band", "level": {"from": 0, "to": 1, "by": "voiceLevel"}, "withLevel": {"from": 0, "to": 1, "by": "bandLevel"}},
+    {"id": "shifted", "type": "pitch", "in": "joined", "semitones": "$key", "mix": {"from": 0, "to": 1, "by": "tuned"}},
+    {"id": "hall", "type": "ambience", "in": "shifted", "size": 0.9, "decay": 1.3, "predelay": 18, "damping": 6500, "lowcut": 200, "motion": 0.3, "width": 1},
+    {"id": "out", "type": "mix", "in": "shifted", "with": "hall", "withLevel": {"from": 0, "to": 0.5, "by": "roomLevel"}}
   ]
 }

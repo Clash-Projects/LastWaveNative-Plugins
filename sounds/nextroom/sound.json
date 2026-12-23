@@ -2,15 +2,76 @@
   "id": "nextroom",
   "name": "Next Room",
   "author": "LastWave",
-  "version": "1.0",
-  "about": "The party is on the other side of the wall.",
+  "version": "2.0",
+  "about": "The party is somewhere else in the building. Choose where you are, and how far the door is open.",
+  "logo": {
+    "size": 48,
+    "background": ["#151A2D", "#2F3E6B"],
+    "shapes": [
+      {"path": "M13 8 h22 v32 h-22 Z", "fill": "#0C1020"},
+      {"path": "M17 11 L31 15 V40 H17 Z", "fill": "#FFB454"},
+      {"path": "M17 11 L26 13.6 V40 H17 Z", "fill": "#E88B2E"},
+      {"path": "M22.200000000000003 27 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0 Z", "fill": "#3A2208"},
+      {"path": "M35.5 20 a6 6 0 0 1 0 9 M38.5 16.5 a11 11 0 0 1 0 16", "stroke": "#FFD79A", "width": 2},
+      {"path": "M6 40 H42", "stroke": "#6E7FB8", "width": 2}
+    ]
+  },
   "controls": [
-    { "id": "wall", "label": "Wall", "min": 0, "max": 1, "default": 0.6 },
-    { "id": "room", "label": "Room", "min": 0, "max": 0.8, "default": 0.35 }
+    {"id": "place", "label": "Where you are", "type": "choice", "options": ["Next room", "Upstairs", "Club toilet", "Neighbour", "Parked car", "Underwater"]},
+    {"id": "door", "label": "Door", "min": 0, "max": 1, "default": 0, "about": "From shut to wide open."},
+    {"id": "wall", "label": "Wall", "min": 0, "max": 1, "default": 0.5},
+    {"id": "boom", "label": "Boom", "min": -3, "max": 12, "default": 5, "unit": "dB", "group": "Building"},
+    {"id": "rattle", "label": "Rattling things", "min": 0, "max": 1, "default": 0.2, "group": "Building", "about": "Glasses and window frames that answer the bass."},
+    {"id": "keyhole", "label": "Through the keyhole", "min": 0, "max": 1, "default": 0.25, "group": "Building"},
+    {"id": "party", "label": "Their room", "min": 0, "max": 1, "default": 0.45, "group": "Rooms"},
+    {"id": "mine", "label": "Your room", "min": 0, "max": 1, "default": 0.35, "group": "Rooms"},
+    {"id": "side", "label": "Which side", "min": -1, "max": 1, "default": 0, "group": "Rooms"},
+    {"id": "wander", "label": "Walking about", "min": 0, "max": 1, "default": 0.2, "group": "Life", "about": "The sound shifts a little, as if you were not standing still."},
+    {"id": "crowd", "label": "People", "min": 0, "max": 1, "default": 0.12, "group": "Life"}
+  ],
+  "presets": [
+    {"name": "Shut door", "values": {}},
+    {"name": "Door ajar", "values": {"door": 0.35, "crowd": 0.3, "wander": 0.35}},
+    {"name": "Upstairs at 3 am", "values": {"place": "Upstairs", "wall": 0.8, "boom": 8, "rattle": 0.45, "crowd": 0, "mine": 0.25}},
+    {"name": "Club toilet", "values": {"place": "Club toilet", "wall": 0.45, "mine": 0.75, "crowd": 0.4, "rattle": 0.35, "boom": 7}},
+    {"name": "Loud neighbour", "values": {"place": "Neighbour", "side": 0.55, "wall": 0.65, "party": 0.2}},
+    {"name": "Car outside", "values": {"place": "Parked car", "boom": 10, "rattle": 0.8, "side": -0.4, "party": 0.05, "mine": 0.1, "crowd": 0}},
+    {"name": "Under the pool", "values": {"place": "Underwater", "wander": 0.7, "crowd": 0, "rattle": 0, "boom": 3}}
+  ],
+  "movers": [
+    {"id": "steps", "type": "drift", "rate": 0.35},
+    {"id": "steps2", "type": "drift", "rate": 0.21},
+    {"id": "cut", "type": "formula", "a": {"pick": "$place", "values": [520, 330, 430, 400, 300, 560]}, "b": "$wall", "c": "$door", "d": {"from": 0, "to": 1, "by": "steps"}, "f": "$wander", "formula": "shut = a * (1.8 - 1.3 * b); shut * (15000 / shut) ^ c * (1 + f * (d - 0.5) * 0.9)"},
+    {"id": "lean", "type": "formula", "a": "$side", "b": "$wander", "c": {"from": 0, "to": 1, "by": "steps2"}, "formula": "max(-1, min(1, a + b * (c - 0.5) * 0.9))"},
+    {"id": "shutness", "type": "formula", "a": "$door", "formula": "1 - a"},
+    {"id": "chatter", "type": "drift", "rate": 5.5},
+    {"id": "chatter2", "type": "drift", "rate": 0.6},
+    {"id": "voices", "type": "formula", "a": "$crowd", "b": {"from": 0, "to": 1, "by": "chatter"}, "c": {"from": 0, "to": 1, "by": "chatter2"}, "formula": "a * 0.09 * (0.35 + 0.4 * b + 0.45 * c)"}
   ],
   "blocks": [
-    { "type": "filter", "shape": "lowpass", "freq": { "from": 2500, "to": 250, "by": "$wall" } },
-    { "type": "width", "sides": 0.3 },
-    { "type": "reverb", "space": "room", "amount": "$room" }
+    {"id": "theirRoom", "type": "ambience", "in": "song", "size": {"pick": "$place", "values": [0.8, 0.8, 1.3, 0.7, 0.3, 1.8]}, "decay": {"pick": "$place", "values": [0.8, 0.8, 1.4, 0.6, 0.25, 3]}, "predelay": 8, "damping": 4500, "lowcut": 90, "motion": 0.2, "width": 1},
+    {"id": "partyHall", "type": "mix", "in": "song", "with": "theirRoom", "withLevel": "$party"},
+    {"id": "narrow", "type": "width", "in": "partyHall", "sides": {"from": 0.15, "to": 1, "by": "$door"}},
+    {"id": "wall1", "type": "filter", "in": "narrow", "shape": "lowpass", "freq": {"from": 0, "to": 1, "by": "cut"}, "q": 0.7},
+    {"id": "wall2", "type": "filter", "in": "wall1", "shape": "lowpass", "freq": {"from": 0, "to": 1, "by": "cut"}, "q": 0.6},
+    {"id": "beams", "type": "filter", "in": "wall2", "shape": "peak", "freq": {"pick": "$place", "values": [72, 58, 50, 66, 54, 95]}, "q": 1.3, "gain": "$boom"},
+    {"id": "beams2", "type": "filter", "in": "beams", "shape": "peak", "freq": {"pick": "$place", "values": [140, 115, 125, 150, 110, 210]}, "q": 2.2, "gain": {"from": 0, "to": 5, "by": "shutness"}},
+    {"id": "shakeIn", "type": "filter", "in": "wall2", "shape": "bandpass", "freq": 75, "q": 1},
+    {"id": "shake", "type": "drive", "in": "shakeIn", "amount": 30, "shape": "clip", "bias": 0.3},
+    {"id": "shakeTone", "type": "filter", "in": "shake", "shape": "bandpass", "freq": {"pick": "$place", "values": [950, 700, 1300, 800, 1700, 500]}, "q": 3},
+    {"id": "shakeOften", "type": "gate", "in": "shakeTone", "with": "shakeIn", "threshold": -24, "range": 50, "attack": 1, "release": 60},
+    {"id": "rattled", "type": "mix", "in": "beams2", "with": "shakeOften", "withLevel": {"from": 0, "to": 0.35, "by": "$rattle"}},
+    {"id": "keyIn", "type": "filter", "in": "song", "shape": "bandpass", "freq": 2600, "q": 1.6},
+    {"id": "leaking", "type": "mix", "in": "rattled", "with": "keyIn", "withLevel": {"from": 0, "to": 0.09, "by": "$keyhole"}},
+    {"id": "water", "type": "chorus", "in": "leaking", "voices": 3, "rate": 0.35, "depth": 9, "delay": 14, "spread": 1},
+    {"id": "wetEars", "type": "mix", "in": "leaking", "with": "water", "level": {"pick": "$place", "values": [1, 1, 1, 1, 1, 0.55]}, "withLevel": {"pick": "$place", "values": [0, 0, 0, 0, 0, 0.75]}},
+    {"id": "peopleRaw", "type": "noise", "level": {"from": 0, "to": 1, "by": "voices"}, "colour": "pink"},
+    {"id": "people1", "type": "filter", "in": "peopleRaw", "shape": "bandpass", "freq": 520, "q": 1.1},
+    {"id": "people2", "type": "filter", "in": "people1", "shape": "lowpass", "freq": {"from": 0, "to": 1, "by": "cut"}, "q": 0.6},
+    {"id": "populated", "type": "mix", "in": "wetEars", "with": "people2", "withLevel": 2.5},
+    {"id": "myRoom", "type": "ambience", "in": "populated", "size": {"pick": "$place", "values": [0.45, 0.5, 0.6, 0.5, 0.25, 1.6]}, "decay": {"pick": "$place", "values": [0.4, 0.5, 1.7, 0.5, 0.15, 2.6]}, "predelay": 5, "damping": {"pick": "$place", "values": [4000, 3500, 9000, 4000, 2500, 1200]}, "lowcut": 80, "motion": 0.15, "width": 1},
+    {"id": "heard", "type": "mix", "in": "populated", "with": "myRoom", "withLevel": "$mine"},
+    {"id": "placed", "type": "pan", "in": "heard", "position": {"from": 0, "to": 1, "by": "lean"}},
+    {"id": "steady", "type": "compressor", "in": "placed", "threshold": -20, "ratio": 2.5, "attack": 20, "release": 260, "knee": 8, "makeup": {"from": 0, "to": 5, "by": "shutness"}}
   ]
 }

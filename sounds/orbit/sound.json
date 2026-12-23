@@ -2,15 +2,67 @@
   "id": "orbit",
   "name": "8D Orbit",
   "author": "LastWave",
-  "version": "1.0",
-  "about": "The song circles your head. Best on headphones.",
+  "version": "2.0",
+  "about": "The song travels around your head while the bass stays put. Pick the path, the pace and the room. For headphones.",
+  "logo": {
+    "size": 48,
+    "background": ["#1A1446", "#6C3BE4"],
+    "shapes": [
+      {"path": "M6 27 a18 7.5 0 1 0 36 0 a18 7.5 0 1 0 -36 0 Z", "stroke": "#B9A5FF", "width": 2},
+      {"path": "M15 22 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z", "fill": "#FFFFFF"},
+      {"path": "M20.5 25.5 v-7 l7.5 -1.6 v6.6 a2 1.6 0 1 1 -1.6 -1.6 v-3 l-4.3 .9 v4.7 a2 1.6 0 1 1 -1.6 -1.6 Z", "fill": "#4B2BB8"},
+      {"path": "M6 27 a18 7.5 0 0 0 36 0", "stroke": "#FFFFFF", "width": 2.5},
+      {"path": "M35.1 31.4 a3.4 3.4 0 1 0 6.8 0 a3.4 3.4 0 1 0 -6.8 0 Z", "fill": "#FFD166"}
+    ]
+  },
   "controls": [
-    { "id": "speed", "label": "Speed", "min": 0.03, "max": 0.3, "default": 0.09, "unit": "turns/s" },
-    { "id": "room", "label": "Room", "min": 0, "max": 0.6, "default": 0.22 }
+    {"id": "path", "label": "Path", "type": "choice", "options": ["Circle", "Figure eight", "Pendulum", "Wander"]},
+    {"id": "speed", "label": "Speed", "min": 0.02, "max": 0.5, "default": 0.09, "unit": "turns/s", "scale": "log"},
+    {"id": "room", "label": "Room", "min": 0, "max": 1, "default": 0.35},
+    {"id": "reverse", "label": "Other way round", "type": "switch", "default": false, "group": "Movement"},
+    {"id": "lift", "label": "Height", "min": -1, "max": 1, "default": 0.15, "group": "Movement", "about": "Below you, level with your ears, or above you. On a figure eight it swings between both."},
+    {"id": "distance", "label": "Distance", "min": 0.6, "max": 5, "default": 1.1, "unit": "m", "scale": "log", "group": "Movement"},
+    {"id": "push", "label": "Beat pushes it closer", "min": 0, "max": 1, "default": 0.25, "group": "Movement"},
+    {"id": "spread", "label": "Width of the song", "min": 0, "max": 150, "default": 60, "unit": "°", "group": "Movement"},
+    {"id": "anchor", "label": "Keep the bass still", "type": "switch", "default": true, "group": "Bass", "about": "Low notes have no direction, and feel stronger when they stay in the middle."},
+    {"id": "cross", "label": "Bass ends at", "min": 60, "max": 300, "default": 130, "unit": "Hz", "scale": "log", "group": "Bass"},
+    {"id": "sub", "label": "Bass level", "min": 0.5, "max": 1.8, "default": 1, "group": "Bass"},
+    {"id": "size", "label": "Size", "min": 0.3, "max": 2, "default": 1.1, "group": "Room"},
+    {"id": "decay", "label": "Echo length", "min": 0.3, "max": 10, "default": 2.2, "unit": "s", "scale": "log", "group": "Room"},
+    {"id": "dark", "label": "Brightness", "min": 1500, "max": 14000, "default": 5500, "unit": "Hz", "scale": "log", "group": "Room"},
+    {"id": "walls", "label": "Nearby walls", "min": 0, "max": 1, "default": 0.4, "group": "Room"},
+    {"id": "air", "label": "Air", "min": -6, "max": 8, "default": 1.5, "unit": "dB", "group": "Tone"},
+    {"id": "glue", "label": "Even out the volume", "min": 0, "max": 1, "default": 0.4, "group": "Tone"}
   ],
-  "movers": [{ "id": "turn", "type": "wave", "shape": "circle", "rate": "$speed" }],
+  "presets": [
+    {"name": "Classic 8D", "values": {}},
+    {"name": "Slow dream", "values": {"path": "Figure eight", "speed": 0.04, "room": 0.6, "decay": 4.5, "size": 1.6, "distance": 1.6, "air": 0, "lift": 0.4}},
+    {"name": "Fast spin", "values": {"speed": 0.32, "room": 0.2, "push": 0.5, "spread": 35, "decay": 1.2}},
+    {"name": "In your ears", "values": {"path": "Pendulum", "speed": 0.12, "distance": 0.6, "room": 0.12, "spread": 25, "walls": 0.1}},
+    {"name": "Cathedral", "values": {"path": "Wander", "speed": 0.07, "distance": 2.4, "room": 0.85, "size": 2, "decay": 7, "dark": 4200}},
+    {"name": "Whole song moves", "values": {"anchor": false, "speed": 0.1, "room": 0.3}}
+  ],
+  "movers": [
+    {"id": "turn", "type": "wave", "shape": "circle", "rate": "$speed"},
+    {"id": "roam", "type": "drift", "rate": "$speed"},
+    {"id": "kick", "type": "beat", "release": 260},
+    {"id": "angle", "type": "formula", "a": {"from": 0, "to": 1, "by": "turn"}, "b": "$reverse", "c": "$path", "d": {"from": 0, "to": 1, "by": "roam"}, "formula": "t = if(b > 0.5, 1 - a, a); circle = t; eight = 0.5 * sin(2 * pi * t); swing = 0.27 * sin(2 * pi * t); if(c < 0.5, circle, if(c < 1.5, eight, if(c < 2.5, swing, d * 1.4 - 0.7)))"},
+    {"id": "rise", "type": "formula", "a": {"from": 0, "to": 1, "by": "turn"}, "b": "$lift", "c": "$path", "formula": "if(abs(c - 1) < 0.5, b * sin(4 * pi * a), b)"},
+    {"id": "near", "type": "formula", "a": "$distance", "b": "$push", "c": {"from": 0, "to": 1, "by": "kick"}, "formula": "a * (1 - 0.4 * b * c)"}
+  ],
   "blocks": [
-    { "type": "space", "around": { "from": 0, "to": 360, "by": "turn" }, "spread": 50 },
-    { "type": "reverb", "space": "hall", "amount": "$room" }
+    {"id": "low", "type": "filter", "in": "song", "shape": "lowpass", "freq": "$cross"},
+    {"id": "moving", "type": "mix", "in": "song", "with": "low", "withLevel": {"from": 0, "to": -1, "by": "$anchor"}},
+    {"id": "airy", "type": "filter", "in": "moving", "shape": "highshelf", "freq": 8500, "gain": "$air"},
+    {"id": "orbit", "type": "space", "in": "airy", "around": {"from": 0, "to": 360, "by": "angle"}, "up": {"from": 0, "to": 90, "by": "rise"}, "distance": {"from": 0, "to": 1, "by": "near"}, "spread": "$spread"},
+    {"id": "wall", "type": "delay", "in": "orbit", "time": 19, "offset": 7, "feedback": 0.18, "damping": 4500, "cross": 1},
+    {"id": "wallThin", "type": "filter", "in": "wall", "shape": "highpass", "freq": 350},
+    {"id": "hall", "type": "ambience", "in": "orbit", "size": "$size", "decay": "$decay", "predelay": 24, "damping": "$dark", "lowcut": 190, "motion": 0.45, "width": 1},
+    {"id": "wet", "type": "mix", "in": "hall", "with": "wallThin", "level": 0.9, "withLevel": "$walls"},
+    {"id": "scene", "type": "mix", "in": "orbit", "with": "wet", "withLevel": "$room"},
+    {"id": "lowStill", "type": "width", "in": "low", "centre": 1, "sides": 0.35},
+    {"id": "lowLevel", "type": "gain", "in": "lowStill", "level": "$sub"},
+    {"id": "whole", "type": "mix", "in": "scene", "with": "lowLevel", "withLevel": "$anchor"},
+    {"id": "glue", "type": "compressor", "in": "whole", "threshold": -16, "ratio": 2, "attack": 25, "release": 220, "knee": 10, "makeup": 2, "mix": "$glue"}
   ]
 }
