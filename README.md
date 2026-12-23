@@ -51,6 +51,15 @@ preview, and that any code does only what the skin says.
 Put `sound.json` and its logo in `sounds/<id>/` and open a pull request; the whole format is in [docs/sounds.md](docs/sounds.md).
 Install it in the app first: the app checks it far more closely than CI does.
 
+## Your own repo
+
+People can add any public GitHub repo in the app: **+ → From a GitHub link**, on the Skins or the Sound modules page.
+
+- A repo built like this one, with `index.json` or `sounds.json` at its root, joins the online list and its plugins get updates.
+  Fork this repo and pass your own addresses to `tools/build.py` with `--base-url` and `--raw-url`.
+- Otherwise the app takes the `.lwp` from the newest release, or the repo itself when `skin.json` or `sound.json` is at its root.
+- A link to a folder, a release or a `.lwp` file works too. These get no updates; add the link again for a new version.
+
 ## Building locally
 
 ```sh

@@ -8,6 +8,10 @@ You can also make one in the app: the brush on the Skins page starts a new skin,
 pencil edits any installed one. Changes show at once, and the editor's export button saves the zip.
 The editor covers the common settings; shaders, sounds, options, menus and groups are written by hand.
 
+For the online list, `description` says what the skin is, `"logo": "logo.png"` is a square picture shown beside its name, and
+`"screenshots": ["shots/player.png", "shots/lyrics.png"]` are up to 8 pictures (2 MB each) people can look through before
+getting it. Screenshots stay out of the `.lwp`, so they do not make the download bigger.
+
 A `preview` picture next to `name` is shown in the Skins list.
 
 Everything is optional except `name`. Anything a skin leaves out keeps LastWave's look.

@@ -48,6 +48,16 @@ class SoundTest(unittest.TestCase):
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             self.assertEqual(z.namelist(), ["logo.png", "sound.json"])
 
+    def test_screenshots_are_listed_but_not_packed(self):
+        good = {"id": "deep", "name": "Deep", "version": "1.0", "blocks": [{"type": "gain"}]}
+        entry, data = self.build(**good, screenshots=["logo.png"])
+        self.assertEqual(entry["images"], ["r/sounds/deep/logo.png"])
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            self.assertEqual(z.namelist(), ["sound.json"])
+        for wrong in ("logo.png", ["none.png"], ["../logo.png"], ["sound.json"], [1], ["logo.png"] * 9):
+            with self.assertRaises(PluginError, msg=wrong):
+                self.build(**good, screenshots=wrong)
+
     def test_what_the_list_cannot_hold_is_refused(self):
         good = {"id": "deep", "name": "Deep", "version": "1.0", "blocks": [{"type": "gain"}]}
         self.build(**good)

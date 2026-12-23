@@ -31,6 +31,8 @@ The modules in [`sounds/`](../sounds) are full examples; [`sounds/orbit`](../sou
 `"logo": "logo.png"` names a picture next to `sound.json`: a square `.png`, `.webp` or `.jpg`, 512 by 512 works well, 512 KB at most.
 Fill it to the edges, the app rounds the corners. Without one the app shows the first letter of the name.
 
+`"screenshots": ["one.png"]` adds up to 8 pictures (2 MB each) to its page in the online list. They stay out of the `.lwp`.
+
 ## Blocks
 
 The song goes through `blocks` from top to bottom and the last one is what you hear. A block listens to the

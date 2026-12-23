@@ -35,6 +35,10 @@ MAX_SOUND = 256 * 1024
 MAX_LOGO = 512 * 1024
 MAX_SOUND_LWP = 2 * 1024 * 1024
 LOGO = re.compile(r"^[A-Za-z0-9_-]{1,40}\.(png|webp|jpe?g)$")
+# Only shown before a plugin is installed, so they stay out of the package.
+MAX_SCREENSHOTS = 8
+MAX_SCREENSHOT = 2 * 1024 * 1024
+PICTURES = {".png", ".webp", ".jpg", ".jpeg"}
 CODE_CLASS = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)+$")
 STAMP = (1980, 1, 1, 0, 0, 0)
 
@@ -117,13 +121,30 @@ def check_skin(folder: Path, manifest: dict):
     return safe_rel(code["file"])
 
 
-def pack(folder: Path, manifest_name: str, extra: dict, out: Path):
+def screenshots(folder: Path, manifest: dict) -> list:
+    names = manifest.get("screenshots", [])
+    if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
+        raise PluginError("screenshots must be a list of pictures")
+    if len(names) > MAX_SCREENSHOTS:
+        raise PluginError(f"{len(names)} screenshots, {MAX_SCREENSHOTS} at most")
+    for name in names:
+        file = folder / safe_rel(name)
+        if file.suffix.lower() not in PICTURES or not file.is_file():
+            raise PluginError(f"screenshot {name!r} is missing, or not a .png, .webp or .jpg")
+        if file.stat().st_size > MAX_SCREENSHOT:
+            raise PluginError(f"screenshot {name!r} is over {MAX_SCREENSHOT} bytes")
+    return [safe_rel(n) for n in names]
+
+
+def pack(folder: Path, manifest_name: str, extra: dict, out: Path, skip=()):
     files = {}
     for p in sorted(folder.rglob("*")):
         rel = p.relative_to(folder)
         if p.is_symlink():
             raise PluginError(f"{rel} is a link")
         if not p.is_file() or rel.parts[:2] == ("code", "src"):
+            continue
+        if rel.as_posix() in skip:
             continue
         if any(part.startswith(".") for part in rel.parts) or rel.suffix.lower().lstrip(".") not in KINDS:
             continue
@@ -150,6 +171,10 @@ def pack(folder: Path, manifest_name: str, extra: dict, out: Path):
 def build_skin(folder: Path, out_dir: Path, base_url: str, raw_url: str):
     manifest = json.loads((folder / "skin.json").read_text(encoding="utf-8"))
     dex_path = check_skin(folder, manifest)
+    shots = screenshots(folder, manifest)
+    logo = manifest.get("logo")
+    if logo is not None and (not isinstance(logo, str) or not LOGO.match(logo) or not (folder / logo).is_file()):
+        raise PluginError("logo must name a .png, .webp or .jpg next to skin.json")
     extra = {}
     with tempfile.TemporaryDirectory() as tmp:
         if dex_path:
@@ -157,7 +182,7 @@ def build_skin(folder: Path, out_dir: Path, base_url: str, raw_url: str):
             build_dex(folder / "code" / "src", dex)
             extra[dex_path] = dex
         staged = Path(tmp, "plugin.lwp")
-        pack(folder, "skin.json", extra, staged)
+        pack(folder, "skin.json", extra, staged, {s for s in shots if s != manifest.get("preview")})
         digest = hashlib.sha256(staged.read_bytes()).hexdigest()
         name = f"{manifest['id']}-{manifest['version']}-{digest[:12]}.lwp"
         shutil.move(staged, out_dir / name)
@@ -168,6 +193,8 @@ def build_skin(folder: Path, out_dir: Path, base_url: str, raw_url: str):
         "version": manifest["version"],
         "description": manifest.get("description"),
         "preview": f"{raw_url}/skins/{folder.name}/{manifest['preview']}" if manifest.get("preview") else None,
+        "logo": f"{raw_url}/skins/{folder.name}/{logo}" if logo else None,
+        "images": [f"{raw_url}/skins/{folder.name}/{s}" for s in shots] or None,
         "download": f"{base_url}/{name}",
         "sha256": digest,
         "size": (out_dir / name).stat().st_size,
@@ -206,9 +233,10 @@ def build_sound(folder: Path, out_dir: Path, base_url: str, raw_url: str):
             raise PluginError(f"logo {logo!r} is missing")
         if (folder / logo).stat().st_size > MAX_LOGO:
             raise PluginError(f"logo is over {MAX_LOGO} bytes")
+    shots = screenshots(folder, manifest)
     with tempfile.TemporaryDirectory() as tmp:
         staged = Path(tmp, "plugin.lwp")
-        pack(folder, "sound.json", {}, staged)
+        pack(folder, "sound.json", {}, staged, set(shots))
         size = staged.stat().st_size
         if size > MAX_SOUND_LWP:
             raise PluginError(f"the package is {size} bytes, {MAX_SOUND_LWP} at most")
@@ -222,6 +250,7 @@ def build_sound(folder: Path, out_dir: Path, base_url: str, raw_url: str):
         "version": manifest["version"],
         "description": manifest.get("about"),
         "preview": f"{raw_url}/sounds/{folder.name}/{logo}" if logo else None,
+        "images": [f"{raw_url}/sounds/{folder.name}/{s}" for s in shots] or None,
         "download": f"{base_url}/{name}",
         "sha256": digest,
         "size": size,
