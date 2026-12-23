@@ -109,3 +109,6 @@ LastWave keeps a module near the song's own loudness, and switches off one the p
 ## Sharing it
 
 Put it in `sounds/<id>/sound.json`, where the folder is its `id`, and open a pull request. Raise `version` with every update.
+
+For a complete wet-only reverb send with filtering, ducking, controls and presets,
+see [Afterglow Reverb](../sounds/reverb/README.md). Its compatibility note lists the newer app features it needs.
