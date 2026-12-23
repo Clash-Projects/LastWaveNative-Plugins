@@ -81,6 +81,6 @@
     {"id": "humLow", "type": "tone", "shape": "sine", "freq": 50, "level": {"from": 0, "to": 0.012, "by": "$hum"}},
     {"id": "humHigh", "type": "tone", "shape": "triangle", "freq": 150, "level": {"from": 0, "to": 0.004, "by": "$hum"}},
     {"id": "humBoth", "type": "mix", "in": "humLow", "with": "humHigh"},
-    {"id": "out", "type": "mix", "in": "withDust", "with": "humBoth"}
+    {"id": "out", "type": "mix", "in": "withDust", "with": "humBoth", "level": 0.62, "withLevel": 0.62}
   ]
 }
