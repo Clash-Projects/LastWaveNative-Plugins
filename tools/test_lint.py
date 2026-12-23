@@ -33,10 +33,17 @@ class LintTest(unittest.TestCase):
     def test_weights_and_hidden_parts_take_no_room(self):
         page = skin([{"type": "column", "height": 0.97, "children": [
             {"type": "topbar"}, {"type": "lyrics", "weight": 1, "height": 1},
-            {"type": "box", "height": 0.8, "when": "$big=1"}, {"type": "box", "height": 0.8, "when": "landscape"},
+            {"type": "box", "height": 0.8, "when": "$big=1"}, {"type": "box", "height": 0.6, "when": "landscape"},
             {"type": "box", "height": 0.8, "when": "!playing"}, {"type": "controls"}]}])
         page["settings"] = [{"id": "big", "default": False}]
         self.assertEqual(lint(page), [])
+
+    def test_a_stacked_cover_counts_its_pictures(self):
+        def page(**cover):
+            stack = {"type": "stack", "children": [{"type": "vector", "viewBox": "0 0 1 2", "width": 0.8}], **cover}
+            return skin([{"type": "column", "height": 0.97, "children": [{"type": "topbar"}, stack, {"type": "controls"}]}])
+        self.assertTrue(any("vanish" in w for w in lint(page())))
+        self.assertEqual(lint(page(shrink=True)), [])
 
     def test_contrast_reads_settings(self):
         page = skin([TOP, PLAY], foreground="$ink", background={"type": "color", "color": "#000"})

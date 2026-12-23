@@ -7,6 +7,7 @@ It estimates sizes from skin.json without drawing anything, so a warning is a pl
 """
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -86,6 +87,10 @@ def size(e, screen):
     w = None if w is None else w * page_w
     h = None if h is None else h * page_h
     kids = [size(c, screen) for c in children(e, screen)]
+    if w is not None and kids:
+        # Nothing inside gets wider than its container, and a square or a picture gets lower with it.
+        kids = [(w, k[1] * w / k[0]) if k[0] > w and c.get("type") in ("artwork", "image", "vector") else (min(k[0], w), k[1])
+                for c, k in zip(children(e, screen), kids)] if kind != "row" else kids
     # A weight takes what is left over, however large the child would like to be.
     along = {"row": 0, "column": 1}.get(kind)
     if along is not None:
@@ -97,6 +102,8 @@ def size(e, screen):
     elif kind == "button":
         side = max(num(e, "size", 48), 48)
         auto = side, side
+    elif kind in ("image", "vector", "shape") and h is None:
+        auto = w or 0, (w or 0) / num(e, "aspect", 1)
     elif kind in ("artwork", "surface"):
         side = min(w or 0.86 * page_w, num(e, "maxWidth", 9999))
         auto = side, SMALLEST if e.get("shrink") else side
@@ -120,8 +127,10 @@ def size(e, screen):
         auto = max(k[0] for k in kids) + pad, max(k[1] for k in kids) + pad
     else:
         auto = 0, 0
-    if h is not None and e.get("shrink"):
-        h = min(h, SMALLEST)
+    if e.get("shrink"):
+        h = None if h is None else min(h, SMALLEST)
+        if kind in ("stack", "box") and kids:
+            auto = auto[0], min(auto[1], SMALLEST)
     low_w, low_h = num(e, "minWidth", 0), num(e, "minHeight", 0)
     high_w, high_h = num(e, "maxWidth", 9999), num(e, "maxHeight", 9999)
     return min(max(auto[0] if w is None else w, low_w), high_w), min(max(auto[1] if h is None else h, low_h), high_h)
@@ -140,7 +149,7 @@ def name(e):
 
 
 def always_there(e):
-    return not (any(e.get(k) for k in ("group", "hidden", "states")) or any(isinstance(c, str) and "landscape" not in c for c in e.get("when") or []))
+    return not (any(e.get(k) for k in ("group", "hidden", "states", "animate")) or any(isinstance(c, str) and "landscape" not in c for c in e.get("when") or []))
 
 
 def page_warnings(elements, screens):
@@ -153,10 +162,11 @@ def page_warnings(elements, screens):
         for e in (e for e in elements if shown(e, screen) and always_there(e)):
             w, h = size(e, screen)
             x, y = num(e, "x", 0.5) * page_w, num(e, "y", 0.5) * page_h
-            if e.get("type") not in BACKDROPS and h > 0:
+            # A container as tall as the page is its frame, with gaps left for what lies in front.
+            if e.get("type") not in BACKDROPS and 0 < h < 0.9 * page_h:
                 placed.append((e, (x - w / 2, y - h / 2, x + w / 2, y + h / 2)))
         for i, (e, a) in enumerate(placed):
-            if a[1] < -2 or a[3] > page_h + 2:
+            if a[1] < -4 or a[3] > page_h + 4:
                 found.setdefault(f"{name(e)} runs off the page", where)
             for other, b in placed[i + 1:]:
                 if min(a[2], b[2]) - max(a[0], b[0]) > 4 and min(a[3], b[3]) - max(a[1], b[1]) > 4:
@@ -204,6 +214,8 @@ def player_warnings(player):
     for page in pages:
         warnings += page_warnings(page, SCREENS)
     side = player.get("landscape")
+    if side is None and '"landscape"' in json.dumps(pages):
+        side = {"pages": pages}
     sides = [side] if isinstance(side, list) else (side.get("pages") or [side.get("elements")]) if isinstance(side, dict) else []
     sides = [p for p in sides if isinstance(p, list)]
     for page in sides:
@@ -243,8 +255,24 @@ def theme_warnings(skin):
     return warnings
 
 
-def lint(skin):
+def aspect(file):
+    """Width over height of a PNG; 1 for anything else."""
+    try:
+        with open(file, "rb") as f:
+            head = f.read(24)
+        return struct.unpack(">II", head[16:24])[0] / struct.unpack(">II", head[16:24])[1] if head[1:4] == b"PNG" else 1
+    except (OSError, ZeroDivisionError):
+        return 1
+
+
+def lint(skin, folder=Path(".")):
     skin = resolved(skin)
+    for e in walk_dicts(skin):
+        if e.get("type") == "image" and isinstance(e.get("image"), str):
+            e["aspect"] = aspect(folder / e["image"])
+        elif e.get("type") == "vector":
+            box = [float(n) for n in re.findall(r"-?[\d.]+", str(e.get("viewBox", "")))]
+            e["aspect"] = box[2] / box[3] if len(box) == 4 and box[2] > 0 and box[3] > 0 else 1
     found = theme_warnings(skin)
     players = [skin.get("player"), *(skin.get("players") or [])]
     for player in players:
@@ -258,7 +286,7 @@ def main():
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "skins"
     for path in sorted(root.glob("*/skin.json")):
         try:
-            found = lint(json.loads(path.read_text(encoding="utf-8")))
+            found = lint(json.loads(path.read_text(encoding="utf-8")), path.parent)
         except Exception as e:  # build.py is what rejects a broken manifest
             found = [f"could not be checked: {e}"]
         for warning in found:

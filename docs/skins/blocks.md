@@ -53,7 +53,7 @@ small phone, while a `column` keeps them apart.
 | Key | Values |
 |---|---|
 | `minWidth`, `maxWidth`, `minHeight`, `maxHeight` | 0 to 2000 dp, on any element. They bound its `width`, `height` or natural size |
-| `shrink` | `true` on a child of a `column`: when the column is too short, this child gets smaller and the rest keep their size. A cover stays square. Without it the last children vanish |
+| `shrink` | `true` on a child of a `column`: when the column is too short, this child gets smaller and the rest keep their size. A cover stays square, and a `stack` or `box` shrinks as one picture with all it holds. Without it the last children vanish |
 
 ```json
 { "type": "column", "width": 0.92, "height": 0.97, "gap": 8, "children": [

@@ -3,7 +3,7 @@
   "id": "pop-cast",
   "name": "Pop Cast",
   "author": "LastWave",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Neo-brutalist pop-art audio studio: thick ink borders, hard shadows, pastel Mint, Buttercup & Lavender cards, custom home deck and 3 player styles.",
   "preview": "preview.png",
   "theme": {
@@ -332,265 +332,16 @@
       }
     },
     "elements": [
-      {
-        "type": "row",
-        "x": 0.5,
-        "y": 0.075,
-        "width": 0.90,
-        "arrange": "between",
-        "align": "center",
-        "children": [
-          {
-            "type": "button",
-            "action": "collapse",
-            "image": "icons/collapse.png",
-            "size": 46
-          },
-          {
-            "type": "stack",
-            "width": 0.46,
-            "height": 0.048,
-            "arrange": "center",
-            "align": "center",
-            "children": [
-              {
-                "type": "image",
-                "image": "img/pill-yellow.png",
-                "width": 0.46,
-                "height": 0.048
-              },
-              {
-                "type": "text",
-                "text": "NOW PLAYING",
-                "font": "fonts/SpaceMono-Bold.ttf",
-                "textSize": 12,
-                "color": "#121212",
-                "spacing": 0.08
-              }
-            ]
-          },
-          {
-            "type": "button",
-            "action": "menu",
-            "image": "icons/menu.png",
-            "size": 46
-          }
-        ]
-      },
-      {
-        "type": "image",
-        "x": 0.5,
-        "y": 0.34,
-        "width": 0.84,
-        "height": 0.40,
-        "image": "img/card-mint.png",
-        "animate": "thump",
-        "enter": "zoom"
-      },
-      {
-        "type": "artwork",
-        "x": 0.49,
-        "y": 0.332,
-        "width": 0.70,
-        "enter": { "animation": "zoom", "eachSong": true },
-        "on": { "like": "pop" },
-        "states": [
-          { "when": "!playing", "scale": 0.95, "transition": "spring" }
-        ]
-      },
-      {
-        "type": "image",
-        "x": 0.86,
-        "y": 0.165,
-        "width": 0.14,
-        "image": "img/sticker-spark.png",
-        "when": "$stickers",
-        "animate": "sparkFloat"
-      },
-      {
-        "type": "image",
-        "x": 0.17,
-        "y": 0.505,
-        "width": 0.24,
-        "image": "img/sticker-wave.png",
-        "when": "$stickers",
-        "animate": "waveBob"
-      },
-      {
-        "type": "column",
-        "x": 0.5,
-        "y": 0.605,
-        "width": 0.88,
-        "gap": 8,
-        "align": "center",
-        "children": [
-          {
-            "type": "text",
-            "text": "{title}",
-            "font": "fonts/sora_extrabold.ttf",
-            "textSize": 24,
-            "align": "center",
-            "color": "#121212"
-          },
-          {
-            "type": "box",
-            "color": "#F6E36B",
-            "borderWidth": 2,
-            "borderColor": "#121212",
-            "corner": 20,
-            "padding": 8,
-            "children": [
-              {
-                "type": "text",
-                "text": "{artist}",
-                "font": "fonts/SpaceMono-Bold.ttf",
-                "textSize": 12,
-                "align": "center",
-                "color": "#121212"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "column",
-        "x": 0.5,
-        "y": 0.715,
-        "width": 0.88,
-        "gap": 4,
-        "children": [
-          {
-            "type": "seekbar",
-            "width": 0.88
-          },
-          {
-            "type": "row",
-            "width": 0.88,
-            "arrange": "between",
-            "children": [
-              {
-                "type": "time",
-                "text": "{time}",
-                "font": "fonts/SpaceMono-Bold.ttf",
-                "textSize": 11,
-                "color": "#5A5852"
-              },
-              {
-                "type": "time",
-                "text": "-{left}",
-                "font": "fonts/SpaceMono-Bold.ttf",
-                "textSize": 11,
-                "color": "#5A5852"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "x": 0.5,
-        "y": 0.818,
-        "width": 0.90,
-        "arrange": "evenly",
-        "align": "center",
-        "children": [
-          {
-            "type": "button",
-            "action": "shuffle",
-            "image": "icons/shuffle.png",
-            "activeImage": "icons/shuffle-on.png",
-            "size": 48
-          },
-          {
-            "type": "button",
-            "action": "previous",
-            "image": "icons/prev.png",
-            "size": 56
-          },
-          {
-            "type": "button",
-            "action": "play",
-            "image": "icons/play.png",
-            "activeImage": "icons/pause.png",
-            "size": 82
-          },
-          {
-            "type": "button",
-            "action": "next",
-            "image": "icons/next.png",
-            "size": 56
-          },
-          {
-            "type": "button",
-            "action": "repeat",
-            "image": "icons/repeat.png",
-            "activeImage": "icons/repeat-on.png",
-            "size": 48
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "x": 0.5,
-        "y": 0.925,
-        "width": 0.88,
-        "gap": 10,
-        "arrange": "between",
-        "align": "center",
-        "children": [
-          {
-            "type": "button",
-            "action": "like",
-            "image": "icons/like.png",
-            "activeImage": "icons/liked.png",
-            "size": 48
-          },
-          {
-            "type": "row",
-            "weight": 1,
-            "color": "#FFFFFF",
-            "borderWidth": 2,
-            "borderColor": "#121212",
-            "corner": 22,
-            "padding": 10,
-            "gap": 6,
-            "arrange": "center",
-            "align": "center",
-            "action": "lyrics",
-            "children": [
-              {
-                "type": "text",
-                "text": "LYRICS",
-                "font": "fonts/SpaceMono-Bold.ttf",
-                "textSize": 12,
-                "color": "#121212"
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "weight": 1,
-            "color": "#B9B8FF",
-            "borderWidth": 2,
-            "borderColor": "#121212",
-            "corner": 22,
-            "padding": 10,
-            "gap": 6,
-            "arrange": "center",
-            "align": "center",
-            "action": "queue",
-            "children": [
-              {
-                "type": "text",
-                "text": "QUEUE",
-                "font": "fonts/SpaceMono-Bold.ttf",
-                "textSize": 12,
-                "color": "#121212"
-              }
-            ]
-          }
-        ]
-      }
+      {"type": "row", "x": 0.5, "y": 0.075, "width": 0.9, "arrange": "between", "align": "center", "children": [{"type": "button", "action": "collapse", "image": "icons/collapse.png", "size": 46}, {"type": "stack", "width": 0.46, "height": 0.048, "arrange": "center", "align": "center", "children": [{"type": "image", "image": "img/pill-yellow.png", "width": 0.46, "height": 0.048}, {"type": "text", "text": "NOW PLAYING", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "color": "#121212", "spacing": 0.08}]}, {"type": "button", "action": "menu", "image": "icons/menu.png", "size": 46}]},
+      {"type": "column", "x": 0.5, "y": 0.305, "height": 0.37, "children": [{"type": "stack", "shrink": true, "children": [{"type": "image", "width": 0.84, "image": "img/card-mint.png", "animate": "thump", "enter": "zoom"}, {"type": "column", "children": [{"type": "row", "children": [{"type": "artwork", "width": 0.7, "enter": {"animation": "zoom", "eachSong": true}, "on": {"like": "pop"}, "states": [{"when": "!playing", "scale": 0.95, "transition": "spring"}]}, {"type": "box", "width": 0.02, "height": 0.01, "color": "#00000000"}]}, {"type": "box", "width": 0.02, "height": 0.016, "color": "#00000000"}]}]}]},
+      {"type": "image", "x": 0.86, "y": 0.13, "width": 0.14, "image": "img/sticker-spark.png", "when": "$stickers", "animate": "sparkFloat"},
+      {"type": "image", "x": 0.17, "y": 0.47, "width": 0.24, "image": "img/sticker-wave.png", "when": "$stickers", "animate": "waveBob"},
+      {"type": "column", "x": 0.5, "y": 0.74, "width": 0.92, "height": 0.49, "arrange": "evenly", "children": [
+        {"type": "column", "width": 0.88, "gap": 8, "align": "center", "children": [{"type": "text", "text": "{title}", "font": "fonts/sora_extrabold.ttf", "textSize": 24, "align": "center", "color": "#121212"}, {"type": "box", "color": "#F6E36B", "borderWidth": 2, "borderColor": "#121212", "corner": 20, "padding": 8, "children": [{"type": "text", "text": "{artist}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "align": "center", "color": "#121212"}]}]},
+        {"type": "column", "width": 0.88, "gap": 4, "children": [{"type": "seekbar", "width": 0.88}, {"type": "row", "width": 0.88, "arrange": "between", "children": [{"type": "time", "text": "{time}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 11, "color": "#5A5852"}, {"type": "time", "text": "-{left}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 11, "color": "#5A5852"}]}]},
+        {"type": "row", "width": 0.9, "arrange": "evenly", "align": "center", "children": [{"type": "button", "action": "shuffle", "image": "icons/shuffle.png", "activeImage": "icons/shuffle-on.png", "size": 48}, {"type": "button", "action": "previous", "image": "icons/prev.png", "size": 56}, {"type": "button", "action": "play", "image": "icons/play.png", "activeImage": "icons/pause.png", "size": 82}, {"type": "button", "action": "next", "image": "icons/next.png", "size": 56}, {"type": "button", "action": "repeat", "image": "icons/repeat.png", "activeImage": "icons/repeat-on.png", "size": 48}]},
+        {"type": "row", "width": 0.88, "gap": 10, "arrange": "between", "align": "center", "children": [{"type": "button", "action": "like", "image": "icons/like.png", "activeImage": "icons/liked.png", "size": 48}, {"type": "row", "weight": 1, "color": "#FFFFFF", "borderWidth": 2, "borderColor": "#121212", "corner": 22, "padding": 10, "gap": 6, "arrange": "center", "align": "center", "action": "lyrics", "children": [{"type": "text", "text": "LYRICS", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "color": "#121212"}]}, {"type": "row", "weight": 1, "color": "#B9B8FF", "borderWidth": 2, "borderColor": "#121212", "corner": 22, "padding": 10, "gap": 6, "arrange": "center", "align": "center", "action": "queue", "children": [{"type": "text", "text": "QUEUE", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "color": "#121212"}]}]}
+      ]}
     ],
     "menu": [
       { "title": "Sleep timer", "action": "sleep_timer" },
@@ -637,156 +388,16 @@
         }
       },
       "elements": [
-        {
-          "type": "row",
-          "x": 0.5,
-          "y": 0.075,
-          "width": 0.90,
-          "arrange": "between",
-          "align": "center",
-          "children": [
-            { "type": "button", "action": "collapse", "image": "icons/collapse.png", "size": 46 },
-            {
-              "type": "box",
-              "color": "#B9B8FF",
-              "borderWidth": 2,
-              "borderColor": "#121212",
-              "corner": 20,
-              "padding": 8,
-              "children": [
-                { "type": "text", "text": "ON AIR · {index}/{count}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 11, "color": "#121212" }
-              ]
-            },
-            { "type": "button", "action": "menu", "image": "icons/menu.png", "size": 46 }
-          ]
-        },
-        {
-          "type": "image",
-          "x": 0.5,
-          "y": 0.31,
-          "width": 0.82,
-          "height": 0.37,
-          "image": "img/card-lavender.png"
-        },
-        {
-          "type": "artwork",
-          "x": 0.49,
-          "y": 0.302,
-          "width": 0.64
-        },
-        {
-          "type": "column",
-          "x": 0.5,
-          "y": 0.55,
-          "width": 0.88,
-          "gap": 4,
-          "align": "start",
-          "children": [
-            { "type": "text", "text": "{title}", "font": "fonts/sora_extrabold.ttf", "textSize": 22, "align": "start", "color": "#121212" },
-            { "type": "text", "text": "{artist} · {album}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "align": "start", "color": "#5A5852" }
-          ]
-        },
-        {
-          "type": "box",
-          "x": 0.5,
-          "y": 0.645,
-          "width": 0.88,
-          "color": "#9BF0C7",
-          "borderWidth": 2,
-          "borderColor": "#121212",
-          "corner": 16,
-          "padding": 10,
-          "when": "singing",
-          "children": [
-            { "type": "text", "text": "“{line}”", "font": "fonts/sora_extrabold.ttf", "textSize": 14, "align": "center", "color": "#121212" }
-          ]
-        },
-        {
-          "type": "column",
-          "x": 0.5,
-          "y": 0.725,
-          "width": 0.88,
-          "gap": 4,
-          "children": [
-            { "type": "progress", "style": "segments", "steps": 32, "thickness": 10, "seek": true, "color": "#121212", "track": "#DDD8C8", "width": 0.88 },
-            {
-              "type": "row",
-              "width": 0.88,
-              "arrange": "between",
-              "children": [
-                { "type": "time", "text": "{time}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 11, "color": "#121212" },
-                { "type": "time", "text": "{duration}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 11, "color": "#5A5852" }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "x": 0.5,
-          "y": 0.83,
-          "width": 0.90,
-          "arrange": "evenly",
-          "align": "center",
-          "children": [
-            { "type": "button", "action": "previous", "image": "icons/prev.png", "size": 50 },
-            { "type": "button", "action": "back_10", "image": "icons/back10.png", "size": 54 },
-            { "type": "button", "action": "play", "image": "icons/play.png", "activeImage": "icons/pause.png", "size": 82 },
-            { "type": "button", "action": "forward_10", "image": "icons/fwd10.png", "size": 54 },
-            { "type": "button", "action": "next", "image": "icons/next.png", "size": 50 }
-          ]
-        },
-        {
-          "type": "row",
-          "x": 0.5,
-          "y": 0.93,
-          "width": 0.88,
-          "gap": 8,
-          "arrange": "evenly",
-          "align": "center",
-          "children": [
-            {
-              "type": "box",
-              "color": "#F6E36B",
-              "borderWidth": 2,
-              "borderColor": "#121212",
-              "corner": 18,
-              "padding": 8,
-              "action": "speed",
-              "children": [{ "type": "text", "text": "{speed}x", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "color": "#121212" }]
-            },
-            {
-              "type": "box",
-              "color": "#FFFFFF",
-              "borderWidth": 2,
-              "borderColor": "#121212",
-              "corner": 18,
-              "padding": 8,
-              "action": "sleep_timer",
-              "children": [{ "type": "text", "text": "SLEEP", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "color": "#121212" }]
-            },
-            {
-              "type": "box",
-              "color": "#FFFFFF",
-              "borderWidth": 2,
-              "borderColor": "#121212",
-              "corner": 18,
-              "padding": 8,
-              "action": "lyrics",
-              "children": [{ "type": "text", "text": "LYRICS", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "color": "#121212" }]
-            },
-            {
-              "type": "box",
-              "color": "#FFB4A2",
-              "borderWidth": 2,
-              "borderColor": "#121212",
-              "corner": 18,
-              "padding": 8,
-              "action": "queue",
-              "children": [{ "type": "text", "text": "QUEUE", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "color": "#121212" }]
-            }
-          ]
-        }
-      ]
+      {"type": "row", "x": 0.5, "y": 0.075, "width": 0.9, "arrange": "between", "align": "center", "children": [{"type": "button", "action": "collapse", "image": "icons/collapse.png", "size": 46}, {"type": "box", "color": "#B9B8FF", "borderWidth": 2, "borderColor": "#121212", "corner": 20, "padding": 8, "children": [{"type": "text", "text": "ON AIR · {index}/{count}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 11, "color": "#121212"}]}, {"type": "button", "action": "menu", "image": "icons/menu.png", "size": 46}]},
+      {"type": "column", "x": 0.5, "y": 0.305, "height": 0.37, "children": [{"type": "stack", "shrink": true, "children": [{"type": "image", "width": 0.82, "image": "img/card-lavender.png"}, {"type": "column", "children": [{"type": "row", "children": [{"type": "artwork", "width": 0.64}, {"type": "box", "width": 0.02, "height": 0.01, "color": "#00000000"}]}, {"type": "box", "width": 0.02, "height": 0.016, "color": "#00000000"}]}]}]},
+      {"type": "column", "x": 0.5, "y": 0.74, "width": 0.92, "height": 0.49, "arrange": "evenly", "children": [
+        {"type": "column", "width": 0.88, "gap": 4, "align": "start", "children": [{"type": "text", "text": "{title}", "font": "fonts/sora_extrabold.ttf", "textSize": 22, "align": "start", "color": "#121212"}, {"type": "text", "text": "{artist} · {album}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "align": "start", "color": "#5A5852"}]},
+        {"type": "stack", "width": 0.88, "minHeight": 38, "children": [{"type": "box", "width": 0.88, "color": "#9BF0C7", "borderWidth": 2, "borderColor": "#121212", "corner": 16, "padding": 10, "when": "singing", "children": [{"type": "text", "text": "“{line}”", "font": "fonts/sora_extrabold.ttf", "textSize": 14, "align": "center", "color": "#121212"}]}]},
+        {"type": "column", "width": 0.88, "gap": 4, "children": [{"type": "progress", "style": "segments", "steps": 32, "thickness": 10, "seek": true, "color": "#121212", "track": "#DDD8C8", "width": 0.88}, {"type": "row", "width": 0.88, "arrange": "between", "children": [{"type": "time", "text": "{time}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 11, "color": "#121212"}, {"type": "time", "text": "{duration}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 11, "color": "#5A5852"}]}]},
+        {"type": "row", "width": 0.9, "arrange": "evenly", "align": "center", "children": [{"type": "button", "action": "previous", "image": "icons/prev.png", "size": 50}, {"type": "button", "action": "back_10", "image": "icons/back10.png", "size": 54}, {"type": "button", "action": "play", "image": "icons/play.png", "activeImage": "icons/pause.png", "size": 82}, {"type": "button", "action": "forward_10", "image": "icons/fwd10.png", "size": 54}, {"type": "button", "action": "next", "image": "icons/next.png", "size": 50}]},
+        {"type": "row", "width": 0.88, "gap": 8, "arrange": "evenly", "align": "center", "children": [{"type": "box", "color": "#F6E36B", "borderWidth": 2, "borderColor": "#121212", "corner": 18, "padding": 8, "action": "speed", "children": [{"type": "text", "text": "{speed}x", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "color": "#121212"}]}, {"type": "box", "color": "#FFFFFF", "borderWidth": 2, "borderColor": "#121212", "corner": 18, "padding": 8, "action": "sleep_timer", "children": [{"type": "text", "text": "SLEEP", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "color": "#121212"}]}, {"type": "box", "color": "#FFFFFF", "borderWidth": 2, "borderColor": "#121212", "corner": 18, "padding": 8, "action": "lyrics", "children": [{"type": "text", "text": "LYRICS", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "color": "#121212"}]}, {"type": "box", "color": "#FFB4A2", "borderWidth": 2, "borderColor": "#121212", "corner": 18, "padding": 8, "action": "queue", "children": [{"type": "text", "text": "QUEUE", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "color": "#121212"}]}]}
+      ]}
+    ]
     },
     {
       "id": "vinyl",
@@ -830,84 +441,16 @@
         }
       },
       "elements": [
-        {
-          "type": "row",
-          "x": 0.5,
-          "y": 0.075,
-          "width": 0.90,
-          "arrange": "between",
-          "align": "center",
-          "children": [
-            { "type": "button", "action": "collapse", "image": "icons/collapse.png", "size": 46 },
-            {
-              "type": "box",
-              "color": "#9BF0C7",
-              "borderWidth": 2,
-              "borderColor": "#121212",
-              "corner": 20,
-              "padding": 8,
-              "children": [{ "type": "text", "text": "SPIN DECK", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "color": "#121212" }]
-            },
-            { "type": "button", "action": "menu", "image": "icons/menu.png", "size": 46 }
-          ]
-        },
-        {
-          "type": "image",
-          "x": 0.5,
-          "y": 0.34,
-          "width": 0.84,
-          "height": 0.40,
-          "image": "img/card-yellow.png"
-        },
-        {
-          "type": "artwork",
-          "x": 0.49,
-          "y": 0.332,
-          "width": 0.68
-        },
-        {
-          "type": "image",
-          "x": 0.84,
-          "y": 0.49,
-          "width": 0.16,
-          "image": "img/sticker-badge.png",
-          "when": "$stickers",
-          "animation": { "type": "beat", "amount": 0.25 }
-        },
-        {
-          "type": "column",
-          "x": 0.5,
-          "y": 0.61,
-          "width": 0.88,
-          "gap": 6,
-          "align": "center",
-          "children": [
-            { "type": "text", "text": "{title}", "font": "fonts/sora_extrabold.ttf", "textSize": 24, "align": "center", "color": "#121212" },
-            { "type": "text", "text": "{artist}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 13, "align": "center", "color": "#5A5852" }
-          ]
-        },
-        {
-          "type": "seekbar",
-          "x": 0.5,
-          "y": 0.71,
-          "width": 0.86
-        },
-        {
-          "type": "row",
-          "x": 0.5,
-          "y": 0.82,
-          "width": 0.90,
-          "arrange": "evenly",
-          "align": "center",
-          "children": [
-            { "type": "button", "action": "like", "image": "icons/like.png", "activeImage": "icons/liked.png", "size": 48 },
-            { "type": "button", "action": "previous", "image": "icons/prev.png", "size": 56 },
-            { "type": "button", "action": "play", "image": "icons/play.png", "activeImage": "icons/pause.png", "size": 82 },
-            { "type": "button", "action": "next", "image": "icons/next.png", "size": 56 },
-            { "type": "button", "action": "queue", "image": "icons/queue.png", "size": 48 }
-          ]
-        }
-      ]
+      {"type": "row", "x": 0.5, "y": 0.075, "width": 0.9, "arrange": "between", "align": "center", "children": [{"type": "button", "action": "collapse", "image": "icons/collapse.png", "size": 46}, {"type": "box", "color": "#9BF0C7", "borderWidth": 2, "borderColor": "#121212", "corner": 20, "padding": 8, "children": [{"type": "text", "text": "SPIN DECK", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "color": "#121212"}]}, {"type": "button", "action": "menu", "image": "icons/menu.png", "size": 46}]},
+      {"type": "column", "x": 0.5, "y": 0.305, "height": 0.37, "children": [{"type": "stack", "shrink": true, "children": [{"type": "image", "width": 0.84, "image": "img/card-yellow.png"}, {"type": "column", "children": [{"type": "row", "children": [{"type": "artwork", "width": 0.68}, {"type": "box", "width": 0.02, "height": 0.01, "color": "#00000000"}]}, {"type": "box", "width": 0.02, "height": 0.016, "color": "#00000000"}]}]}]},
+      {"type": "image", "x": 0.84, "y": 0.455, "width": 0.16, "image": "img/sticker-badge.png", "when": "$stickers", "animation": {"type": "beat", "amount": 0.25}},
+      {"type": "column", "x": 0.5, "y": 0.74, "width": 0.92, "height": 0.49, "arrange": "evenly", "children": [
+        {"type": "column", "width": 0.88, "gap": 6, "align": "center", "children": [{"type": "text", "text": "{title}", "font": "fonts/sora_extrabold.ttf", "textSize": 24, "align": "center", "color": "#121212"}, {"type": "text", "text": "{artist}", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 13, "align": "center", "color": "#5A5852"}]},
+        {"type": "seekbar", "width": 0.86},
+        {"type": "row", "width": 0.9, "arrange": "evenly", "align": "center", "children": [{"type": "button", "action": "like", "image": "icons/like.png", "activeImage": "icons/liked.png", "size": 48}, {"type": "button", "action": "previous", "image": "icons/prev.png", "size": 56}, {"type": "button", "action": "play", "image": "icons/play.png", "activeImage": "icons/pause.png", "size": 82}, {"type": "button", "action": "next", "image": "icons/next.png", "size": 56}, {"type": "button", "action": "queue", "image": "icons/queue.png", "size": 48}]},
+        {"type": "box", "color": "#FFFFFF", "borderWidth": 2, "borderColor": "#121212", "corner": 18, "padding": 8, "action": "lyrics", "children": [{"type": "text", "text": "LYRICS", "font": "fonts/SpaceMono-Bold.ttf", "textSize": 12, "color": "#121212"}]}
+      ]}
+    ]
     }
   ],
   "pages": [

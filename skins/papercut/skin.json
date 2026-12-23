@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "papercut", "name": "Papercut", "author": "LastWave", "version": "1.0",
+ "format": 1, "id": "papercut", "name": "Papercut", "author": "LastWave", "version": "1.1",
  "description": "A living paper collage. Hills, suns and seaweed cut from the cover's own colours move with the music, and a paper boat sails through every song. Three players: Pop-Up Book, Scissors and Light Box",
  "preview": "preview.png",
  "theme": {
@@ -69,12 +69,9 @@
   "menu": [{"title": "Song card", "action": "sheet:card"}, {"title": "Sound box", "action": "sheet:sound"}],
   "pages": [
    [
-    {
-     "type": "stack", "rotation": -2, "origin": [0.5, 1], "animation": {"type": "sway", "seconds": 5, "amount": 0.18}, "on": {"song": "popup", "open": "popup"},
-     "states": [{"when": "paused", "rotate": 0, "scale": 0.96, "transition": {"stiffness": 120, "damping": 0.5}}],
-     "children": [{"type": "stack", "color": "#FFFDF8", "padding": 9, "corner": 6, "children": [{"type": "artwork", "width": 0.64}]}], "x": 0.5, "y": 0.28,
-     "when": ["!landscape", "$fit=0"]
-    },
+    {"type": "column", "x": 0.5, "y": 0.27, "height": 0.345, "arrange": "end", "when": ["!landscape", "$fit=0"], "children": [
+        {"shrink": true, "type": "stack", "rotation": -2, "origin": [0.5, 1], "animation": {"type": "sway", "seconds": 5, "amount": 0.18}, "on": {"song": "popup", "open": "popup"}, "states": [{"when": "paused", "rotate": 0, "scale": 0.96, "transition": {"stiffness": 120, "damping": 0.5}}], "children": [{"type": "stack", "color": "#FFFDF8", "padding": 9, "corner": 6, "children": [{"type": "artwork", "width": 0.64}]}]}
+       ]},
     {
      "type": "stack", "rotation": -2, "origin": [0.5, 1], "animation": {"type": "sway", "seconds": 5, "amount": 0.18}, "on": {"song": "popup", "open": "popup"},
      "states": [{"when": "paused", "rotate": 0, "scale": 0.96, "transition": {"stiffness": 120, "damping": 0.5}}],
@@ -124,7 +121,7 @@
      ]
     },
     {
-     "type": "column", "x": 0.5, "y": 0.785, "width": 0.89, "height": 0.42, "gap": 3, "arrange": "end", "align": "center", "when": "!landscape",
+     "type": "column", "x": 0.5, "y": 0.72, "width": 0.89, "height": 0.55, "gap": 3, "arrange": "end", "align": "center", "when": "!landscape",
      "children": [
       {"type": "text", "text": "{title}", "textSize": "$titlesize", "color": "$ink", "font": "fonts/BagelFatOne-Regular.ttf", "align": "start", "width": 1, "height": 0.098, "enter": {"animation": "settle", "eachSong": true}, "when": "$fit=0"},
       {"type": "text", "text": "{title}", "textSize": 24, "color": "$ink", "font": "fonts/BagelFatOne-Regular.ttf", "align": "start", "width": 1, "enter": {"animation": "settle", "eachSong": true}, "when": "$fit=1"},
@@ -924,14 +921,6 @@
    "menu": [{"title": "Song card", "action": "sheet:card"}, {"title": "Sound box", "action": "sheet:sound"}],
    "pages": [
     [
-     {
-      "type": "stack", "animation": {"type": "float", "seconds": 6, "amount": 0.2}, "on": {"song": "snip", "open": "snip"}, "x": 0.5, "y": 0.29,
-      "when": ["!landscape", "$fit=0"], "children": [{"type": "artwork", "width": 0.92}]
-     },
-     {
-      "type": "stack", "animation": {"type": "float", "seconds": 6, "amount": 0.2}, "on": {"song": "snip", "open": "snip"}, "x": 0.5, "y": 0.265,
-      "when": ["!landscape", "$fit=1"], "children": [{"type": "artwork", "width": 0.68}]
-     },
      {"type": "box", "x": 0.5, "y": 0.28, "width": 0.5, "height": 0.24, "color": "#00000000", "action": "set:cut=1", "when": ["$cut=0", "!landscape"]},
      {"type": "box", "x": 0.5, "y": 0.28, "width": 0.5, "height": 0.24, "color": "#00000000", "action": "set:cut=2", "when": ["$cut=1", "!landscape"]},
      {"type": "box", "x": 0.5, "y": 0.28, "width": 0.5, "height": 0.24, "color": "#00000000", "action": "set:cut=3", "when": ["$cut=2", "!landscape"]},
@@ -979,7 +968,9 @@
          }
         ]
        },
-       {"type": "spacer", "weight": 1},
+       {"shrink": true, "type": "stack", "animation": {"type": "float", "seconds": 6, "amount": 0.2}, "on": {"song": "snip", "open": "snip"}, "when": ["$fit=1"], "children": [{"type": "artwork", "width": 0.68}]},
+         {"shrink": true, "type": "stack", "animation": {"type": "float", "seconds": 6, "amount": 0.2}, "on": {"song": "snip", "open": "snip"}, "when": ["$fit=0"], "children": [{"type": "artwork", "width": 0.92}]},
+         {"type": "spacer", "weight": 1},
        {"type": "text", "text": "{title}", "textSize": "$titlesize", "color": "$ink", "font": "fonts/BagelFatOne-Regular.ttf", "align": "center", "width": 1, "height": 0.098, "enter": {"animation": "settle", "eachSong": true}, "when": "$fit=0"},
        {"type": "text", "text": "{title}", "textSize": 24, "color": "$ink", "font": "fonts/BagelFatOne-Regular.ttf", "align": "center", "width": 1, "enter": {"animation": "settle", "eachSong": true}, "when": "$fit=1"},
        {
@@ -1743,20 +1734,6 @@
    "pages": [
     [
      {
-      "type": "stack", "color": "$card", "corner": 18, "padding": 9, "rotation": -1.2, "x": 0.5, "y": 0.435, "when": ["!landscape", "$fit=0", "$captions", "singing"],
-      "on": {"line": "nudge"},
-      "children": [
-       {"type": "lyrics", "width": 0.8, "height": 0.08, "lyrics": {"style": "custom", "font": "fonts/BagelFatOne-Regular.ttf", "weight": 400, "textSize": 19, "align": "center", "anchor": 0.5, "gap": 0, "lines": 1, "past": {"color": "$faint", "opacity": 0.8, "scale": 0.84}, "current": {"color": "$ink"}, "next": {"color": "$faint", "scale": 0.84}, "unsung": "$faint", "transition": 380, "bounce": 0.45, "fade": 0, "subLineSize": 15, "subLineColor": "$soft", "word": {"animation": {"easing": "ease-out", "keyframes": [{"y": 0, "rotate": 0, "scale": 1, "color": "$faint"}, {"at": 0.15, "y": -7, "rotate": -6, "scale": 1.18, "color": "$hot"}, {"at": 0.4, "y": -3, "rotate": 4, "scale": 1.1, "color": "$hot"}, {"at": 0.7, "y": -1, "rotate": -1.5, "scale": 1.03, "color": "$hot"}, {"y": 0, "rotate": 0, "scale": 1, "color": "$ink"}]}, "past": {"color": "$ink"}, "upcoming": {"color": "$faint"}}}}
-      ]
-     },
-     {
-      "type": "stack", "color": "$card", "corner": 18, "padding": 9, "rotation": -1.2, "x": 0.5, "y": 0.395, "when": ["!landscape", "$fit=1", "$captions", "singing"],
-      "on": {"line": "nudge"},
-      "children": [
-       {"type": "lyrics", "width": 0.8, "height": 0.08, "lyrics": {"style": "custom", "font": "fonts/BagelFatOne-Regular.ttf", "weight": 400, "textSize": 19, "align": "center", "anchor": 0.5, "gap": 0, "lines": 1, "past": {"color": "$faint", "opacity": 0.8, "scale": 0.84}, "current": {"color": "$ink"}, "next": {"color": "$faint", "scale": 0.84}, "unsung": "$faint", "transition": 380, "bounce": 0.45, "fade": 0, "subLineSize": 15, "subLineColor": "$soft", "word": {"animation": {"easing": "ease-out", "keyframes": [{"y": 0, "rotate": 0, "scale": 1, "color": "$faint"}, {"at": 0.15, "y": -7, "rotate": -6, "scale": 1.18, "color": "$hot"}, {"at": 0.4, "y": -3, "rotate": 4, "scale": 1.1, "color": "$hot"}, {"at": 0.7, "y": -1, "rotate": -1.5, "scale": 1.03, "color": "$hot"}, {"y": 0, "rotate": 0, "scale": 1, "color": "$ink"}]}, "past": {"color": "$ink"}, "upcoming": {"color": "$faint"}}}}
-      ]
-     },
-     {
       "type": "column", "x": 0.5, "y": 0.5, "width": 0.9, "height": 0.97, "gap": 4, "align": "center", "arrange": "center", "when": "!landscape",
       "children": [
        {
@@ -1800,7 +1777,9 @@
         ]
        },
        {"type": "spacer", "weight": 1},
-       {"type": "text", "text": "{title}", "textSize": "$titlesize", "color": "$ink", "font": "fonts/BagelFatOne-Regular.ttf", "align": "start", "width": 1, "height": 0.098, "enter": {"animation": "settle", "eachSong": true}, "when": "$fit=0"},
+       {"type": "stack", "color": "$card", "corner": 18, "padding": 9, "rotation": -1.2, "when": ["$fit=1", "$captions", "singing"], "on": {"line": "nudge"}, "children": [{"type": "lyrics", "width": 0.8, "height": 0.08, "lyrics": {"style": "custom", "font": "fonts/BagelFatOne-Regular.ttf", "weight": 400, "textSize": 19, "align": "center", "anchor": 0.5, "gap": 0, "lines": 1, "past": {"color": "$faint", "opacity": 0.8, "scale": 0.84}, "current": {"color": "$ink"}, "next": {"color": "$faint", "scale": 0.84}, "unsung": "$faint", "transition": 380, "bounce": 0.45, "fade": 0, "subLineSize": 15, "subLineColor": "$soft", "word": {"animation": {"easing": "ease-out", "keyframes": [{"y": 0, "rotate": 0, "scale": 1, "color": "$faint"}, {"at": 0.15, "y": -7, "rotate": -6, "scale": 1.18, "color": "$hot"}, {"at": 0.4, "y": -3, "rotate": 4, "scale": 1.1, "color": "$hot"}, {"at": 0.7, "y": -1, "rotate": -1.5, "scale": 1.03, "color": "$hot"}, {"y": 0, "rotate": 0, "scale": 1, "color": "$ink"}]}, "past": {"color": "$ink"}, "upcoming": {"color": "$faint"}}}}]},
+         {"type": "stack", "color": "$card", "corner": 18, "padding": 9, "rotation": -1.2, "when": ["$fit=0", "$captions", "singing"], "on": {"line": "nudge"}, "children": [{"type": "lyrics", "width": 0.8, "height": 0.08, "lyrics": {"style": "custom", "font": "fonts/BagelFatOne-Regular.ttf", "weight": 400, "textSize": 19, "align": "center", "anchor": 0.5, "gap": 0, "lines": 1, "past": {"color": "$faint", "opacity": 0.8, "scale": 0.84}, "current": {"color": "$ink"}, "next": {"color": "$faint", "scale": 0.84}, "unsung": "$faint", "transition": 380, "bounce": 0.45, "fade": 0, "subLineSize": 15, "subLineColor": "$soft", "word": {"animation": {"easing": "ease-out", "keyframes": [{"y": 0, "rotate": 0, "scale": 1, "color": "$faint"}, {"at": 0.15, "y": -7, "rotate": -6, "scale": 1.18, "color": "$hot"}, {"at": 0.4, "y": -3, "rotate": 4, "scale": 1.1, "color": "$hot"}, {"at": 0.7, "y": -1, "rotate": -1.5, "scale": 1.03, "color": "$hot"}, {"y": 0, "rotate": 0, "scale": 1, "color": "$ink"}]}, "past": {"color": "$ink"}, "upcoming": {"color": "$faint"}}}}]},
+         {"type": "text", "text": "{title}", "textSize": "$titlesize", "color": "$ink", "font": "fonts/BagelFatOne-Regular.ttf", "align": "start", "width": 1, "height": 0.098, "enter": {"animation": "settle", "eachSong": true}, "when": "$fit=0"},
        {"type": "text", "text": "{title}", "textSize": 24, "color": "$ink", "font": "fonts/BagelFatOne-Regular.ttf", "align": "start", "width": 1, "enter": {"animation": "settle", "eachSong": true}, "when": "$fit=1"},
        {
         "type": "row", "width": 1, "gap": 8, "align": "center",

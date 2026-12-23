@@ -3,7 +3,7 @@
  "id": "saturday-toon",
  "name": "Saturday Toon",
  "author": "LastWave, after pinakiroy695-boop",
- "version": "1.0.1",
+ "version": "1.0.2",
  "description": "A hand-inked Saturday-morning cartoon: the Toon-O-Vision set with a film-leader countdown, a 45 RPM deck and a full-screen comic page. POW! bursts, a live ticker and four paper stocks",
  "preview": "preview.png",
  "theme": {
@@ -868,7 +868,7 @@
        "weight": 1
       },
       {
-       "type": "stack",
+       "shrink": true, "type": "stack",
        "align": "center",
        "on": {
         "song": "jolt",
@@ -4872,7 +4872,7 @@
         "weight": 1
        },
        {
-        "type": "stack",
+        "shrink": true, "type": "stack",
         "align": "center",
         "on": {
          "song": "flip",
@@ -8532,7 +8532,7 @@
         "weight": 1
        },
        {
-        "type": "stack",
+        "shrink": true, "type": "stack",
         "animation": {
          "type": "float",
          "seconds": 4,
@@ -9257,7 +9257,7 @@
           "weight": 1
          },
          {
-          "type": "stack",
+          "shrink": true, "type": "stack",
           "animation": {
            "type": "float",
            "seconds": 4,

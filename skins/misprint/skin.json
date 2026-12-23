@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "1.0",
+ "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "1.1",
  "description": "A two-ink print shop. Covers and Canvas are screen-printed live, the second ink slips on every bass hit, and eight ink pairs recolour the whole app. Three players: The Press, Big Wheel and Billboard",
  "preview": "preview.png",
  "theme": {
@@ -64,7 +64,7 @@
  "appBackground": {"type": "shader", "shader": {"file": "shaders/screenfx.agsl", "animated": false, "uniforms": {"paper": "$papern", "ink": "$inkn", "spot": "$spotn"}}},
  "startup": {"image": "img/{$edition}/splash.png", "background": "$paper", "color": "$ink", "seconds": 1.6},
  "player": {
-  "name": "The Press", "foreground": "$ink", "accent": "$spot",
+  "name": "The Press", "foreground": "$ink", "accent": "$ink",
   "animations": {"slip": {"clock": "bass", "easing": "linear", "keyframes": [{"x": 0, "y": 0}, {"x": 3.2, "y": 2}]}, "slipbig": {"clock": "bass", "easing": "linear", "keyframes": [{"x": 2.5, "y": 2}, {"x": 8, "y": 5}]}, "away": {"seconds": 0.05, "keyframes": [{"x": 2000}]}, "roll": {"seconds": 1.05, "easing": "ease-in-out", "keyframes": [{"at": 0, "x": -2000, "y": -205, "opacity": 1}, {"at": 0.82, "x": -2000, "y": 215, "opacity": 1}, {"at": 1, "x": -2000, "y": 255, "opacity": 0}]}, "feed": {"seconds": 0.55, "easing": "ease-out", "keyframes": [{"y": -38, "rotate": -2.5, "scaleY": 0.94}, {"at": 0.55, "y": 6, "rotate": 0.8, "scaleY": 1.01}, {"y": 0, "rotate": 0, "scaleY": 1}]}, "stamp": {"seconds": 0.38, "keyframes": [{"scale": 1, "rotate": 0}, {"at": 0.25, "scale": 0.82, "rotate": -6}, {"at": 0.6, "scale": 1.1, "rotate": 3}, {"scale": 1, "rotate": 0}]}, "flip": {"seconds": 0.8, "easing": "ease-in-out", "keyframes": [{"rotateY": 0, "scale": 1}, {"at": 0.5, "rotateY": 180, "scale": 0.88}, {"rotateY": 360, "scale": 1}]}, "land": {"seconds": 0.5, "easing": "back-out", "keyframes": [{"y": -14, "rotate": -2, "opacity": 0}, {"y": 0, "rotate": 0, "opacity": 1}]}, "slam": {"seconds": 0.45, "easing": "back-out", "keyframes": [{"scale": 1.5, "rotate": -9, "opacity": 0}, {"scale": 1, "rotate": 0, "opacity": 1}]}},
   "menu": [{"title": "Job ticket", "action": "sheet:ticket"}, {"title": "Ink room", "action": "sheet:sound"}],
   "variants": [
@@ -149,7 +149,7 @@
       },
       {"type": "spacer", "weight": 1},
       {
-       "type": "stack", "on": {"song": "feed", "open": "feed"}, "origin": [0.5, 0],
+       "shrink": true, "type": "stack", "on": {"song": "feed", "open": "feed"}, "origin": [0.5, 0],
        "children": [
         {"type": "vector", "path": "M34 34H399V399H34Z", "viewBox": "0 0 400 400", "color": "$spot", "width": "$cover", "animate": "slipbig"},
         {"type": "vector", "path": "M0 16H12M16 0V12M400 16H388M384 0V12M0 384H12M16 400V388M400 384H388M384 400V388", "viewBox": "0 0 400 400", "color": "$ink", "width": "$cover", "stroke": 1.5},
@@ -901,7 +901,7 @@
  },
  "players": [
   {
-   "id": "big-wheel", "name": "Big Wheel", "foreground": "$ink", "accent": "$spot",
+   "id": "big-wheel", "name": "Big Wheel", "foreground": "$ink", "accent": "$ink",
    "animations": {"slip": {"clock": "bass", "easing": "linear", "keyframes": [{"x": 0, "y": 0}, {"x": 3.2, "y": 2}]}, "slipbig": {"clock": "bass", "easing": "linear", "keyframes": [{"x": 2.5, "y": 2}, {"x": 8, "y": 5}]}, "away": {"seconds": 0.05, "keyframes": [{"x": 2000}]}, "roll": {"seconds": 1.05, "easing": "ease-in-out", "keyframes": [{"at": 0, "x": -2000, "y": -205, "opacity": 1}, {"at": 0.82, "x": -2000, "y": 215, "opacity": 1}, {"at": 1, "x": -2000, "y": 255, "opacity": 0}]}, "feed": {"seconds": 0.55, "easing": "ease-out", "keyframes": [{"y": -38, "rotate": -2.5, "scaleY": 0.94}, {"at": 0.55, "y": 6, "rotate": 0.8, "scaleY": 1.01}, {"y": 0, "rotate": 0, "scaleY": 1}]}, "stamp": {"seconds": 0.38, "keyframes": [{"scale": 1, "rotate": 0}, {"at": 0.25, "scale": 0.82, "rotate": -6}, {"at": 0.6, "scale": 1.1, "rotate": 3}, {"scale": 1, "rotate": 0}]}, "flip": {"seconds": 0.8, "easing": "ease-in-out", "keyframes": [{"rotateY": 0, "scale": 1}, {"at": 0.5, "rotateY": 180, "scale": 0.88}, {"rotateY": 360, "scale": 1}]}, "land": {"seconds": 0.5, "easing": "back-out", "keyframes": [{"y": -14, "rotate": -2, "opacity": 0}, {"y": 0, "rotate": 0, "opacity": 1}]}, "slam": {"seconds": 0.45, "easing": "back-out", "keyframes": [{"scale": 1.5, "rotate": -9, "opacity": 0}, {"scale": 1, "rotate": 0, "opacity": 1}]}},
    "menu": [{"title": "Job ticket", "action": "sheet:ticket"}, {"title": "Ink room", "action": "sheet:sound"}],
    "variants": [
@@ -1661,7 +1661,7 @@
    "backgroundShader": {"file": "shaders/sheet.agsl", "animated": true, "beat": true, "uniforms": {"paper": "$papern", "ink": "$inkn", "spot": "$spotn", "loud": "$loud"}, "fallback": "$paper"}
   },
   {
-   "id": "billboard", "name": "Billboard", "foreground": "$ink", "accent": "$spot",
+   "id": "billboard", "name": "Billboard", "foreground": "$ink", "accent": "$ink",
    "animations": {"slip": {"clock": "bass", "easing": "linear", "keyframes": [{"x": 0, "y": 0}, {"x": 3.2, "y": 2}]}, "slipbig": {"clock": "bass", "easing": "linear", "keyframes": [{"x": 2.5, "y": 2}, {"x": 8, "y": 5}]}, "away": {"seconds": 0.05, "keyframes": [{"x": 2000}]}, "roll": {"seconds": 1.05, "easing": "ease-in-out", "keyframes": [{"at": 0, "x": -2000, "y": -205, "opacity": 1}, {"at": 0.82, "x": -2000, "y": 215, "opacity": 1}, {"at": 1, "x": -2000, "y": 255, "opacity": 0}]}, "feed": {"seconds": 0.55, "easing": "ease-out", "keyframes": [{"y": -38, "rotate": -2.5, "scaleY": 0.94}, {"at": 0.55, "y": 6, "rotate": 0.8, "scaleY": 1.01}, {"y": 0, "rotate": 0, "scaleY": 1}]}, "stamp": {"seconds": 0.38, "keyframes": [{"scale": 1, "rotate": 0}, {"at": 0.25, "scale": 0.82, "rotate": -6}, {"at": 0.6, "scale": 1.1, "rotate": 3}, {"scale": 1, "rotate": 0}]}, "flip": {"seconds": 0.8, "easing": "ease-in-out", "keyframes": [{"rotateY": 0, "scale": 1}, {"at": 0.5, "rotateY": 180, "scale": 0.88}, {"rotateY": 360, "scale": 1}]}, "land": {"seconds": 0.5, "easing": "back-out", "keyframes": [{"y": -14, "rotate": -2, "opacity": 0}, {"y": 0, "rotate": 0, "opacity": 1}]}, "slam": {"seconds": 0.45, "easing": "back-out", "keyframes": [{"scale": 1.5, "rotate": -9, "opacity": 0}, {"scale": 1, "rotate": 0, "opacity": 1}]}},
    "menu": [{"title": "Job ticket", "action": "sheet:ticket"}, {"title": "Ink room", "action": "sheet:sound"}],
    "variants": [
