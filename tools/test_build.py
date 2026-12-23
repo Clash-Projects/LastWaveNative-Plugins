@@ -38,6 +38,8 @@ class SoundTest(unittest.TestCase):
             source.mkdir()
             Path(source, "sound.json").write_text(json.dumps(manifest), encoding="utf-8")
             Path(source, "logo.png").write_bytes(b"picture")
+            if "screenshots" in manifest:
+                Path(source, "shot.png").write_bytes(b"picture")
             entry = build_sound(source, Path(tmp), "u", "r")
             return entry, Path(tmp, entry["download"].removeprefix("u/")).read_bytes()
 
@@ -49,20 +51,20 @@ class SoundTest(unittest.TestCase):
             self.assertEqual(z.namelist(), ["logo.png", "sound.json"])
 
     def test_screenshots_are_listed_but_not_packed(self):
-        good = {"id": "deep", "name": "Deep", "version": "1.0", "blocks": [{"type": "gain"}]}
-        entry, data = self.build(**good, screenshots=["logo.png"])
-        self.assertEqual(entry["images"], ["r/sounds/deep/logo.png"])
+        good = {"id": "deep", "name": "Deep", "version": "1.0", "logo": "logo.png", "blocks": [{"type": "gain"}]}
+        entry, data = self.build(**good, screenshots=["shot.png"])
+        self.assertEqual(entry["images"], ["r/sounds/deep/shot.png"])
         with zipfile.ZipFile(io.BytesIO(data)) as z:
-            self.assertEqual(z.namelist(), ["sound.json"])
+            self.assertEqual(z.namelist(), ["logo.png", "sound.json"])
         for wrong in ("logo.png", ["none.png"], ["../logo.png"], ["sound.json"], [1], ["logo.png"] * 9):
             with self.assertRaises(PluginError, msg=wrong):
                 self.build(**good, screenshots=wrong)
 
     def test_what_the_list_cannot_hold_is_refused(self):
-        good = {"id": "deep", "name": "Deep", "version": "1.0", "blocks": [{"type": "gain"}]}
+        good = {"id": "deep", "name": "Deep", "version": "1.0", "logo": "logo.png", "blocks": [{"type": "gain"}]}
         self.build(**good)
         for wrong in ({"id": "Deep"}, {"id": "other"}, {"name": " "}, {"version": "new"}, {"format": 2}, {"blocks": []},
-                      {"logo": "none.png"}, {"logo": "../logo.png"}, {"logo": {"shapes": []}}):
+                      {"logo": None}, {"logo": "none.png"}, {"logo": "../logo.png"}, {"logo": {"shapes": []}}):
             with self.assertRaises(PluginError, msg=wrong):
                 self.build(**{**good, **wrong})
 

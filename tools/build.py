@@ -226,17 +226,16 @@ def build_sound(folder: Path, out_dir: Path, base_url: str, raw_url: str):
     if not any(manifest.get(part) for part in ("blocks", "crossfade", "automix")):
         raise PluginError("it needs blocks, crossfade or automix")
     logo = manifest.get("logo")
-    if logo is not None:
-        if not isinstance(logo, str) or not LOGO.match(logo):
-            raise PluginError("logo must name a .png, .webp or .jpg next to sound.json")
-        if not (folder / logo).is_file():
-            raise PluginError(f"logo {logo!r} is missing")
-        if (folder / logo).stat().st_size > MAX_LOGO:
-            raise PluginError(f"logo is over {MAX_LOGO} bytes")
+    if not isinstance(logo, str) or not LOGO.match(logo):
+        raise PluginError("a sound module needs a logo: name a .png, .webp or .jpg next to sound.json")
+    if not (folder / logo).is_file():
+        raise PluginError(f"logo {logo!r} is missing")
+    if (folder / logo).stat().st_size > MAX_LOGO:
+        raise PluginError(f"logo is over {MAX_LOGO} bytes")
     shots = screenshots(folder, manifest)
     with tempfile.TemporaryDirectory() as tmp:
         staged = Path(tmp, "plugin.lwp")
-        pack(folder, "sound.json", {}, staged, set(shots))
+        pack(folder, "sound.json", {}, staged, set(shots) - {logo})
         size = staged.stat().st_size
         if size > MAX_SOUND_LWP:
             raise PluginError(f"the package is {size} bytes, {MAX_SOUND_LWP} at most")
@@ -249,7 +248,7 @@ def build_sound(folder: Path, out_dir: Path, base_url: str, raw_url: str):
         "author": manifest.get("author"),
         "version": manifest["version"],
         "description": manifest.get("about"),
-        "preview": f"{raw_url}/sounds/{folder.name}/{logo}" if logo else None,
+        "preview": f"{raw_url}/sounds/{folder.name}/{logo}",
         "images": [f"{raw_url}/sounds/{folder.name}/{s}" for s in shots] or None,
         "download": f"{base_url}/{name}",
         "sha256": digest,
