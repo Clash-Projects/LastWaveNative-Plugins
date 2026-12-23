@@ -4,16 +4,7 @@
   "author": "LastWave",
   "version": "2.0",
   "about": "Takes the singer out, or leaves only the singer, and moves the song to your key. How well depends on how the song was mixed.",
-  "logo": {
-    "size": 48,
-    "background": ["#FF4F81", "#FF9A3C"],
-    "shapes": [
-      {"path": "M24 7 a7 7 0 0 1 7 7 v8 a7 7 0 0 1 -14 0 v-8 a7 7 0 0 1 7 -7 Z", "fill": "#FFFFFF"},
-      {"path": "M17.5 13 H30.5 M17.5 17 H30.5 M17.5 21 H30.5", "stroke": "#FF6F6A", "width": 1.4},
-      {"path": "M12.5 21 v1.5 a11.5 11.5 0 0 0 23 0 V21 M24 34 v6 M17.5 40.5 h13", "stroke": "#FFFFFF", "width": 2.8},
-      {"path": "M38 8 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 Z", "fill": "#FFF3B0"}
-    ]
-  },
+  "logo": "logo.png",
   "controls": [
     {"id": "mode", "label": "Leave", "type": "choice", "options": ["The band", "A quiet guide", "Only the singer"]},
     {"id": "key", "label": "Key", "min": -6, "max": 6, "default": 0, "unit": "semitones", "step": 1, "about": "Down if it is too high for you, up if it is too low."},

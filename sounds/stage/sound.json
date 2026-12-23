@@ -4,20 +4,7 @@
   "author": "LastWave",
   "version": "2.0",
   "about": "Takes the music out of your head and puts a band in front of you, in a room you choose. For headphones.",
-  "logo": {
-    "size": 48,
-    "background": ["#0B3B4F", "#12A594"],
-    "shapes": [
-      {"path": "M7 37 L15 24 H33 L41 37 Z", "fill": "#0A2C3B"},
-      {"path": "M7 37 L15 24 H33 L41 37 Z", "stroke": "#8CF0DC", "width": 2},
-      {"path": "M24 24 V37", "stroke": "#2C7F7C", "width": 1.5},
-      {"path": "M19.5 24 L15.6 37 M28.5 24 L32.4 37", "stroke": "#2C7F7C", "width": 1.5},
-      {"path": "M19.8 19 a4.2 4.2 0 1 0 8.4 0 a4.2 4.2 0 1 0 -8.4 0 Z", "fill": "#FFFFFF"},
-      {"path": "M9.8 21 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 Z", "fill": "#FFC857"},
-      {"path": "M31.8 21 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 Z", "fill": "#FF7A6B"},
-      {"path": "M16 10 a11 11 0 0 1 16 0 M19.5 13.5 a6.2 6.2 0 0 1 9 0", "stroke": "#FFFFFF", "width": 2}
-    ]
-  },
+  "logo": "logo.png",
   "controls": [
     {"id": "venue", "label": "Place", "type": "choice", "options": ["Studio", "Living room", "Club", "Concert hall", "Cathedral"], "default": "Living room"},
     {"id": "room", "label": "Room", "min": 0, "max": 2, "default": 1},

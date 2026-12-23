@@ -1,10 +1,10 @@
 # Sound modules
 
-A sound module is one text file, `sound.json`. It can change the sound itself (8D, 3D, lo-fi, your own
+A sound module is a `.lwp`: a zip with `sound.json` and a logo at its root. It can change the sound itself (8D, 3D, lo-fi, your own
 effects) and how songs meet (crossfade and AutoMix). It holds no program code and cannot reach files,
 accounts or the internet.
 
-Add one in the app under **Settings → Sound modules**, with **+**. If something is wrong the app says what.
+Add one in the app under **Settings → Sound modules**, with **+**; while you are making it, `sound.json` alone works too. If something is wrong the app says what.
 
 ```json
 {
@@ -12,6 +12,7 @@ Add one in the app under **Settings → Sound modules**, with **+**. If somethin
   "name": "8D Orbit",
   "author": "You",
   "version": "1.0",
+  "logo": "logo.png",
   "about": "The song circles your head.",
   "controls": [{ "id": "room", "label": "Room", "min": 0, "max": 0.6, "default": 0.2 }],
   "movers": [{ "id": "turn", "type": "wave", "shape": "circle", "rate": 0.1 }],
@@ -28,21 +29,8 @@ The modules in [`sounds/`](../sounds) are full examples; [`sounds/orbit`](../sou
 
 ## Logo
 
-Drawn from shapes, so it is sharp at any size and needs no picture file. 4 KB at most. Without one the app shows the first letter of the name.
-
-```json
-"logo": {
-  "size": 48,
-  "background": ["#1A1446", "#6C3BE4"],
-  "shapes": [
-    { "path": "M6 27 a18 7.5 0 1 0 36 0 a18 7.5 0 1 0 -36 0 Z", "stroke": "#B9A5FF", "width": 2 },
-    { "path": "M15 22 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z", "fill": "#FFFFFF" }
-  ]
-}
-```
-
-`path` is SVG path data in a square of `size` by `size`; any drawing app can export it. `background` is one colour, or up to four from the
-top left to the bottom right. Colours are `#RRGGBB` or `#AARRGGBB`. 24 shapes at most. The app rounds the corners.
+`"logo": "logo.png"` names a picture next to `sound.json`: a square `.png`, `.webp` or `.jpg`, 512 by 512 works well, 512 KB at most.
+Fill it to the edges, the app rounds the corners. Without one the app shows the first letter of the name.
 
 ## Blocks
 
@@ -179,4 +167,4 @@ LastWave keeps a module near the song's own loudness, and switches off one the p
 
 ## Sharing it
 
-Put it in `sounds/<id>/sound.json`, where the folder is its `id`, and open a pull request. Raise `version` with every update.
+Put both files in `sounds/<id>/`, where the folder is its `id`, and open a pull request; CI packs the `.lwp`. Raise `version` with every update.

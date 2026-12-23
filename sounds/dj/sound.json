@@ -4,21 +4,7 @@
   "author": "LastWave",
   "version": "2.0",
   "about": "Silent until two songs meet, then one leaves with style while the next arrives. Needs Crossfade or AutoMix on.",
-  "logo": {
-    "size": 48,
-    "background": ["#0D0D12", "#30303F"],
-    "shapes": [
-      {"path": "M8 24 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0 Z", "fill": "#17171F"},
-      {"path": "M8 24 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0 Z", "stroke": "#5B5B75", "width": 1.5},
-      {"path": "M12 24 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0 Z", "stroke": "#3A3A4D", "width": 1},
-      {"path": "M15 24 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 Z", "stroke": "#3A3A4D", "width": 1},
-      {"path": "M24 24 m-6 0 a6 6 0 0 1 12 0 Z", "fill": "#25E0C8"},
-      {"path": "M24 24 m-6 0 a6 6 0 0 0 12 0 Z", "fill": "#FF3D81"},
-      {"path": "M22.4 24 a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0 Z", "fill": "#FFFFFF"},
-      {"path": "M41 9 L34.5 13 L30.5 22", "stroke": "#FFFFFF", "width": 2.4},
-      {"path": "M38.4 9 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0 Z", "fill": "#FFFFFF"}
-    ]
-  },
+  "logo": "logo.png",
   "crossfade": {"seconds": "$length", "curve": "$curve"},
   "automix": {"seconds": "$mixlength", "bassSwap": "$swap", "beatMatch": "$match"},
   "controls": [

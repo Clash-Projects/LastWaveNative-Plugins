@@ -4,18 +4,7 @@
   "author": "LastWave",
   "version": "2.0",
   "about": "The party is somewhere else in the building. Choose where you are, and how far the door is open.",
-  "logo": {
-    "size": 48,
-    "background": ["#151A2D", "#2F3E6B"],
-    "shapes": [
-      {"path": "M13 8 h22 v32 h-22 Z", "fill": "#0C1020"},
-      {"path": "M17 11 L31 15 V40 H17 Z", "fill": "#FFB454"},
-      {"path": "M17 11 L26 13.6 V40 H17 Z", "fill": "#E88B2E"},
-      {"path": "M22.200000000000003 27 a1.4 1.4 0 1 0 2.8 0 a1.4 1.4 0 1 0 -2.8 0 Z", "fill": "#3A2208"},
-      {"path": "M35.5 20 a6 6 0 0 1 0 9 M38.5 16.5 a11 11 0 0 1 0 16", "stroke": "#FFD79A", "width": 2},
-      {"path": "M6 40 H42", "stroke": "#6E7FB8", "width": 2}
-    ]
-  },
+  "logo": "logo.png",
   "controls": [
     {"id": "place", "label": "Where you are", "type": "choice", "options": ["Next room", "Upstairs", "Club toilet", "Neighbour", "Parked car", "Underwater"]},
     {"id": "door", "label": "Door", "min": 0, "max": 1, "default": 0, "about": "From shut to wide open."},

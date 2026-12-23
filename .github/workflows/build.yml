@@ -49,7 +49,7 @@ jobs:
         run: |
           gh release view lwp >/dev/null 2>&1 || gh release create lwp --title "Plugins" --notes "Built by CI from main. Install from the LastWave app or download a .lwp." --latest
           have=$(gh release view lwp --json assets --jq '.assets[].name')
-          for f in dist/*.lwp dist/sound-*.json; do
+          for f in dist/*.lwp; do
             n=$(basename "$f")
             grep -qxF "$n" <<<"$have" || gh release upload lwp "$f"
           done

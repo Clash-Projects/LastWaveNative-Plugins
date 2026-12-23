@@ -4,20 +4,7 @@
   "author": "LastWave",
   "version": "2.0",
   "about": "Five worn-out machines, from a cassette to a pocket radio, each with its own wobble, dust, hiss and tone.",
-  "logo": {
-    "size": 48,
-    "background": ["#F2A65A", "#C8553D"],
-    "shapes": [
-      {"path": "M8 14 h32 a3 3 0 0 1 3 3 v17 a3 3 0 0 1 -3 3 h-32 a3 3 0 0 1 -3 -3 v-17 a3 3 0 0 1 3 -3 Z", "fill": "#2B2118"},
-      {"path": "M10 17.5 h28 v11.5 h-28 Z", "fill": "#FFF1D6"},
-      {"path": "M10 17.5 h28 v2.6 h-28 Z", "fill": "#E4572E"},
-      {"path": "M14.6 24.5 a3.4 3.4 0 1 0 6.8 0 a3.4 3.4 0 1 0 -6.8 0 Z", "fill": "#2B2118"},
-      {"path": "M26.6 24.5 a3.4 3.4 0 1 0 6.8 0 a3.4 3.4 0 1 0 -6.8 0 Z", "fill": "#2B2118"},
-      {"path": "M16.7 24.5 a1.3 1.3 0 1 0 2.6 0 a1.3 1.3 0 1 0 -2.6 0 Z", "fill": "#FFF1D6"},
-      {"path": "M28.7 24.5 a1.3 1.3 0 1 0 2.6 0 a1.3 1.3 0 1 0 -2.6 0 Z", "fill": "#FFF1D6"},
-      {"path": "M15 37 l2.4 -5 h13.2 l2.4 5 Z", "fill": "#6B5645"}
-    ]
-  },
+  "logo": "logo.png",
   "controls": [
     {"id": "machine", "label": "Machine", "type": "choice", "options": ["Cassette", "VHS", "Old record", "Pocket radio", "Sampler"]},
     {"id": "age", "label": "Age", "min": 0, "max": 1, "default": 0.45},
