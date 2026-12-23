@@ -3,6 +3,7 @@
   "name": "Afterglow Reverb",
   "author": "LastWave",
   "version": "1.0",
+  "logo": "logo.png",
   "about": "From a close room to a dreamy hall. A filtered stereo tail with pre-delay and gentle ducking keeps the original song up front. No speed or pitch changes.",
   "controls": [
     { "id": "amount", "label": "Reverb", "min": 0, "max": 0.6, "default": 0.25, "group": "Mix", "about": "How much reverb joins the song. Zero leaves the original sound unchanged." },

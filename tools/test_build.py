@@ -1,9 +1,12 @@
 import hashlib
+import io
 import json
 import math
 import re
+import struct
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 from build import MAX_OLDER, PluginError, build_sound, older_versions
@@ -34,17 +37,22 @@ class SoundTest(unittest.TestCase):
             source = Path(tmp, folder)
             source.mkdir()
             Path(source, "sound.json").write_text(json.dumps(manifest), encoding="utf-8")
-            entry = build_sound(source, Path(tmp), "u")
+            Path(source, "logo.png").write_bytes(b"picture")
+            entry = build_sound(source, Path(tmp), "u", "r")
             return entry, Path(tmp, entry["download"].removeprefix("u/")).read_bytes()
 
-    def test_the_file_is_the_one_in_the_list(self):
-        entry, data = self.build(id="deep", name="Deep", version="1.0", about="Low", blocks=[{"type": "gain"}])
+    def test_the_package_is_the_one_in_the_list(self):
+        entry, data = self.build(id="deep", name="Deep", version="1.0", about="Low", logo="logo.png", blocks=[{"type": "gain"}])
         self.assertEqual((entry["description"], entry["size"], entry["sha256"]), ("Low", len(data), hashlib.sha256(data).hexdigest()))
+        self.assertEqual(entry["preview"], "r/sounds/deep/logo.png")
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            self.assertEqual(z.namelist(), ["logo.png", "sound.json"])
 
     def test_what_the_list_cannot_hold_is_refused(self):
         good = {"id": "deep", "name": "Deep", "version": "1.0", "blocks": [{"type": "gain"}]}
         self.build(**good)
-        for wrong in ({"id": "Deep"}, {"id": "other"}, {"name": " "}, {"version": "new"}, {"format": 2}, {"blocks": []}):
+        for wrong in ({"id": "Deep"}, {"id": "other"}, {"name": " "}, {"version": "new"}, {"format": 2}, {"blocks": []},
+                      {"logo": "none.png"}, {"logo": "../logo.png"}, {"logo": {"shapes": []}}):
             with self.assertRaises(PluginError, msg=wrong):
                 self.build(**{**good, **wrong})
 
@@ -59,13 +67,25 @@ class ReverbModuleTest(unittest.TestCase):
 
     def test_the_actual_module_builds_and_is_published_without_extra_files(self):
         with tempfile.TemporaryDirectory() as tmp:
-            entry = build_sound(self.folder, Path(tmp), "u")
-            self.assertEqual(Path(tmp, entry["download"].removeprefix("u/")).read_bytes(), self.data)
+            entry = build_sound(self.folder, Path(tmp), "u", "r")
+            package = Path(tmp, entry["download"].removeprefix("u/")).read_bytes()
+            with zipfile.ZipFile(io.BytesIO(package)) as archive:
+                self.assertEqual(archive.namelist(), ["logo.png", "sound.json"])
+                self.assertEqual(archive.read("sound.json"), self.data)
+                self.assertEqual(archive.read("logo.png"), (self.folder / "logo.png").read_bytes())
             self.assertEqual(entry["id"], "reverb")
             self.assertEqual(entry["name"], "Afterglow Reverb")
-            self.assertEqual(entry["sha256"], hashlib.sha256(self.data).hexdigest())
+            self.assertEqual(entry["preview"], "r/sounds/reverb/logo.png")
+            self.assertEqual(entry["sha256"], hashlib.sha256(package).hexdigest())
+            self.assertEqual(entry["size"], len(package))
             self.assertEqual(len(list(Path(tmp).iterdir())), 1)
         self.assertLessEqual(len(self.manifest["about"]), 160)
+
+    def test_the_logo_is_a_small_square_png(self):
+        logo = (self.folder / self.manifest["logo"]).read_bytes()
+        self.assertTrue(logo.startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertEqual(struct.unpack(">II", logo[16:24]), (512, 512))
+        self.assertLessEqual(len(logo), 512 * 1024)
 
     def test_every_control_is_used_and_has_a_valid_default(self):
         self.assertEqual(len(self.controls), len(self.manifest["controls"]))

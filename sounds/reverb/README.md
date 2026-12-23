@@ -6,14 +6,16 @@ the song, shift its pitch, add noise or change crossfade/AutoMix settings.
 
 ## Install
 
-Import `sound.json` using **Settings → Sound modules → +**. After this module is
-merged and CI publishes it, it also appears in the online sound-module list.
-The installable file is JSON, not a skin `.lwp`.
+Import the generated `sound-reverb-1.0-<hash>.lwp` using
+**Settings → Sound modules → +**. After this module is merged and CI publishes
+it, it also appears in the online sound-module list. The package contains
+`sound.json` and a 512 × 512 PNG logo, not a skin manifest. Importing the bare
+`sound.json` also works while developing, without the packaged logo.
 
-**Compatibility:** this module needs the `ambience` block, compressor `knee`,
-and sound-module presets. These are in the app's `feat/app-skins` branch; the
-original seven modules do not require all these features. Older app builds
-without them reject the module. Do not substitute `reverb` for `ambience`:
+**Compatibility:** this module needs the app's `.lwp` sound-module importer,
+`ambience` block, compressor `knee`, and presets. These are in the app's
+`feat/app-skins` branch. Older app builds without them reject the module.
+Do not substitute `reverb` for `ambience`:
 `ambience` is wet-only, while `reverb` also includes dry audio.
 
 ## Start here
@@ -64,6 +66,9 @@ The chain uses six blocks with an engine weight of 21, below even the original
 48-block/100-weight module budget. It uses no formulas, extra delay blocks,
 code, samples, network access or permissions.
 
+The original logo is drawn in `logo.svg` and exported to `logo.png`; the SVG and
+this README are not included in the installable package.
+
 ## Research and validation
 
 The design uses standard reverb techniques rather than an EQ preset pretending
@@ -81,11 +86,11 @@ to be a reverb:
   third-party DSP implementation or impulse-response recording is bundled.
 
 Repository regression tests run with `python3 -m unittest discover -s tools`;
-`python3 tools/build.py --out dist` builds the installable JSON and generated
+`python3 tools/build.py --out dist` builds the installable `.lwp` and generated
 catalogue without editing the checked-in `sounds.json`.
 
 The module was also checked against the app's parser and native sound engine
-at commit `f5c5b394d5165896a1422ea6b272cbcec44cb063`: all four presets,
+at commit `8946897b7a9d38bb7880938047a99a941853a6a4`: all four presets,
 individual control endpoints and all 128 combinations of endpoints (147
 configurations including the defaults). Extra impulse and control-sweep checks
 at 44.1, 48 and 96 kHz cover dry bypass, pre-delay, decaying tails, mono return,

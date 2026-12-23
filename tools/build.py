@@ -32,6 +32,9 @@ ID = re.compile(r"^[a-z0-9][a-z0-9._-]{0,47}$")
 VERSION = re.compile(r"^\d+(\.\d+){0,3}$")
 SOUND_ID = re.compile(r"^[a-z][a-z0-9_-]{0,31}$")
 MAX_SOUND = 256 * 1024
+MAX_LOGO = 512 * 1024
+MAX_SOUND_LWP = 2 * 1024 * 1024
+LOGO = re.compile(r"^[A-Za-z0-9_-]{1,40}\.(png|webp|jpe?g)$")
 CODE_CLASS = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)+$")
 STAMP = (1980, 1, 1, 0, 0, 0)
 
@@ -174,8 +177,8 @@ def build_skin(folder: Path, out_dir: Path, base_url: str, raw_url: str):
     return {k: v for k, v in entry.items() if v is not None}
 
 
-def build_sound(folder: Path, out_dir: Path, base_url: str):
-    """A sound module is its manifest alone. The app reads it strictly; this only checks what the list needs."""
+def build_sound(folder: Path, out_dir: Path, base_url: str, raw_url: str):
+    """The app reads sound.json strictly; this only checks what the list and the package need."""
     data = (folder / "sound.json").read_bytes()
     if len(data) > MAX_SOUND:
         raise PluginError(f"sound.json is {len(data)} bytes, {MAX_SOUND} at most")
@@ -195,18 +198,33 @@ def build_sound(folder: Path, out_dir: Path, base_url: str):
         raise PluginError(f"format {manifest['format']} is newer than this repository builds ({FORMAT})")
     if not any(manifest.get(part) for part in ("blocks", "crossfade", "automix")):
         raise PluginError("it needs blocks, crossfade or automix")
-    digest = hashlib.sha256(data).hexdigest()
-    name = f"sound-{sound_id}-{manifest['version']}-{digest[:12]}.json"
-    (out_dir / name).write_bytes(data)
+    logo = manifest.get("logo")
+    if logo is not None:
+        if not isinstance(logo, str) or not LOGO.match(logo):
+            raise PluginError("logo must name a .png, .webp or .jpg next to sound.json")
+        if not (folder / logo).is_file():
+            raise PluginError(f"logo {logo!r} is missing")
+        if (folder / logo).stat().st_size > MAX_LOGO:
+            raise PluginError(f"logo is over {MAX_LOGO} bytes")
+    with tempfile.TemporaryDirectory() as tmp:
+        staged = Path(tmp, "plugin.lwp")
+        pack(folder, "sound.json", {}, staged)
+        size = staged.stat().st_size
+        if size > MAX_SOUND_LWP:
+            raise PluginError(f"the package is {size} bytes, {MAX_SOUND_LWP} at most")
+        digest = hashlib.sha256(staged.read_bytes()).hexdigest()
+        name = f"sound-{sound_id}-{manifest['version']}-{digest[:12]}.lwp"
+        shutil.move(staged, out_dir / name)
     entry = {
         "id": sound_id,
         "name": manifest["name"].strip()[:48],
         "author": manifest.get("author"),
         "version": manifest["version"],
         "description": manifest.get("about"),
+        "preview": f"{raw_url}/sounds/{folder.name}/{logo}" if logo else None,
         "download": f"{base_url}/{name}",
         "sha256": digest,
-        "size": len(data),
+        "size": size,
         "format": int(manifest.get("format", FORMAT)),
     }
     return {k: v for k, v in entry.items() if v is not None}
@@ -252,7 +270,7 @@ def main():
         (out_dir / index_name).write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     build_all("skins", "skin.json", "index.json", lambda folder: build_skin(folder, out_dir, base_url, raw_url))
-    build_all("sounds", "sound.json", "sounds.json", lambda folder: build_sound(folder, out_dir, base_url))
+    build_all("sounds", "sound.json", "sounds.json", lambda folder: build_sound(folder, out_dir, base_url, raw_url))
     if failures:
         sys.exit(f"{len(failures)} plugin(s) failed: {', '.join(failures)}")
 
