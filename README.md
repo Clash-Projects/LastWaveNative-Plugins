@@ -1,21 +1,24 @@
 # LastWave Native Plugins
 
-Skins and other plugins for **LastWave Native** (Android), built and published by CI.
+Skins, sound modules and other plugins for **LastWave Native** (Android), built and published by CI.
 
-Every plugin ships as a **`.lwp`** file: a zip of the plugin's folder with its manifest
+Every skin ships as a **`.lwp`** file: a zip of the plugin's folder with its manifest
 at the root. Install one from **Settings → Skins** in the app (the online
 section lists everything in this repository), or download a `.lwp` from the
 [`lwp` release](../../releases/tag/lwp) and import it.
+
+A sound module is a single `.json` file, installed from **Settings → Sound modules**.
 
 ## Layout
 
 | Path | What it holds |
 |---|---|
 | `skins/<id>/` | one skin: `skin.json`, its pictures, fonts, shaders and sounds, and optional `code/src/**/*.java` |
+| `sounds/<id>/` | one sound module: `sound.json`, see [docs/sounds.md](docs/sounds.md) |
 | `api/` | the `com.lastwave.skin.api` classes skin code compiles against (LastWave supplies them at run time) |
 | `docs/` | the full skin format: start at [docs/skins.md](docs/skins.md) |
 | `tools/build.py` | checks, compiles and packs every plugin |
-| `index.json` | the list the app reads; written by CI, never by hand |
+| `index.json`, `sounds.json` | the lists of skins and sound modules the app reads; written by CI, never by hand |
 
 ## How CI builds a plugin
 
@@ -42,6 +45,11 @@ never changes, so the app's size and hash checks always match.
 
 Only use pictures, fonts and sounds you made or may share. Reviewers check that the skin installs, looks like its
 preview, and that any code does only what the skin says.
+
+## Adding a sound module
+
+Put it in `sounds/<id>/sound.json` and open a pull request; the whole format is in [docs/sounds.md](docs/sounds.md).
+Install it in the app first: the app checks it far more closely than CI does.
 
 ## Building locally
 

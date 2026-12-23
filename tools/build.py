@@ -30,6 +30,8 @@ MAX_LWP = 32 * 1024 * 1024
 MAX_OLDER = 5
 ID = re.compile(r"^[a-z0-9][a-z0-9._-]{0,47}$")
 VERSION = re.compile(r"^\d+(\.\d+){0,3}$")
+SOUND_ID = re.compile(r"^[a-z][a-z0-9_-]{0,31}$")
+MAX_SOUND = 256 * 1024
 CODE_CLASS = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)+$")
 STAMP = (1980, 1, 1, 0, 0, 0)
 
@@ -172,6 +174,44 @@ def build_skin(folder: Path, out_dir: Path, base_url: str, raw_url: str):
     return {k: v for k, v in entry.items() if v is not None}
 
 
+def build_sound(folder: Path, out_dir: Path, base_url: str):
+    """A sound module is its manifest alone. The app reads it strictly; this only checks what the list needs."""
+    data = (folder / "sound.json").read_bytes()
+    if len(data) > MAX_SOUND:
+        raise PluginError(f"sound.json is {len(data)} bytes, {MAX_SOUND} at most")
+    manifest = json.loads(data.decode("utf-8"))
+    if not isinstance(manifest, dict):
+        raise PluginError("sound.json is not a JSON object")
+    sound_id = manifest.get("id")
+    if not isinstance(sound_id, str) or not SOUND_ID.match(sound_id):
+        raise PluginError("id must be lower-case letters, digits, '-' or '_', starting with a letter (32 at most)")
+    if sound_id != folder.name:
+        raise PluginError(f"id {sound_id!r} must match its folder name {folder.name!r}")
+    if not isinstance(manifest.get("name"), str) or not manifest["name"].strip():
+        raise PluginError("sound.json has no name")
+    if not isinstance(manifest.get("version"), str) or not VERSION.match(manifest["version"]):
+        raise PluginError("version must be dotted numbers, like 1.0 or 2.3.1")
+    if int(manifest.get("format", FORMAT)) > FORMAT:
+        raise PluginError(f"format {manifest['format']} is newer than this repository builds ({FORMAT})")
+    if not any(manifest.get(part) for part in ("blocks", "crossfade", "automix")):
+        raise PluginError("it needs blocks, crossfade or automix")
+    digest = hashlib.sha256(data).hexdigest()
+    name = f"sound-{sound_id}-{manifest['version']}-{digest[:12]}.json"
+    (out_dir / name).write_bytes(data)
+    entry = {
+        "id": sound_id,
+        "name": manifest["name"].strip()[:48],
+        "author": manifest.get("author"),
+        "version": manifest["version"],
+        "description": manifest.get("about"),
+        "download": f"{base_url}/{name}",
+        "sha256": digest,
+        "size": len(data),
+        "format": int(manifest.get("format", FORMAT)),
+    }
+    return {k: v for k, v in entry.items() if v is not None}
+
+
 def older_versions(entry: dict, published: dict) -> list:
     """What was published before [entry], newest first. The same version packed again replaces itself."""
     if not published:
@@ -190,21 +230,29 @@ def main():
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True)
-    index = ROOT / "index.json"
-    published = {e["id"]: e for e in json.loads(index.read_text(encoding="utf-8"))} if index.is_file() else {}
-    entries, failures = [], []
-    for folder in sorted(p for p in (ROOT / "skins").iterdir() if p.is_dir()):
-        try:
-            if not (folder / "skin.json").is_file():
-                raise PluginError("no skin.json")
-            entry = build_skin(folder, out_dir, args.base_url.rstrip("/"), args.raw_url.rstrip("/"))
-            older = older_versions(entry, published.get(entry["id"]))
-            entries.append({**entry, "versions": older} if older else entry)
-            print(f"ok   skins/{folder.name}")
-        except (PluginError, json.JSONDecodeError, subprocess.CalledProcessError) as e:
-            failures.append(folder.name)
-            print(f"FAIL skins/{folder.name}: {e}", file=sys.stderr)
-    (out_dir / "index.json").write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    base_url, raw_url = args.base_url.rstrip("/"), args.raw_url.rstrip("/")
+    failures = []
+
+    # Two lists, because a LastWave from before sound modules reads everything in index.json as a skin.
+    def build_all(kind, manifest_name, index_name, build):
+        index = ROOT / index_name
+        published = {e["id"]: e for e in json.loads(index.read_text(encoding="utf-8"))} if index.is_file() else {}
+        entries = []
+        for folder in sorted(p for p in (ROOT / kind).iterdir() if p.is_dir()):
+            try:
+                if not (folder / manifest_name).is_file():
+                    raise PluginError(f"no {manifest_name}")
+                entry = build(folder)
+                older = older_versions(entry, published.get(entry["id"]))
+                entries.append({**entry, "versions": older} if older else entry)
+                print(f"ok   {kind}/{folder.name}")
+            except (PluginError, ValueError, subprocess.CalledProcessError) as e:
+                failures.append(folder.name)
+                print(f"FAIL {kind}/{folder.name}: {e}", file=sys.stderr)
+        (out_dir / index_name).write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    build_all("skins", "skin.json", "index.json", lambda folder: build_skin(folder, out_dir, base_url, raw_url))
+    build_all("sounds", "sound.json", "sounds.json", lambda folder: build_sound(folder, out_dir, base_url))
     if failures:
         sys.exit(f"{len(failures)} plugin(s) failed: {', '.join(failures)}")
 

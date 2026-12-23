@@ -42,37 +42,37 @@ jobs:
 
       # Each file name carries its hash, so a published file never changes and the old
       # index keeps working until the new one lands.
-      - name: Publish new .lwp files
+      - name: Publish new files
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release view lwp >/dev/null 2>&1 || gh release create lwp --title "Plugins" --notes "Built by CI from main. Install from the LastWave app or download a .lwp." --latest
           have=$(gh release view lwp --json assets --jq '.assets[].name')
-          for f in dist/*.lwp; do
+          for f in dist/*.lwp dist/sound-*.json; do
             n=$(basename "$f")
             grep -qxF "$n" <<<"$have" || gh release upload lwp "$f"
           done
 
-      - name: Commit the index
+      - name: Commit the lists
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
-          cp dist/index.json index.json
-          if ! git diff --quiet -- index.json || ! git ls-files --error-unmatch index.json >/dev/null 2>&1; then
+          cp dist/index.json dist/sounds.json .
+          git add index.json sounds.json
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add index.json
             git commit -m "chore: update plugin index"
             git push
           fi
 
       # Files no longer in the index (versions past the last few, removed plugins) go once the new index is live.
-      - name: Remove unlisted .lwp files
+      - name: Remove unlisted files
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          keep=$(python3 -c "import json;print('\n'.join(v['download'].rsplit('/',1)[1] for e in json.load(open('index.json')) for v in [e, *e.get('versions', [])]))")
+          keep=$(python3 -c "import json;print('\n'.join(v['download'].rsplit('/',1)[1] for f in ('index.json', 'sounds.json') for e in json.load(open(f)) for v in [e, *e.get('versions', [])]))")
           for n in $(gh release view lwp --json assets --jq '.assets[].name'); do
             grep -qxF "$n" <<<"$keep" || gh release delete-asset lwp "$n" --yes
           done
