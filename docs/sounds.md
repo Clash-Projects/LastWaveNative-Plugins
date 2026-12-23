@@ -1,7 +1,7 @@
 # Sound modules
 
 A sound module is a `.lwp`: a zip with `sound.json` and a logo at its root. It can change the sound itself (8D, 3D, lo-fi, your own
-effects) and how songs meet (crossfade and AutoMix). It holds no program code and cannot reach files,
+effects) and how songs meet (crossfade and AutoMix). The listener only turns it on or off: it always sounds the way you built it. It holds no program code and cannot reach files,
 accounts or the internet.
 
 Add one in the app under **Settings → Sound modules**, with **+**; while you are making it, `sound.json` alone works too. If something is wrong the app says what.
@@ -14,11 +14,10 @@ Add one in the app under **Settings → Sound modules**, with **+**; while you a
   "version": "1.0",
   "logo": "logo.png",
   "about": "The song circles your head.",
-  "controls": [{ "id": "room", "label": "Room", "min": 0, "max": 0.6, "default": 0.2 }],
   "movers": [{ "id": "turn", "type": "wave", "shape": "circle", "rate": 0.1 }],
   "blocks": [
     { "type": "space", "around": { "from": 0, "to": 360, "by": "turn" } },
-    { "type": "reverb", "space": "hall", "amount": "$room" }
+    { "type": "reverb", "space": "hall", "amount": 0.2 }
   ]
 }
 ```
@@ -68,13 +67,13 @@ you split the sound and run parts side by side; `mix` joins two again. Every blo
 
 ## Moving a setting
 
-A setting is a number, `true` or `false`, a control (`"$room"`), one value for each answer of a choice (see [Controls](#controls)), or something that moves:
+A setting is a number, `true` or `false`, a value you named (`"$room"`, see [Named values](#named-values)), or something that moves:
 
 ```json
 "freq": { "from": 200, "to": 4000, "by": "turn" }
 ```
 
-`by` is a mover's `id` or a `$control`.
+`by` is a mover's `id` or a named value, `"$room"`.
 
 | Mover | Gives 0 to 1 from |
 |---|---|
@@ -106,46 +105,36 @@ A mover's settings can move too, by movers above it.
 "automix": { "seconds": 20, "bassSwap": true, "beatMatch": false }
 ```
 
-All parts are optional, and each can be a control: `seconds` a slider, `bassSwap` and `beatMatch` a switch, `curve` a choice whose options have the curve as `value`. Crossfade takes 1 to 12 seconds and the curves `smooth`, `dip`
+All parts are optional. Crossfade takes 1 to 12 seconds and the curves `smooth`, `dip`
 (one ends, then the next starts) and `overlap`. AutoMix takes 4 to 30 seconds. A module can only adjust these;
 turning them on is up to the listener.
 
-## Controls
+## Named values
 
-What the listener can set. Every one has `id`, `label`, and optionally `default`, `about` (a line of help) and `group`.
-Controls of a `group` sit together under its name, folded until opened, so put the few that matter most in none.
+To use one value in many places, name it once in `controls` and write `"$name"` where you need it. Only you set these;
+the app does not show them. Each has an `id` and a `default`, which is what plays.
 
 ```json
-{ "id": "speed", "label": "Speed", "min": 0.02, "max": 0.5, "default": 0.09, "unit": "turns/s", "scale": "log" },
-{ "id": "anchor", "label": "Keep the bass still", "type": "switch", "default": true, "group": "Bass" },
-{ "id": "venue", "label": "Place", "type": "choice", "options": ["Studio", "Club", "Cathedral"], "default": "Club" }
+"controls": [
+  { "id": "room", "min": 0, "max": 1, "default": 0.35 },
+  { "id": "anchor", "type": "switch", "default": true },
+  { "id": "venue", "type": "choice", "options": ["Studio", "Club", "Cathedral"], "default": "Club" }
+]
 ```
 
-- **Slider** (when there is no `type`): `min` (0), `max` (1), `unit`, `step`, and `scale`: `log` for speeds, times and Hz, so each doubling gets the same room.
-  Without a unit the app shows a percentage.
+- A number, when there is no `type`: `default` lies between `min` (0) and `max` (1).
 - **`switch`**: `true` or `false`; 1 or 0 to a setting.
 - **`choice`**: 2 to 12 `options`. `"$venue"` gives a setting the number of the option, from 0. An option can carry its own value instead:
   `{ "label": "Hard", "value": "clip" }` or `{ "label": "Fast", "value": 0.4 }`.
 
-One choice or switch can set as many things as you like, each to its own values:
+A choice or switch can set as many things as you like, so changing one `default` gives you another version of the module:
 
 ```json
 "decay": { "pick": "$venue", "values": [0.3, 0.9, 6] },
 "damping": { "pick": "$venue", "values": [9000, 4000, 5500] }
 ```
 
-48 controls at most.
-
-## Presets
-
-Ready-made settings, one tap each. Controls a preset leaves out go to their default. 16 at most.
-
-```json
-"presets": [
-  { "name": "Classic", "values": {} },
-  { "name": "Cathedral", "values": { "venue": "Cathedral", "speed": 0.05, "anchor": false } }
-]
-```
+48 at most.
 
 ## Formulas
 
@@ -161,7 +150,7 @@ next sample, 16 at most. In a mover it runs about 1500 times per second instead,
 
 ## Limits
 
-96 blocks, 160 movers, controls and picks together, 10 seconds of `delay` and `stutter` in all, and a total weight of 160 (a filter weighs 1, `space` 4,
+96 blocks, 160 movers, named values and picks together, 10 seconds of `delay` and `stutter` in all, and a total weight of 160 (a filter weighs 1, `space` 4,
 `chorus` 5, `reverb` 12, `ambience` 14, a formula about 1 for every four steps).
 LastWave keeps a module near the song's own loudness, and switches off one the phone cannot keep up with.
 
