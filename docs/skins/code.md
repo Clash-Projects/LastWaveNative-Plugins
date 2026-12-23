@@ -6,7 +6,7 @@ the manifest cannot say: a game of life that follows the beat, a curve drawn fro
 drawn your own way.
 
 The code is off when a skin is imported. The user turns it on under the skin in
-**Settings > Appearance > Skins**, after a warning. The yes is for that exact file
+**Settings > Skins**, after a warning. The yes is for that exact file
 (its SHA-256): if the skin is updated with different code, it is off again until they
 allow the new file. Deleting the skin forgets it. Needs Android 8.1 or newer.
 

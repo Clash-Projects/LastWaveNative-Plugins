@@ -2,7 +2,7 @@
 
 A skin restyles the whole app and, if it wants, replaces the Now Playing page.
 It is a `.lwp` (a zip) with a `skin.json` at its root (or inside one top folder) plus any
-pictures, fonts and shaders it names. Import it from **Settings → Appearance → Skins**.
+pictures, fonts and shaders it names. Import it from **Settings → Skins**.
 
 You can also make one in the app: the brush on the Skins page starts a new skin, and the
 pencil edits any installed one. Changes show at once, and the editor's export button saves the zip.
@@ -141,7 +141,7 @@ Its buttons use the pictures in `player.controls.icons`.
 
 ## `options`: switches for the user
 
-Up to 16 switches shown under the skin in **Settings > Appearance > Skins** while it is on.
+Up to 16 switches shown under the skin in **Settings > Skins** while it is on.
 `on` and `off` hold any part of `skin.json`; the one that applies is merged over the rest,
 and a `null` removes a key. Lists are replaced whole. `default` is `true` unless you say otherwise.
 

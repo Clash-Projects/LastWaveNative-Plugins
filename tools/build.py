@@ -26,6 +26,8 @@ MAX_FILES = 300
 MAX_FILE = 24 * 1024 * 1024
 MAX_DEX = 8 * 1024 * 1024
 MAX_LWP = 32 * 1024 * 1024
+# Earlier versions of a skin that stay downloadable, so users can go back.
+MAX_OLDER = 5
 ID = re.compile(r"^[a-z0-9][a-z0-9._-]{0,47}$")
 VERSION = re.compile(r"^\d+(\.\d+){0,3}$")
 CODE_CLASS = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)+$")
@@ -170,6 +172,14 @@ def build_skin(folder: Path, out_dir: Path, base_url: str, raw_url: str):
     return {k: v for k, v in entry.items() if v is not None}
 
 
+def older_versions(entry: dict, published: dict) -> list:
+    """What was published before [entry], newest first. The same version packed again replaces itself."""
+    if not published:
+        return []
+    last = {k: published[k] for k in ("version", "download", "sha256", "size", "format")}
+    return [v for v in [last, *published.get("versions", [])] if v["version"] != entry["version"]][:MAX_OLDER]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="dist")
@@ -180,12 +190,16 @@ def main():
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True)
+    index = ROOT / "index.json"
+    published = {e["id"]: e for e in json.loads(index.read_text(encoding="utf-8"))} if index.is_file() else {}
     entries, failures = [], []
     for folder in sorted(p for p in (ROOT / "skins").iterdir() if p.is_dir()):
         try:
             if not (folder / "skin.json").is_file():
                 raise PluginError("no skin.json")
-            entries.append(build_skin(folder, out_dir, args.base_url.rstrip("/"), args.raw_url.rstrip("/")))
+            entry = build_skin(folder, out_dir, args.base_url.rstrip("/"), args.raw_url.rstrip("/"))
+            older = older_versions(entry, published.get(entry["id"]))
+            entries.append({**entry, "versions": older} if older else entry)
             print(f"ok   skins/{folder.name}")
         except (PluginError, json.JSONDecodeError, subprocess.CalledProcessError) as e:
             failures.append(folder.name)

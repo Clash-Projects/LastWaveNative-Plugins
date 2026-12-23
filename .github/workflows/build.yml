@@ -24,7 +24,9 @@ jobs:
           java-version: '17'
 
       - name: Check, compile and pack every plugin
-        run: python3 tools/build.py --out dist
+        run: |
+          (cd tools && python3 -m unittest test_build)
+          python3 tools/build.py --out dist
 
       # Overlaps, hard-to-read colours and missing buttons show as warnings; they never fail the build.
       - name: Look over the layouts
@@ -64,13 +66,13 @@ jobs:
             git push
           fi
 
-      # Files no longer in the index (old versions, removed plugins) go once the new index is live.
+      # Files no longer in the index (versions past the last few, removed plugins) go once the new index is live.
       - name: Remove unlisted .lwp files
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          keep=$(python3 -c "import json;print('\n'.join(e['download'].rsplit('/',1)[1] for e in json.load(open('index.json'))))")
+          keep=$(python3 -c "import json;print('\n'.join(v['download'].rsplit('/',1)[1] for e in json.load(open('index.json')) for v in [e, *e.get('versions', [])]))")
           for n in $(gh release view lwp --json assets --jq '.assets[].name'); do
             grep -qxF "$n" <<<"$keep" || gh release delete-asset lwp "$n" --yes
           done

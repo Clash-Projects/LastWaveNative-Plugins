@@ -1,6 +1,6 @@
 # Skin settings
 
-`settings` in `skin.json` lists what the user can set. It opens from **Settings → Appearance → Skins**,
+`settings` in `skin.json` lists what the user can set. It opens from **Settings → Skins**,
 under the skin that is on. The app follows every change, and Reset brings the defaults back.
 
 ```json

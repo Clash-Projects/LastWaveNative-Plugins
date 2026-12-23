@@ -3,7 +3,7 @@
 Skins and other plugins for **LastWave Native** (Android), built and published by CI.
 
 Every plugin ships as a **`.lwp`** file: a zip of the plugin's folder with its manifest
-at the root. Install one from **Settings → Appearance → Skins** in the app (the online
+at the root. Install one from **Settings → Skins** in the app (the online
 section lists everything in this repository), or download a `.lwp` from the
 [`lwp` release](../../releases/tag/lwp) and import it.
 
@@ -25,7 +25,8 @@ On every pull request and push, `tools/build.py`:
 2. compiles `code/src` with `javac` and `d8` into the `.dex` named by `code.file`. Committed `.dex` files are refused:
    the code users run is always built here from the source reviewers read;
 3. packs the folder into `<id>-<version>-<hash>.lwp` with fixed timestamps, so unchanged plugins give the same bytes;
-4. writes `index.json` with each file's size and SHA-256.
+4. writes `index.json` with each file's size and SHA-256. Up to five earlier versions of each skin stay listed under
+   `versions`, and in the release, so users can go back.
 
 On `main`, new `.lwp` files are uploaded to the `lwp` release and `index.json` is committed. A published file
 never changes, so the app's size and hash checks always match.
