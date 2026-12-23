@@ -84,6 +84,18 @@
     ]
   },
   {
+    "id": "reverb",
+    "name": "Afterglow Reverb",
+    "author": "LastWave",
+    "version": "1.0",
+    "description": "From a close room to a dreamy hall. A filtered stereo tail with pre-delay and gentle ducking keeps the original song up front. No speed or pitch changes.",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/sounds/reverb/logo.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-reverb-1.0-b590f94e83d7.lwp",
+    "sha256": "b590f94e83d793cfa22c39ee697829a7def15e69867dbffe4619dacbe827b3fa",
+    "size": 86688,
+    "format": 1
+  },
+  {
     "id": "singalong",
     "name": "Sing Along",
     "author": "LastWave",
