@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#17152e"/>
+      <stop offset="1" stop-color="#35223b"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#f5ad85" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#f5ad85" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffe2ad"/>
+      <stop offset=".5" stop-color="#f6a0a6"/>
+      <stop offset="1" stop-color="#b88bf5"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#background)" d="M0 0h512v512H0z"/>
+  <circle cx="256" cy="256" r="240" fill="url(#glow)"/>
+  <g fill="none" stroke="url(#light)">
+    <circle cx="256" cy="256" r="184" stroke-width="7" opacity=".24"/>
+    <circle cx="256" cy="256" r="137" stroke-width="10" opacity=".48"/>
+    <circle cx="256" cy="256" r="90" stroke-width="13" opacity=".78"/>
+  </g>
+  <g fill="url(#light)">
+    <rect x="216" y="235" width="16" height="42" rx="8"/>
+    <rect x="248" y="214" width="16" height="84" rx="8"/>
+    <rect x="280" y="235" width="16" height="42" rx="8"/>
+  </g>
+</svg>
