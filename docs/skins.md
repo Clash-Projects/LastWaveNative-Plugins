@@ -84,6 +84,7 @@ from the top bar (or by swiping up). Swiping down closes the player.
 | `free` | `false` uses `layout` even when there are `elements` or `pages` |
 | `layout` | the order of `topbar`, `artwork`, `info`, `seekbar`, `controls`, `actions`, `visualizer`, `spacer` (spacers share the free height) |
 | `elements` | a free-form page instead of `layout`, see below |
+| `landscape` | a page for a phone on its side, or `true` to keep the upright one, see [blocks](skins/blocks.md) |
 | `pages` | up to 5 such lists, swiped sideways |
 | `background.type` | `artwork` (blurred cover), `color`, `gradient`, `image`; plus `color`, `colors` (up to 8), `angle` (degrees, 0 = top to bottom), `image`, `blur` (0–100), `dim` (0–1) |
 | `foreground` / `accent` | text and icon colour / seekbar and active-toggle colour |

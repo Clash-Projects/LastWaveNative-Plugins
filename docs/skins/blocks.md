@@ -45,6 +45,36 @@ A child's `x` and `y` are not used. `width` and `height` are still shares of the
 | `corner` | rounds the fill, outline and glass; a rounded container also clips its children |
 | `glass` | `true` frosts what lies behind, using the app's glass; where that is off it falls back to a soft tint |
 
+### Fitting every screen
+
+Phones differ in shape and text size. None of this is required, but parts placed by `x` and `y` can meet on a
+small phone, while a `column` keeps them apart.
+
+| Key | Values |
+|---|---|
+| `minWidth`, `maxWidth`, `minHeight`, `maxHeight` | 0 to 2000 dp, on any element. They bound its `width`, `height` or natural size |
+| `shrink` | `true` on a child of a `column`: when the column is too short, this child gets smaller and the rest keep their size. A cover stays square. Without it the last children vanish |
+
+```json
+{ "type": "column", "width": 0.92, "height": 0.97, "gap": 8, "children": [
+  { "type": "artwork", "width": 0.84, "maxWidth": 480, "shrink": true },
+  { "type": "spacer" },
+  { "type": "seekbar" }, { "type": "controls" }
+] }
+```
+
+### A phone on its side
+
+`player.landscape` is a list of elements (or an object with `elements` or `pages`) used instead of the upright
+page while the phone lies sideways. `"landscape": true` keeps the upright page there. A player with neither, that
+also never uses the `landscape` condition or the `rotate` action, shows LastWave's own sideways player in the
+skin's colours.
+
+### Checking a skin
+
+`python3 tools/lint.py` looks for overlaps, columns that are too full, hard-to-read colours and missing buttons.
+It estimates and only warns; nothing is rejected for it.
+
 At most 6 levels deep, 64 children in a list and 200 elements on one page; the rest is left out.
 A `box` without children, gradient, glass or outline is the plain box it always was.
 
@@ -93,6 +123,7 @@ On the page an element fades in and out with the skin's transition. Inside a `ro
 | `sleep_timer`, `speed`, `equalizer`, `auto_eq`, `output` | the app's sleep timer, speed and pitch, equaliser, AutoEQ and device picker |
 | `menu`, `share`, `add_to_playlist`, `download`, `radio`, `artist`, `album`, `details`, `video`, `jam` | the same as in the song's menu |
 | `lyrics_style`, `lyrics_size`, `lyrics_offset`, `lyrics_source` | the lyrics settings |
+| `translate`, `romanize`, `lyrics_options`, `lyrics_share` | translation, romanization, all lyrics options, sharing |
 | `rotate` | turns the screen until the player closes |
 | `close` | stops and clears the queue |
 | `home`, `stats`, `library`, `search`, `settings`, `downloads`, `discover` | closes the player and opens that screen |

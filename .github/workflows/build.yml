@@ -26,6 +26,13 @@ jobs:
       - name: Check, compile and pack every plugin
         run: python3 tools/build.py --out dist
 
+      # Overlaps, hard-to-read colours and missing buttons show as warnings; they never fail the build.
+      - name: Look over the layouts
+        continue-on-error: true
+        run: |
+          (cd tools && python3 -m unittest test_lint)
+          python3 tools/lint.py
+
       - uses: actions/upload-artifact@v4
         with:
           name: lwp

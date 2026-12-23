@@ -1,4 +1,4 @@
-# Looks and layered skins
+# Looks, parts and locked settings
 
 ## `looks`: the app's own look settings
 
@@ -52,21 +52,20 @@ The saved value is written before the change it guards, and each step can be rep
 dying at any point is finished correctly at the next start. Switching from one skin's value to
 another's keeps the user's first value.
 
-## Layered skins
+## Parts: whole skins or a mix
 
-Under **Layered skins** on the Skins page the user can put more skins on beneath the one picked above,
-and order them with the arrows. Together they make one skin: for each part, the first skin in the order
-(the picked one, then the list) that has it wins.
+The user puts a skin on whole, or only for one part, and can mix parts of several skins:
 
-- Each top-level part on its own: `player`, `miniPlayer`, `navBar`, `sheet`, `menu`, `dialog`,
-  `appBackground`, `topBar`, `pages`, `startup`, and any other.
-- Inside `theme` and `looks` each field on its own: `colors` (all of it), `corners`, `font`, `lyrics`,
-  `queue`, `sounds`, `screenShader`, ... A part that says `"enabled": false` still counts as set.
-- Name, `settings`, `options` and `code` come only from the picked skin.
-- Each skin's options and settings are applied to its own parts first, and every skin's settings stay
-  on the page under it. A `$id` condition reads the first skin's value when two skins share an id.
-- Pictures, fonts, shaders and sounds still come from the skin that gave the part.
-- A skin that can't be read is left out; turning the picked skin off turns the layers off too. The
-  crash guard turns all of them off.
+| Part | What it takes from the skin |
+|---|---|
+| Interface | the app around the player: `miniPlayer`, `navBar`, `sheet`, `menu`, `dialog`, `appBackground`, `topBar`, `pages`, `startup` |
+| Now Playing | `player`, `players` and the queue page, `theme.queue` |
+| Lyrics | the lyrics page, `theme.lyrics` |
 
-One skin on behaves exactly as before.
+Each part wears its own skin's `theme`: colours, corners and font. So give a skin a full set of `theme.colors`,
+also when it is mostly a player. Light or dark follows how light the skin's `background` is.
+
+## Settings a skin takes over
+
+While a skin decides something, LastWave's own setting for it is greyed out and reads "Controlled by" and the
+skin's name. The user's value returns when the skin goes off. Lyrics text size is never taken away.

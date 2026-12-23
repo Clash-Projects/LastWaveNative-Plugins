@@ -1,0 +1,48 @@
+import unittest
+
+from lint import lint
+
+
+def skin(elements, **player):
+    colors = {"background": "#000000", "ink": "#FFFFFF"}
+    return {"theme": {"colors": colors}, "player": {"elements": elements, **player}}
+
+
+TOP = {"type": "topbar", "y": 0.05}
+PLAY = {"type": "controls", "y": 0.92}
+
+
+class LintTest(unittest.TestCase):
+    def test_a_sound_page_is_quiet(self):
+        self.assertEqual(lint(skin([TOP, {"type": "artwork", "y": 0.4, "width": 0.7}, PLAY])), [])
+
+    def test_overlap_and_missing_buttons(self):
+        found = lint(skin([{"type": "text", "text": "one", "y": 0.5}, {"type": "text", "text": "two", "y": 0.51}]))
+        self.assertTrue(any("overlap" in w for w in found))
+        self.assertTrue(any("no play button" in w for w in found))
+        self.assertTrue(any("no close button" in w for w in found))
+
+    def test_a_shrinking_cover_makes_room(self):
+        def column(**cover):
+            return {"type": "column", "height": 0.97, "children": [
+                {"type": "topbar"}, {"type": "artwork", "width": 0.9, **cover},
+                {"type": "box", "width": 0.9, "height": 0.3}, {"type": "controls"}]}
+        self.assertTrue(any("vanish" in w for w in lint(skin([column()]))))
+        self.assertEqual(lint(skin([column(shrink=True)])), [])
+
+    def test_weights_and_hidden_parts_take_no_room(self):
+        page = skin([{"type": "column", "height": 0.97, "children": [
+            {"type": "topbar"}, {"type": "lyrics", "weight": 1, "height": 1},
+            {"type": "box", "height": 0.8, "when": "$big=1"}, {"type": "box", "height": 0.8, "when": "landscape"},
+            {"type": "box", "height": 0.8, "when": "!playing"}, {"type": "controls"}]}])
+        page["settings"] = [{"id": "big", "default": False}]
+        self.assertEqual(lint(page), [])
+
+    def test_contrast_reads_settings(self):
+        page = skin([TOP, PLAY], foreground="$ink", background={"type": "color", "color": "#000"})
+        page["settings"] = [{"id": "ink", "default": "#222222"}]
+        self.assertTrue(any("foreground" in w for w in lint(page)))
+
+
+if __name__ == "__main__":
+    unittest.main()

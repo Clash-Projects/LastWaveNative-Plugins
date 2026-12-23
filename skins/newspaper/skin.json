@@ -3,7 +3,7 @@
  "id": "newspaper",
  "name": "The Daily Wave",
  "author": "LastWave",
- "version": "1.0",
+ "version": "1.1",
  "description": "Your music as a broadsheet: blackletter masthead, halftone photo, live lyrics in print, classifieds for a queue. Five editions, 34 settings",
  "preview": "preview.png",
  "theme": {
@@ -254,7 +254,7 @@
          "text": "CLOSE",
          "textSize": 12,
          "font": "fonts/SpecialElite-Regular.ttf",
-         "spacing": 0.12,
+         "spacing": 0.04,
          "action": "collapse"
         },
         {
@@ -262,7 +262,7 @@
          "text": "LYRICS",
          "textSize": 12,
          "font": "fonts/SpecialElite-Regular.ttf",
-         "spacing": 0.12,
+         "spacing": 0.04,
          "action": "lyrics"
         },
         {
@@ -270,7 +270,7 @@
          "text": "CLASSIFIEDS",
          "textSize": 12,
          "font": "fonts/SpecialElite-Regular.ttf",
-         "spacing": 0.12,
+         "spacing": 0.04,
          "action": "queue"
         },
         {
@@ -278,7 +278,7 @@
          "text": "STORY",
          "textSize": 12,
          "font": "fonts/SpecialElite-Regular.ttf",
-         "spacing": 0.12,
+         "spacing": 0.04,
          "action": "sheet:article"
         },
         {
@@ -286,7 +286,7 @@
          "text": "MORE",
          "textSize": 12,
          "font": "fonts/SpecialElite-Regular.ttf",
-         "spacing": 0.12,
+         "spacing": 0.04,
          "menu": {
           "items": [
            "share",
@@ -350,7 +350,8 @@
            "type": "text",
            "text": "{$motto}",
            "textSize": 11,
-           "font": "fonts/OldStandard-Italic.ttf"
+           "font": "fonts/OldStandard-Italic.ttf",
+           "weight": 1
           },
           {
            "type": "text",
@@ -421,7 +422,8 @@
          "children": [
           {
            "type": "artwork",
-           "width": 0.5
+           "width": 0.5,
+           "shrink": true
           },
           {
            "type": "text",
@@ -478,7 +480,8 @@
             "transition": 300,
             "fade": 0.2,
             "seek": false
-           }
+           },
+           "shrink": true
           },
           {
            "type": "text",
@@ -502,7 +505,8 @@
           }
          ]
         }
-       ]
+       ],
+       "shrink": true
       },
       {
        "type": "box",
@@ -684,7 +688,7 @@
          "text": "CLOSE",
          "textSize": 12,
          "font": "fonts/SpecialElite-Regular.ttf",
-         "spacing": 0.12,
+         "spacing": 0.04,
          "action": "collapse"
         },
         {
@@ -692,7 +696,7 @@
          "text": "LYRICS",
          "textSize": 12,
          "font": "fonts/SpecialElite-Regular.ttf",
-         "spacing": 0.12,
+         "spacing": 0.04,
          "action": "lyrics"
         },
         {
@@ -700,7 +704,7 @@
          "text": "CLASSIFIEDS",
          "textSize": 12,
          "font": "fonts/SpecialElite-Regular.ttf",
-         "spacing": 0.12,
+         "spacing": 0.04,
          "action": "queue"
         },
         {
@@ -708,7 +712,7 @@
          "text": "STORY",
          "textSize": 12,
          "font": "fonts/SpecialElite-Regular.ttf",
-         "spacing": 0.12,
+         "spacing": 0.04,
          "action": "sheet:article"
         },
         {
@@ -716,7 +720,7 @@
          "text": "MORE",
          "textSize": 12,
          "font": "fonts/SpecialElite-Regular.ttf",
-         "spacing": 0.12,
+         "spacing": 0.04,
          "menu": {
           "items": [
            "share",
@@ -905,7 +909,7 @@
          "text": "CLOSE",
          "textSize": 12,
          "font": "fonts/SpecialElite-Regular.ttf",
-         "spacing": 0.12,
+         "spacing": 0.04,
          "action": "collapse"
         },
         {
@@ -913,7 +917,7 @@
          "text": "LYRICS",
          "textSize": 12,
          "font": "fonts/SpecialElite-Regular.ttf",
-         "spacing": 0.12,
+         "spacing": 0.04,
          "action": "lyrics"
         },
         {
@@ -921,7 +925,7 @@
          "text": "CLASSIFIEDS",
          "textSize": 12,
          "font": "fonts/SpecialElite-Regular.ttf",
-         "spacing": 0.12,
+         "spacing": 0.04,
          "action": "queue"
         },
         {
@@ -929,7 +933,7 @@
          "text": "STORY",
          "textSize": 12,
          "font": "fonts/SpecialElite-Regular.ttf",
-         "spacing": 0.12,
+         "spacing": 0.04,
          "action": "sheet:article"
         },
         {
@@ -937,7 +941,7 @@
          "text": "MORE",
          "textSize": 12,
          "font": "fonts/SpecialElite-Regular.ttf",
-         "spacing": 0.12,
+         "spacing": 0.04,
          "menu": {
           "items": [
            "share",
@@ -1309,7 +1313,7 @@
           "text": "CLOSE",
           "textSize": 12,
           "font": "fonts/SpecialElite-Regular.ttf",
-          "spacing": 0.12,
+          "spacing": 0.04,
           "action": "collapse"
          },
          {
@@ -1317,7 +1321,7 @@
           "text": "LYRICS",
           "textSize": 12,
           "font": "fonts/SpecialElite-Regular.ttf",
-          "spacing": 0.12,
+          "spacing": 0.04,
           "action": "lyrics"
          },
          {
@@ -1325,7 +1329,7 @@
           "text": "CLASSIFIEDS",
           "textSize": 12,
           "font": "fonts/SpecialElite-Regular.ttf",
-          "spacing": 0.12,
+          "spacing": 0.04,
           "action": "queue"
          },
          {
@@ -1333,7 +1337,7 @@
           "text": "STORY",
           "textSize": 12,
           "font": "fonts/SpecialElite-Regular.ttf",
-          "spacing": 0.12,
+          "spacing": 0.04,
           "action": "sheet:article"
          },
          {
@@ -1341,7 +1345,7 @@
           "text": "MORE",
           "textSize": 12,
           "font": "fonts/SpecialElite-Regular.ttf",
-          "spacing": 0.12,
+          "spacing": 0.04,
           "menu": {
            "items": [
             "share",
@@ -1427,7 +1431,8 @@
        },
        {
         "type": "artwork",
-        "width": 0.94
+        "width": 0.94,
+        "shrink": true
        },
        {
         "type": "visualizer",
@@ -1598,7 +1603,7 @@
           "text": "CLOSE",
           "textSize": 12,
           "font": "fonts/SpecialElite-Regular.ttf",
-          "spacing": 0.12,
+          "spacing": 0.04,
           "action": "collapse"
          },
          {
@@ -1606,7 +1611,7 @@
           "text": "LYRICS",
           "textSize": 12,
           "font": "fonts/SpecialElite-Regular.ttf",
-          "spacing": 0.12,
+          "spacing": 0.04,
           "action": "lyrics"
          },
          {
@@ -1614,7 +1619,7 @@
           "text": "CLASSIFIEDS",
           "textSize": 12,
           "font": "fonts/SpecialElite-Regular.ttf",
-          "spacing": 0.12,
+          "spacing": 0.04,
           "action": "queue"
          },
          {
@@ -1622,7 +1627,7 @@
           "text": "STORY",
           "textSize": 12,
           "font": "fonts/SpecialElite-Regular.ttf",
-          "spacing": 0.12,
+          "spacing": 0.04,
           "action": "sheet:article"
          },
          {
@@ -1630,7 +1635,7 @@
           "text": "MORE",
           "textSize": 12,
           "font": "fonts/SpecialElite-Regular.ttf",
-          "spacing": 0.12,
+          "spacing": 0.04,
           "menu": {
            "items": [
             "share",
@@ -1819,7 +1824,7 @@
           "text": "CLOSE",
           "textSize": 12,
           "font": "fonts/SpecialElite-Regular.ttf",
-          "spacing": 0.12,
+          "spacing": 0.04,
           "action": "collapse"
          },
          {
@@ -1827,7 +1832,7 @@
           "text": "LYRICS",
           "textSize": 12,
           "font": "fonts/SpecialElite-Regular.ttf",
-          "spacing": 0.12,
+          "spacing": 0.04,
           "action": "lyrics"
          },
          {
@@ -1835,7 +1840,7 @@
           "text": "CLASSIFIEDS",
           "textSize": 12,
           "font": "fonts/SpecialElite-Regular.ttf",
-          "spacing": 0.12,
+          "spacing": 0.04,
           "action": "queue"
          },
          {
@@ -1843,7 +1848,7 @@
           "text": "STORY",
           "textSize": 12,
           "font": "fonts/SpecialElite-Regular.ttf",
-          "spacing": 0.12,
+          "spacing": 0.04,
           "action": "sheet:article"
          },
          {
@@ -1851,7 +1856,7 @@
           "text": "MORE",
           "textSize": 12,
           "font": "fonts/SpecialElite-Regular.ttf",
-          "spacing": 0.12,
+          "spacing": 0.04,
           "menu": {
            "items": [
             "share",

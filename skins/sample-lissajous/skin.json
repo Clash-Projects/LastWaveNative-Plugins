@@ -3,19 +3,30 @@
   "id": "sample-lissajous",
   "name": "Lissajous",
   "author": "LastWave",
-  "version": "1.0",
+  "version": "1.1",
   "description": "A looping curve whose shape is picked by each song and swells with the beat, drawn by the skin's own code",
   "code": { "file": "code/lissajous.dex", "class": "com.lastwave.samples.LissajousSkin" },
+  "theme": {
+    "colors": { "background": "#05070D", "surface": "#05070D", "container": "#101624", "ink": "#E6F7FF", "muted": "#93A9B8", "accent": "#7FE0FF", "onAccent": "#05070D", "line": "#22304A" }
+  },
   "player": {
     "background": { "type": "color", "color": "#05070D" },
     "foreground": "#E6F7FF",
     "accent": "#7FE0FF",
     "elements": [
-      { "type": "surface", "x": 0.5, "y": 0.36, "width": 0.84, "text": "A curve drawn from the song" },
-      { "type": "text", "x": 0.5, "y": 0.66, "text": "{code.ratio}", "textSize": 13, "alpha": 0.6 },
-      { "type": "title", "x": 0.5, "y": 0.72 },
-      { "type": "seekbar", "x": 0.5, "y": 0.84 },
-      { "type": "controls", "x": 0.5, "y": 0.92 }
+      { "type": "column", "x": 0.5, "y": 0.5, "width": 0.92, "height": 0.97, "gap": 8, "children": [
+        { "type": "row", "width": 0.88, "arrange": "between", "children": [
+          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "collapse", "children": [ { "type": "text", "text": "Close", "textSize": 15 } ] },
+          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "lyrics", "children": [ { "type": "text", "text": "Lyrics", "textSize": 15 } ] },
+          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "queue", "children": [ { "type": "text", "text": "Queue", "textSize": 15 } ] }
+        ] },
+        { "type": "surface", "width": 0.84, "maxWidth": 480, "shrink": true, "text": "A curve drawn from the song" },
+        { "type": "spacer" },
+        { "type": "text", "text": "{code.ratio}", "textSize": 13, "alpha": 0.7 },
+        { "type": "title", "width": 0.88 },
+        { "type": "seekbar", "width": 0.88 },
+        { "type": "controls", "width": 0.88 }
+      ] }
     ]
   }
 }

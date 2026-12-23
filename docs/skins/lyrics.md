@@ -42,7 +42,7 @@ defaults. Without a `height` it takes 0.4 of the page. Neither can be part of a 
 | `transition` | `0`–`3000` ms from one line to the next |
 | `bounce` | `0`–`1`; above 0 the transition is a spring that swings past its end this much |
 | `seek` | `false` stops a tapped line from seeking |
-| `subLine` | `none`, `translated` or `romanized`: a second line from the app's own translation. The lyrics page also has buttons for both, and for sharing |
+| `subLine` | `none`, `translated`, `romanized` or `both`: more lines from the app's own translation |
 | `subLineSize`, `subLineColor` | `8`–`64`, a colour |
 | `fade` | `0`–`0.45` of the height fading out at each end |
 
@@ -90,6 +90,18 @@ through.
 `translated` and `romanized` send each song's lyrics to the translation service as soon as they
 load, the same request the translate button makes.
 
+## What the user can always do
+
+Your values set how lyrics start out; the user keeps every lyrics tool. Holding a finger on the lyrics opens the
+options: translation, romanization, text size, timing, source and sharing. Their text size multiplies your
+`textSize`. You may leave the buttons out of your design, or place your own with these actions:
+
+| Action | Does |
+|---|---|
+| `translate`, `romanize` | turns that line on or off |
+| `lyrics_options` | opens the options |
+| `lyrics_share` | shares the lyrics |
+
 ## Lyrics in text elements
 
 `{line}`, `{nextline}`, `{prevline}` and `{word}` (the word being sung) work in any text element.
@@ -116,5 +128,5 @@ before the first or after the last. A line whose lyrics give no end lasts until 
 
 ## Terminal lyrics and tree queue
 
-`terminal` also takes `"tools": false` to hide the translate, romanize and share row.
+`terminal` also takes `"tools": false` to hide the translate, romanize and share row; holding the lyrics still opens the options.
 `tree` also takes `"reorder": false` to hide the `[=]` handle; songs are dragged within their folder.
