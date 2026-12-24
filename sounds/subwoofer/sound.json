@@ -1,0 +1,32 @@
+{
+  "id": "subwoofer",
+  "name": "Sub-Woofer",
+  "author": "LastWave",
+  "version": "2.0",
+  "about": "Focused, mono-anchored sub-bass with clean crossover control and peak-taming punch for hip-hop, EDM, and gym listening.",
+  "logo": "logo.png",
+  "controls": [
+    {"id": "boost", "label": "Sub boost", "min": 0, "max": 1, "default": 0.45, "group": "Sub"},
+    {"id": "cross", "label": "Crossover", "min": 55, "max": 180, "default": 100, "unit": "Hz", "scale": "log", "group": "Sub"},
+    {"id": "punch", "label": "Punch", "min": 0, "max": 1, "default": 0.4, "group": "Sub"},
+    {"id": "anchor", "label": "Center bass", "type": "switch", "default": true, "group": "Sub", "about": "Keeps sub-bass strictly centered for tight impact without phase smear."},
+    {"id": "mix", "label": "Mix", "min": 0, "max": 1, "default": 0.9}
+  ],
+  "presets": [
+    {"name": "Clean Sub", "values": {}},
+    {"name": "Club Hits", "values": {"boost": 0.78, "cross": 110, "punch": 0.55, "anchor": true, "mix": 0.95}},
+    {"name": "Tight Punch", "values": {"boost": 0.5, "cross": 125, "punch": 0.85, "anchor": true, "mix": 0.9}}
+  ],
+  "blocks": [
+    {"id": "subBand", "type": "filter", "in": "song", "shape": "lowpass", "freq": "$cross", "q": 0.707},
+    {"id": "upperBand", "type": "mix", "in": "song", "with": "subBand", "withLevel": -1},
+    {"id": "subMono", "type": "width", "in": "subBand", "centre": 1, "sides": {"from": 1, "to": 0, "by": "$anchor"}},
+    {"id": "subPunch", "type": "punch", "in": "subMono", "attack": {"from": 0, "to": 6, "by": "$punch"}, "sustain": {"from": 0, "to": -2, "by": "$punch"}},
+    {"id": "subBoost", "type": "gain", "in": "subPunch", "level": {"from": 1, "to": 2.2, "by": "$boost"}},
+    {"id": "subControl", "type": "compressor", "in": "subBoost", "threshold": -14, "ratio": 3.2, "attack": 8, "release": 110, "knee": 6, "makeup": 0},
+    {"id": "recombine", "type": "mix", "in": "upperBand", "with": "subControl", "level": 1, "withLevel": 1},
+    {"id": "glue", "type": "compressor", "in": "recombine", "threshold": -12, "ratio": 2, "attack": 15, "release": 160, "knee": 8, "makeup": 0},
+    {"id": "headroom", "type": "gain", "in": "glue", "level": 0.86},
+    {"id": "whole", "type": "mix", "in": "song", "with": "headroom", "level": {"from": 1, "to": 0, "by": "$mix"}, "withLevel": "$mix"}
+  ]
+}
