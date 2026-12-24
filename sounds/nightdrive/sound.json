@@ -1,0 +1,39 @@
+{
+  "id": "nightdrive",
+  "name": "Night Drive",
+  "author": "LastWave",
+  "version": "2.0",
+  "about": "Warm sub-bass, tight car-cabin acoustics, and smooth late-night tone for highway listening on headphones.",
+  "logo": "logo.png",
+  "controls": [
+    {"id": "thump", "label": "Bass thump", "min": 0, "max": 7, "default": 3, "unit": "dB", "group": "Cabin"},
+    {"id": "cabin", "label": "Cabin space", "min": 0, "max": 1, "default": 0.45, "group": "Cabin"},
+    {"id": "width", "label": "Stereo width", "min": 0.45, "max": 1.05, "default": 0.78, "group": "Tone"},
+    {"id": "warmth", "label": "Night warmth", "min": 0, "max": 1, "default": 0.4, "group": "Tone", "about": "Softens harsh highs for smooth, late-night listening."},
+    {"id": "mix", "label": "Mix", "min": 0, "max": 1, "default": 0.85}
+  ],
+  "presets": [
+    {"name": "Highway Cruise", "values": {}},
+    {"name": "Bass Sedan", "values": {"thump": 5.5, "cabin": 0.55, "width": 0.72, "warmth": 0.45, "mix": 0.9}},
+    {"name": "Rainy Window", "values": {"thump": 2.5, "cabin": 0.65, "width": 0.65, "warmth": 0.78, "mix": 0.85}}
+  ],
+  "blocks": [
+    {"id": "subSplit", "type": "filter", "in": "song", "shape": "lowpass", "freq": 105, "q": 0.707},
+    {"id": "upperBand", "type": "mix", "in": "song", "with": "subSplit", "withLevel": -1},
+    {"id": "subMono", "type": "width", "in": "subSplit", "centre": 1, "sides": 0.2},
+    {"id": "subThump", "type": "filter", "in": "subMono", "shape": "lowshelf", "freq": 75, "gain": "$thump"},
+    {"id": "mudDip", "type": "filter", "in": "upperBand", "shape": "peak", "freq": 260, "q": 0.9, "gain": -1.5},
+    {"id": "upperWarm", "type": "filter", "in": "mudDip", "shape": "highshelf", "freq": 7500, "gain": {"from": -1, "to": -5.5, "by": "$warmth"}},
+    {"id": "upperSmooth", "type": "filter", "in": "upperWarm", "shape": "lowpass", "freq": {"from": 16000, "to": 7200, "by": "$warmth"}, "q": 0.6},
+    {"id": "intimate", "type": "width", "in": "upperSmooth", "centre": 1.04, "sides": "$width"},
+    {"id": "bodyMix", "type": "mix", "in": "intimate", "with": "subThump", "level": 1, "withLevel": 1},
+    {"id": "cabinHp", "type": "filter", "in": "bodyMix", "shape": "highpass", "freq": 260, "q": 0.707},
+    {"id": "cabinRefl", "type": "delay", "in": "cabinHp", "time": {"from": 6, "to": 14, "by": "$cabin"}, "offset": 3, "feedback": 0.08, "damping": 3200, "cross": 0.35},
+    {"id": "cabinRoom", "type": "ambience", "in": "cabinHp", "size": {"from": 0.22, "to": 0.48, "by": "$cabin"}, "decay": {"from": 0.16, "to": 0.42, "by": "$cabin"}, "predelay": 4, "damping": {"from": 3800, "to": 2200, "by": "$warmth"}, "lowcut": 240, "motion": 0.1, "width": 0.85},
+    {"id": "cabinSpace", "type": "mix", "in": "cabinRoom", "with": "cabinRefl", "level": 0.75, "withLevel": 0.25},
+    {"id": "inCabin", "type": "mix", "in": "bodyMix", "with": "cabinSpace", "level": {"from": 1, "to": 0.92, "by": "$cabin"}, "withLevel": {"from": 0, "to": 0.28, "by": "$cabin"}},
+    {"id": "glue", "type": "compressor", "in": "inCabin", "threshold": -15, "ratio": 1.8, "attack": 22, "release": 200, "knee": 12, "makeup": 0.5},
+    {"id": "headroom", "type": "gain", "in": "glue", "level": 0.88},
+    {"id": "output", "type": "mix", "in": "song", "with": "headroom", "level": {"from": 1, "to": 0, "by": "$mix"}, "withLevel": "$mix"}
+  ]
+}
