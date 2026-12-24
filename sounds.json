@@ -63,6 +63,18 @@
     ]
   },
   {
+    "id": "nightdrive",
+    "name": "Night Drive",
+    "author": "LastWave",
+    "version": "2.0",
+    "description": "Warm sub-bass, tight car-cabin acoustics, and smooth late-night tone for highway listening on headphones.",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/sounds/nightdrive/logo.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-nightdrive-2.0-c89e4ba6aad9.lwp",
+    "sha256": "c89e4ba6aad9098db7768a65413fd48360e4071f55c177bc6e8b695a5b0f6d86",
+    "size": 278509,
+    "format": 1
+  },
+  {
     "id": "orbit",
     "name": "8D Orbit",
     "author": "LastWave",
@@ -157,5 +169,17 @@
         "format": 1
       }
     ]
+  },
+  {
+    "id": "subwoofer",
+    "name": "Sub-Woofer",
+    "author": "LastWave",
+    "version": "2.0",
+    "description": "Focused, mono-anchored sub-bass with clean crossover control and peak-taming punch for hip-hop, EDM, and gym listening.",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/sounds/subwoofer/logo.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-subwoofer-2.0-76d8534aada4.lwp",
+    "sha256": "76d8534aada4fd39054b6d30f3bd0d27298a488e0bfbb8cced1a7e17f0b4e4c8",
+    "size": 289168,
+    "format": 1
   }
 ]
