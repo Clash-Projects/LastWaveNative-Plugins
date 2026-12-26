@@ -10,7 +10,6 @@ artist or playlist.
   { "id": "home", "replace": "home", "title": "Today", "background": { "type": "artwork", "blur": 40, "dim": 0.4 },
     "blocks": [
       { "type": "search" },
-      { "type": "nowplaying" },
       { "type": "tabs", "setting": "look" },
       { "type": "songs", "text": "Quick picks", "source": "feed", "limit": 8, "when": "$look=list" },
       { "type": "albums", "text": "Albums", "source": "feed", "layout": "row" },
@@ -57,7 +56,7 @@ Every block can have `when`, which shows it only while a setting fits: `$extra`,
 | `row`, `column` | blocks side by side or stacked | `blocks`, `gap`; a child's `weight` is its share of a row, `0` fits its content |
 | `tabs` | a chip for each choice of a `choice` setting; picking one is the same as picking it in the skin's settings | `setting`: the setting's id, without `$` |
 | `search` | on the Search page the search field, with a chip for each kind of result the page lists; elsewhere a bar that opens Search | `text` (hint), `background`, `color`, `corner` |
-| `nowplaying` | the playing song with play/pause and next; tap opens the player. Hidden while nothing plays | `background`, `color`, `corner` |
+| `nowplaying` | the playing song with play/pause and next; tap opens the player. Hidden while nothing plays. The mini player already shows the song at the bottom, so on most pages this is one player too many | `background`, `color`, `corner` |
 | `library` (`links`) | rows that open parts of the app | `links`: route names below; default liked, downloads, local, stats |
 | `stats` | plays, hours, songs and artists from your listening history | |
 | `songs`, `albums`, `artists`, `playlists` | a list | `source`, `layout` (`list`, `grid`, `row`), `columns` (2 to 6), `limit` (1 to 500), `covers`, `corner`, `text` (title), `height` (tile width in a `row`) |

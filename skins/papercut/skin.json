@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "papercut", "name": "Papercut", "author": "LastWave", "version": "1.1",
+ "format": 1, "id": "papercut", "name": "Papercut", "author": "LastWave", "version": "1.1.1",
  "description": "A living paper collage. Hills, suns and seaweed cut from the cover's own colours move with the music, and a paper boat sails through every song. Three players: Pop-Up Book, Scissors and Light Box",
  "preview": "preview.png",
  "theme": {
@@ -887,27 +887,27 @@
   "variants": [
    {
     "id": "meadow", "name": "Meadow",
-    "values": {"edition": "meadow", "tone": "light", "darkness": "0", "paper": "#FFF6E4", "card": "#FFFBF4", "ink": "#2A2145", "soft": "#665D72", "faint": "#776E7E", "ghost": "#DDD4CB", "hot": "#CA6658", "ca": "#FF7D5E", "cb": "#FFC84F", "cc": "#53C2A6", "cd": "#93BCFF", "papern": 16774884, "an": 16743774, "bn": 16762959, "cn": 5489318, "dn": 9682175}
+    "values": {"edition": "meadow", "tone": "light", "darkness": "0", "paper": "#FFF6E4", "card": "#FFFBF4", "ink": "#2A2145", "soft": "#665D72", "faint": "#776E7E", "ghost": "#DDD4CB", "hot": "#CA6658", "ca": "#FF7D5E", "cb": "#FFC84F", "cc": "#53C2A6", "cd": "#93BCFF", "papern": 999689, "an": 994936, "bn": 997831, "cn": 327564, "dn": 577399}
    },
    {
     "id": "lantern", "name": "Lantern Night",
-    "values": {"edition": "lantern", "tone": "dark", "darkness": "1", "paper": "#1C1A3A", "card": "#302D48", "ink": "#FFF1D8", "soft": "#BFB5AC", "faint": "#A09796", "ghost": "#403C53", "hot": "#FF8E6E", "ca": "#FF8E6E", "cb": "#FFC25A", "cc": "#62C9BF", "cd": "#A99BFF", "papern": 1841722, "an": 16748142, "bn": 16761434, "cn": 6474175, "dn": 11115519}
+    "values": {"edition": "lantern", "tone": "dark", "darkness": "1", "paper": "#1C1A3A", "card": "#302D48", "ink": "#FFF1D8", "soft": "#BFB5AC", "faint": "#A09796", "ghost": "#403C53", "hot": "#FF8E6E", "ca": "#FF8E6E", "cb": "#FFC25A", "cc": "#62C9BF", "cd": "#A99BFF", "papern": 111023, "an": 995543, "bn": 997535, "cn": 387874, "dn": 666099}
    },
    {
     "id": "reef", "name": "Coral Reef",
-    "values": {"edition": "reef", "tone": "light", "darkness": "0", "paper": "#EAF6F2", "card": "#F7FBFA", "ink": "#0D2F3F", "soft": "#4B6771", "faint": "#58737C", "ghost": "#C7D6D5", "hot": "#B67066", "ca": "#FF8C77", "cb": "#FFD678", "cc": "#49C3C1", "cd": "#BBA8F7", "papern": 15398642, "an": 16747639, "bn": 16766584, "cn": 4834241, "dn": 12298487}
+    "values": {"edition": "reef", "tone": "light", "darkness": "0", "paper": "#EAF6F2", "card": "#F7FBFA", "ink": "#0D2F3F", "soft": "#4B6771", "faint": "#58737C", "ghost": "#C7D6D5", "hot": "#B67066", "ca": "#FF8C77", "cb": "#FFD678", "cc": "#49C3C1", "cd": "#BBA8F7", "papern": 919694, "an": 995446, "bn": 998347, "cn": 287675, "dn": 736596}
    },
    {
     "id": "sorbet", "name": "Sorbet",
-    "values": {"edition": "sorbet", "tone": "light", "darkness": "0", "paper": "#FFF0EF", "card": "#FFF9F9", "ink": "#481839", "soft": "#7B546C", "faint": "#8A667B", "ghost": "#E2CDD2", "hot": "#BF6387", "ca": "#FF8BB1", "cb": "#FFBE74", "cc": "#A0D9B4", "cd": "#C7ABFF", "papern": 16773359, "an": 16747441, "bn": 16760436, "cn": 10541492, "dn": 13085695}
+    "values": {"edition": "sorbet", "tone": "light", "darkness": "0", "paper": "#FFF0EF", "card": "#FFF9F9", "ink": "#481839", "soft": "#7B546C", "faint": "#8A667B", "ghost": "#E2CDD2", "hot": "#BF6387", "ca": "#FF8BB1", "cb": "#FFBE74", "cc": "#A0D9B4", "cd": "#C7ABFF", "papern": 999393, "an": 995469, "bn": 997445, "cn": 628470, "dn": 776699}
    },
    {
     "id": "moongarden", "name": "Moon Garden",
-    "values": {"edition": "moongarden", "tone": "dark", "darkness": "1", "paper": "#10241F", "card": "#243731", "ink": "#EEF8E6", "soft": "#B0BDAE", "faint": "#95A396", "ghost": "#34463F", "hot": "#FF9EBB", "ca": "#FF9EBB", "cb": "#F7D66C", "cc": "#8FD07A", "cd": "#7FC9E6", "papern": 1057823, "an": 16752315, "bn": 16242284, "cn": 9425018, "dn": 8374758}
+    "values": {"edition": "moongarden", "tone": "dark", "darkness": "1", "paper": "#10241F", "card": "#243731", "ink": "#EEF8E6", "soft": "#B0BDAE", "faint": "#95A396", "ghost": "#34463F", "hot": "#FF9EBB", "ca": "#FF9EBB", "cb": "#F7D66C", "cc": "#8FD07A", "cd": "#7FC9E6", "papern": 61412, "an": 996173, "bn": 968342, "cn": 568147, "dn": 497889}
    },
    {
     "id": "kraft", "name": "Kraft Paper",
-    "values": {"edition": "kraft", "tone": "light", "darkness": "0", "paper": "#EAD8B9", "card": "#F7EFE3", "ink": "#30200F", "soft": "#60503B", "faint": "#776650", "ghost": "#CCBB9E", "hot": "#AE6B3C", "ca": "#F29455", "cb": "#F6D27A", "cc": "#93BE8C", "cd": "#A9C4C9", "papern": 15390905, "an": 15897685, "bn": 16175738, "cn": 9682572, "dn": 11125961}
+    "values": {"edition": "kraft", "tone": "light", "darkness": "0", "paper": "#EAD8B9", "card": "#F7EFE3", "ink": "#30200F", "soft": "#60503B", "faint": "#776650", "ghost": "#CCBB9E", "hot": "#AE6B3C", "ca": "#F29455", "cb": "#F6D27A", "cc": "#93BE8C", "cd": "#A9C4C9", "papern": 918472, "an": 945733, "bn": 968247, "cn": 577454, "dn": 667678}
    }
   ]
  },
@@ -1701,27 +1701,27 @@
    "variants": [
     {
      "id": "sorbet", "name": "Sorbet",
-     "values": {"edition": "sorbet", "tone": "light", "darkness": "0", "paper": "#FFF0EF", "card": "#FFF9F9", "ink": "#481839", "soft": "#7B546C", "faint": "#8A667B", "ghost": "#E2CDD2", "hot": "#BF6387", "ca": "#FF8BB1", "cb": "#FFBE74", "cc": "#A0D9B4", "cd": "#C7ABFF", "papern": 16773359, "an": 16747441, "bn": 16760436, "cn": 10541492, "dn": 13085695}
+     "values": {"edition": "sorbet", "tone": "light", "darkness": "0", "paper": "#FFF0EF", "card": "#FFF9F9", "ink": "#481839", "soft": "#7B546C", "faint": "#8A667B", "ghost": "#E2CDD2", "hot": "#BF6387", "ca": "#FF8BB1", "cb": "#FFBE74", "cc": "#A0D9B4", "cd": "#C7ABFF", "papern": 999393, "an": 995469, "bn": 997445, "cn": 628470, "dn": 776699}
     },
     {
      "id": "meadow", "name": "Meadow",
-     "values": {"edition": "meadow", "tone": "light", "darkness": "0", "paper": "#FFF6E4", "card": "#FFFBF4", "ink": "#2A2145", "soft": "#665D72", "faint": "#776E7E", "ghost": "#DDD4CB", "hot": "#CA6658", "ca": "#FF7D5E", "cb": "#FFC84F", "cc": "#53C2A6", "cd": "#93BCFF", "papern": 16774884, "an": 16743774, "bn": 16762959, "cn": 5489318, "dn": 9682175}
+     "values": {"edition": "meadow", "tone": "light", "darkness": "0", "paper": "#FFF6E4", "card": "#FFFBF4", "ink": "#2A2145", "soft": "#665D72", "faint": "#776E7E", "ghost": "#DDD4CB", "hot": "#CA6658", "ca": "#FF7D5E", "cb": "#FFC84F", "cc": "#53C2A6", "cd": "#93BCFF", "papern": 999689, "an": 994936, "bn": 997831, "cn": 327564, "dn": 577399}
     },
     {
      "id": "lantern", "name": "Lantern Night",
-     "values": {"edition": "lantern", "tone": "dark", "darkness": "1", "paper": "#1C1A3A", "card": "#302D48", "ink": "#FFF1D8", "soft": "#BFB5AC", "faint": "#A09796", "ghost": "#403C53", "hot": "#FF8E6E", "ca": "#FF8E6E", "cb": "#FFC25A", "cc": "#62C9BF", "cd": "#A99BFF", "papern": 1841722, "an": 16748142, "bn": 16761434, "cn": 6474175, "dn": 11115519}
+     "values": {"edition": "lantern", "tone": "dark", "darkness": "1", "paper": "#1C1A3A", "card": "#302D48", "ink": "#FFF1D8", "soft": "#BFB5AC", "faint": "#A09796", "ghost": "#403C53", "hot": "#FF8E6E", "ca": "#FF8E6E", "cb": "#FFC25A", "cc": "#62C9BF", "cd": "#A99BFF", "papern": 111023, "an": 995543, "bn": 997535, "cn": 387874, "dn": 666099}
     },
     {
      "id": "reef", "name": "Coral Reef",
-     "values": {"edition": "reef", "tone": "light", "darkness": "0", "paper": "#EAF6F2", "card": "#F7FBFA", "ink": "#0D2F3F", "soft": "#4B6771", "faint": "#58737C", "ghost": "#C7D6D5", "hot": "#B67066", "ca": "#FF8C77", "cb": "#FFD678", "cc": "#49C3C1", "cd": "#BBA8F7", "papern": 15398642, "an": 16747639, "bn": 16766584, "cn": 4834241, "dn": 12298487}
+     "values": {"edition": "reef", "tone": "light", "darkness": "0", "paper": "#EAF6F2", "card": "#F7FBFA", "ink": "#0D2F3F", "soft": "#4B6771", "faint": "#58737C", "ghost": "#C7D6D5", "hot": "#B67066", "ca": "#FF8C77", "cb": "#FFD678", "cc": "#49C3C1", "cd": "#BBA8F7", "papern": 919694, "an": 995446, "bn": 998347, "cn": 287675, "dn": 736596}
     },
     {
      "id": "moongarden", "name": "Moon Garden",
-     "values": {"edition": "moongarden", "tone": "dark", "darkness": "1", "paper": "#10241F", "card": "#243731", "ink": "#EEF8E6", "soft": "#B0BDAE", "faint": "#95A396", "ghost": "#34463F", "hot": "#FF9EBB", "ca": "#FF9EBB", "cb": "#F7D66C", "cc": "#8FD07A", "cd": "#7FC9E6", "papern": 1057823, "an": 16752315, "bn": 16242284, "cn": 9425018, "dn": 8374758}
+     "values": {"edition": "moongarden", "tone": "dark", "darkness": "1", "paper": "#10241F", "card": "#243731", "ink": "#EEF8E6", "soft": "#B0BDAE", "faint": "#95A396", "ghost": "#34463F", "hot": "#FF9EBB", "ca": "#FF9EBB", "cb": "#F7D66C", "cc": "#8FD07A", "cd": "#7FC9E6", "papern": 61412, "an": 996173, "bn": 968342, "cn": 568147, "dn": 497889}
     },
     {
      "id": "kraft", "name": "Kraft Paper",
-     "values": {"edition": "kraft", "tone": "light", "darkness": "0", "paper": "#EAD8B9", "card": "#F7EFE3", "ink": "#30200F", "soft": "#60503B", "faint": "#776650", "ghost": "#CCBB9E", "hot": "#AE6B3C", "ca": "#F29455", "cb": "#F6D27A", "cc": "#93BE8C", "cd": "#A9C4C9", "papern": 15390905, "an": 15897685, "bn": 16175738, "cn": 9682572, "dn": 11125961}
+     "values": {"edition": "kraft", "tone": "light", "darkness": "0", "paper": "#EAD8B9", "card": "#F7EFE3", "ink": "#30200F", "soft": "#60503B", "faint": "#776650", "ghost": "#CCBB9E", "hot": "#AE6B3C", "ca": "#F29455", "cb": "#F6D27A", "cc": "#93BE8C", "cd": "#A9C4C9", "papern": 918472, "an": 945733, "bn": 968247, "cn": 577454, "dn": 667678}
     }
    ]
   },
@@ -2542,27 +2542,27 @@
    "variants": [
     {
      "id": "lantern", "name": "Lantern Night",
-     "values": {"edition": "lantern", "tone": "dark", "darkness": "1", "paper": "#1C1A3A", "card": "#302D48", "ink": "#FFF1D8", "soft": "#BFB5AC", "faint": "#A09796", "ghost": "#403C53", "hot": "#FF8E6E", "ca": "#FF8E6E", "cb": "#FFC25A", "cc": "#62C9BF", "cd": "#A99BFF", "papern": 1841722, "an": 16748142, "bn": 16761434, "cn": 6474175, "dn": 11115519}
+     "values": {"edition": "lantern", "tone": "dark", "darkness": "1", "paper": "#1C1A3A", "card": "#302D48", "ink": "#FFF1D8", "soft": "#BFB5AC", "faint": "#A09796", "ghost": "#403C53", "hot": "#FF8E6E", "ca": "#FF8E6E", "cb": "#FFC25A", "cc": "#62C9BF", "cd": "#A99BFF", "papern": 111023, "an": 995543, "bn": 997535, "cn": 387874, "dn": 666099}
     },
     {
      "id": "meadow", "name": "Meadow",
-     "values": {"edition": "meadow", "tone": "light", "darkness": "0", "paper": "#FFF6E4", "card": "#FFFBF4", "ink": "#2A2145", "soft": "#665D72", "faint": "#776E7E", "ghost": "#DDD4CB", "hot": "#CA6658", "ca": "#FF7D5E", "cb": "#FFC84F", "cc": "#53C2A6", "cd": "#93BCFF", "papern": 16774884, "an": 16743774, "bn": 16762959, "cn": 5489318, "dn": 9682175}
+     "values": {"edition": "meadow", "tone": "light", "darkness": "0", "paper": "#FFF6E4", "card": "#FFFBF4", "ink": "#2A2145", "soft": "#665D72", "faint": "#776E7E", "ghost": "#DDD4CB", "hot": "#CA6658", "ca": "#FF7D5E", "cb": "#FFC84F", "cc": "#53C2A6", "cd": "#93BCFF", "papern": 999689, "an": 994936, "bn": 997831, "cn": 327564, "dn": 577399}
     },
     {
      "id": "reef", "name": "Coral Reef",
-     "values": {"edition": "reef", "tone": "light", "darkness": "0", "paper": "#EAF6F2", "card": "#F7FBFA", "ink": "#0D2F3F", "soft": "#4B6771", "faint": "#58737C", "ghost": "#C7D6D5", "hot": "#B67066", "ca": "#FF8C77", "cb": "#FFD678", "cc": "#49C3C1", "cd": "#BBA8F7", "papern": 15398642, "an": 16747639, "bn": 16766584, "cn": 4834241, "dn": 12298487}
+     "values": {"edition": "reef", "tone": "light", "darkness": "0", "paper": "#EAF6F2", "card": "#F7FBFA", "ink": "#0D2F3F", "soft": "#4B6771", "faint": "#58737C", "ghost": "#C7D6D5", "hot": "#B67066", "ca": "#FF8C77", "cb": "#FFD678", "cc": "#49C3C1", "cd": "#BBA8F7", "papern": 919694, "an": 995446, "bn": 998347, "cn": 287675, "dn": 736596}
     },
     {
      "id": "sorbet", "name": "Sorbet",
-     "values": {"edition": "sorbet", "tone": "light", "darkness": "0", "paper": "#FFF0EF", "card": "#FFF9F9", "ink": "#481839", "soft": "#7B546C", "faint": "#8A667B", "ghost": "#E2CDD2", "hot": "#BF6387", "ca": "#FF8BB1", "cb": "#FFBE74", "cc": "#A0D9B4", "cd": "#C7ABFF", "papern": 16773359, "an": 16747441, "bn": 16760436, "cn": 10541492, "dn": 13085695}
+     "values": {"edition": "sorbet", "tone": "light", "darkness": "0", "paper": "#FFF0EF", "card": "#FFF9F9", "ink": "#481839", "soft": "#7B546C", "faint": "#8A667B", "ghost": "#E2CDD2", "hot": "#BF6387", "ca": "#FF8BB1", "cb": "#FFBE74", "cc": "#A0D9B4", "cd": "#C7ABFF", "papern": 999393, "an": 995469, "bn": 997445, "cn": 628470, "dn": 776699}
     },
     {
      "id": "moongarden", "name": "Moon Garden",
-     "values": {"edition": "moongarden", "tone": "dark", "darkness": "1", "paper": "#10241F", "card": "#243731", "ink": "#EEF8E6", "soft": "#B0BDAE", "faint": "#95A396", "ghost": "#34463F", "hot": "#FF9EBB", "ca": "#FF9EBB", "cb": "#F7D66C", "cc": "#8FD07A", "cd": "#7FC9E6", "papern": 1057823, "an": 16752315, "bn": 16242284, "cn": 9425018, "dn": 8374758}
+     "values": {"edition": "moongarden", "tone": "dark", "darkness": "1", "paper": "#10241F", "card": "#243731", "ink": "#EEF8E6", "soft": "#B0BDAE", "faint": "#95A396", "ghost": "#34463F", "hot": "#FF9EBB", "ca": "#FF9EBB", "cb": "#F7D66C", "cc": "#8FD07A", "cd": "#7FC9E6", "papern": 61412, "an": 996173, "bn": 968342, "cn": 568147, "dn": 497889}
     },
     {
      "id": "kraft", "name": "Kraft Paper",
-     "values": {"edition": "kraft", "tone": "light", "darkness": "0", "paper": "#EAD8B9", "card": "#F7EFE3", "ink": "#30200F", "soft": "#60503B", "faint": "#776650", "ghost": "#CCBB9E", "hot": "#AE6B3C", "ca": "#F29455", "cb": "#F6D27A", "cc": "#93BE8C", "cd": "#A9C4C9", "papern": 15390905, "an": 15897685, "bn": 16175738, "cn": 9682572, "dn": 11125961}
+     "values": {"edition": "kraft", "tone": "light", "darkness": "0", "paper": "#EAD8B9", "card": "#F7EFE3", "ink": "#30200F", "soft": "#60503B", "faint": "#776650", "ghost": "#CCBB9E", "hot": "#AE6B3C", "ca": "#F29455", "cb": "#F6D27A", "cc": "#93BE8C", "cd": "#A9C4C9", "papern": 918472, "an": 945733, "bn": 968247, "cn": 577454, "dn": 667678}
     }
    ]
   }
@@ -2922,7 +2922,6 @@
    "blocks": [
     {"type": "picture", "image": "img/{$edition}/home.png", "corner": 28},
     {"type": "search", "text": "What do you feel like?", "background": "$card", "color": "$ink", "corner": 28},
-    {"type": "nowplaying", "background": "$cb", "color": "#231A35", "corner": 28},
     {
      "type": "row", "gap": 12,
      "blocks": [
@@ -3077,10 +3076,10 @@
   {"id": "cb", "type": "color", "name": "Second colour", "group": "Held by the papers", "default": "#FFC84F", "when": "$edition=held"},
   {"id": "cc", "type": "color", "name": "Third colour", "group": "Held by the papers", "default": "#53C2A6", "when": "$edition=held"},
   {"id": "cd", "type": "color", "name": "Fourth colour", "group": "Held by the papers", "default": "#93BCFF", "when": "$edition=held"},
-  {"id": "papern", "type": "slider", "name": "papern", "group": "Held by the papers", "min": 0, "max": 16777215, "step": 1, "default": 16774884, "when": "$edition=held"},
-  {"id": "an", "type": "slider", "name": "an", "group": "Held by the papers", "min": 0, "max": 16777215, "step": 1, "default": 16743774, "when": "$edition=held"},
-  {"id": "bn", "type": "slider", "name": "bn", "group": "Held by the papers", "min": 0, "max": 16777215, "step": 1, "default": 16762959, "when": "$edition=held"},
-  {"id": "cn", "type": "slider", "name": "cn", "group": "Held by the papers", "min": 0, "max": 16777215, "step": 1, "default": 5489318, "when": "$edition=held"},
-  {"id": "dn", "type": "slider", "name": "dn", "group": "Held by the papers", "min": 0, "max": 16777215, "step": 1, "default": 9682175, "when": "$edition=held"}
+  {"id": "papern", "type": "slider", "name": "papern", "group": "Held by the papers", "min": 0, "max": 999999, "step": 1, "default": 999689, "when": "$edition=held"},
+  {"id": "an", "type": "slider", "name": "an", "group": "Held by the papers", "min": 0, "max": 999999, "step": 1, "default": 994936, "when": "$edition=held"},
+  {"id": "bn", "type": "slider", "name": "bn", "group": "Held by the papers", "min": 0, "max": 999999, "step": 1, "default": 997831, "when": "$edition=held"},
+  {"id": "cn", "type": "slider", "name": "cn", "group": "Held by the papers", "min": 0, "max": 999999, "step": 1, "default": 327564, "when": "$edition=held"},
+  {"id": "dn", "type": "slider", "name": "dn", "group": "Held by the papers", "min": 0, "max": 999999, "step": 1, "default": 577399, "when": "$edition=held"}
  ]
 }

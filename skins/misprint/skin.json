@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "1.1",
+ "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "1.1.1",
  "description": "A two-ink print shop. Covers and Canvas are screen-printed live, the second ink slips on every bass hit, and eight ink pairs recolour the whole app. Three players: The Press, Big Wheel and Billboard",
  "preview": "preview.png",
  "theme": {
@@ -70,35 +70,35 @@
   "variants": [
    {
     "id": "cobalt", "name": "Cobalt and Tangerine",
-    "values": {"edition": "cobalt", "tone": "light", "paper": "#F6EEDC", "card": "#FBF7EF", "ink": "#1B36C9", "soft": "#4257CC", "faint": "#5668CE", "ghost": "#CAC9D8", "spot": "#FF5C2E", "onspot": "#17120E", "papern": 16183004, "inkn": 1783497, "spotn": 16735278}
+    "values": {"edition": "cobalt", "tone": "light", "paper": "#F6EEDC", "card": "#FBF7EF", "ink": "#1B36C9", "soft": "#4257CC", "faint": "#5668CE", "ghost": "#CAC9D8", "spot": "#FF5C2E", "onspot": "#17120E", "papern": 969285, "inkn": 102178, "spotn": 993618}
    },
    {
     "id": "bubblegum", "name": "Pine and Bubblegum",
-    "values": {"edition": "bubblegum", "tone": "light", "paper": "#FBF1E6", "card": "#FDF9F4", "ink": "#0B5A4E", "soft": "#2D6F63", "faint": "#3D7A6E", "ghost": "#CBD3C8", "spot": "#FF6FA8", "onspot": "#17120E", "papern": 16511462, "inkn": 744014, "spotn": 16740264}
+    "values": {"edition": "bubblegum", "tone": "light", "paper": "#FBF1E6", "card": "#FDF9F4", "ink": "#0B5A4E", "soft": "#2D6F63", "faint": "#3D7A6E", "ghost": "#CBD3C8", "spot": "#FF6FA8", "onspot": "#17120E", "papern": 979489, "inkn": 43530, "spotn": 994365}
    },
    {
     "id": "nightshift", "name": "Night Shift",
-    "values": {"edition": "nightshift", "tone": "dark", "paper": "#12132E", "card": "#24243C", "ink": "#F5ECD9", "soft": "#C3BCB3", "faint": "#938F8F", "ghost": "#3F3E50", "spot": "#FF6A3A", "onspot": "#17120E", "papern": 1184558, "inkn": 16116953, "spotn": 16738874}
+    "values": {"edition": "nightshift", "tone": "dark", "paper": "#12132E", "card": "#24243C", "ink": "#F5ECD9", "soft": "#C3BCB3", "faint": "#938F8F", "ghost": "#3F3E50", "spot": "#FF6A3A", "onspot": "#17120E", "papern": 70718, "inkn": 959284, "spotn": 994123}
    },
    {
     "id": "newsagent", "name": "Black and Red",
-    "values": {"edition": "newsagent", "tone": "light", "paper": "#EFEADF", "card": "#F8F6F1", "ink": "#191716", "soft": "#484542", "faint": "#716E68", "ghost": "#C4C0B7", "spot": "#F0412F", "onspot": "#17120E", "papern": 15723231, "inkn": 1644310, "spotn": 15745327}
+    "values": {"edition": "newsagent", "tone": "light", "paper": "#EFEADF", "card": "#F8F6F1", "ink": "#191716", "soft": "#484542", "faint": "#716E68", "ghost": "#C4C0B7", "spot": "#F0412F", "onspot": "#17120E", "papern": 939187, "inkn": 100909, "spotn": 932518}
    },
    {
     "id": "citrus", "name": "Grape and Lime",
-    "values": {"edition": "citrus", "tone": "light", "paper": "#F7F5E8", "card": "#FBFAF5", "ink": "#4A1D96", "soft": "#704DA8", "faint": "#8060AF", "ghost": "#D4CAD8", "spot": "#B9DB1F", "onspot": "#17120E", "papern": 16250344, "inkn": 4857238, "spotn": 12180255}
+    "values": {"edition": "citrus", "tone": "light", "paper": "#F7F5E8", "card": "#FBFAF5", "ink": "#4A1D96", "soft": "#704DA8", "faint": "#8060AF", "ghost": "#D4CAD8", "spot": "#B9DB1F", "onspot": "#17120E", "papern": 969590, "inkn": 291158, "spotn": 728512}
    },
    {
     "id": "sunflower", "name": "Forest and Sunflower",
-    "values": {"edition": "sunflower", "tone": "light", "paper": "#F8F1DD", "card": "#FCF9F0", "ink": "#12502F", "soft": "#3B6D4E", "faint": "#507B5E", "ghost": "#CAD1BA", "spot": "#FFB21A", "onspot": "#17120E", "papern": 16314845, "inkn": 1200175, "spotn": 16757274}
+    "values": {"edition": "sunflower", "tone": "light", "paper": "#F8F1DD", "card": "#FCF9F0", "ink": "#12502F", "soft": "#3B6D4E", "faint": "#507B5E", "ghost": "#CAD1BA", "spot": "#FFB21A", "onspot": "#17120E", "papern": 969486, "inkn": 73118, "spotn": 996910}
    },
    {
     "id": "afterhours", "name": "After Hours",
-    "values": {"edition": "afterhours", "tone": "dark", "paper": "#1B0F14", "card": "#2D2025", "ink": "#FFE6EC", "soft": "#CDB7BC", "faint": "#9D8A8F", "ghost": "#493A3F", "spot": "#FF4F93", "onspot": "#17120E", "papern": 1773332, "inkn": 16770796, "spotn": 16732051}
+    "values": {"edition": "afterhours", "tone": "dark", "paper": "#1B0F14", "card": "#2D2025", "ink": "#FFE6EC", "soft": "#CDB7BC", "faint": "#9D8A8F", "ghost": "#493A3F", "spot": "#FF4F93", "onspot": "#17120E", "papern": 100608, "inkn": 998992, "spotn": 993157}
    },
    {
     "id": "cocoa", "name": "Mint on Cocoa",
-    "values": {"edition": "cocoa", "tone": "dark", "paper": "#24150F", "card": "#312720", "ink": "#C9F2DE", "soft": "#A5C1B0", "faint": "#859789", "ghost": "#454138", "spot": "#FFB347", "onspot": "#17120E", "papern": 2364687, "inkn": 13234910, "spotn": 16757575}
+    "values": {"edition": "cocoa", "tone": "dark", "paper": "#24150F", "card": "#312720", "ink": "#C9F2DE", "soft": "#A5C1B0", "faint": "#859789", "ghost": "#454138", "spot": "#FFB347", "onspot": "#17120E", "papern": 140806, "inkn": 789486, "spotn": 996928}
    }
   ],
   "artwork": {"shape": "square", "size": 0.7, "media": "$media", "shader": {"file": "shaders/print.agsl", "animated": true, "beat": true, "uniforms": {"paper": "$papern", "ink": "$inkn", "spot": "$spotn", "dots": "$dots", "slip": "$misreg", "mode": "$print"}}},
@@ -907,35 +907,35 @@
    "variants": [
     {
      "id": "bubblegum", "name": "Pine and Bubblegum",
-     "values": {"edition": "bubblegum", "tone": "light", "paper": "#FBF1E6", "card": "#FDF9F4", "ink": "#0B5A4E", "soft": "#2D6F63", "faint": "#3D7A6E", "ghost": "#CBD3C8", "spot": "#FF6FA8", "onspot": "#17120E", "papern": 16511462, "inkn": 744014, "spotn": 16740264}
+     "values": {"edition": "bubblegum", "tone": "light", "paper": "#FBF1E6", "card": "#FDF9F4", "ink": "#0B5A4E", "soft": "#2D6F63", "faint": "#3D7A6E", "ghost": "#CBD3C8", "spot": "#FF6FA8", "onspot": "#17120E", "papern": 979489, "inkn": 43530, "spotn": 994365}
     },
     {
      "id": "cobalt", "name": "Cobalt and Tangerine",
-     "values": {"edition": "cobalt", "tone": "light", "paper": "#F6EEDC", "card": "#FBF7EF", "ink": "#1B36C9", "soft": "#4257CC", "faint": "#5668CE", "ghost": "#CAC9D8", "spot": "#FF5C2E", "onspot": "#17120E", "papern": 16183004, "inkn": 1783497, "spotn": 16735278}
+     "values": {"edition": "cobalt", "tone": "light", "paper": "#F6EEDC", "card": "#FBF7EF", "ink": "#1B36C9", "soft": "#4257CC", "faint": "#5668CE", "ghost": "#CAC9D8", "spot": "#FF5C2E", "onspot": "#17120E", "papern": 969285, "inkn": 102178, "spotn": 993618}
     },
     {
      "id": "nightshift", "name": "Night Shift",
-     "values": {"edition": "nightshift", "tone": "dark", "paper": "#12132E", "card": "#24243C", "ink": "#F5ECD9", "soft": "#C3BCB3", "faint": "#938F8F", "ghost": "#3F3E50", "spot": "#FF6A3A", "onspot": "#17120E", "papern": 1184558, "inkn": 16116953, "spotn": 16738874}
+     "values": {"edition": "nightshift", "tone": "dark", "paper": "#12132E", "card": "#24243C", "ink": "#F5ECD9", "soft": "#C3BCB3", "faint": "#938F8F", "ghost": "#3F3E50", "spot": "#FF6A3A", "onspot": "#17120E", "papern": 70718, "inkn": 959284, "spotn": 994123}
     },
     {
      "id": "newsagent", "name": "Black and Red",
-     "values": {"edition": "newsagent", "tone": "light", "paper": "#EFEADF", "card": "#F8F6F1", "ink": "#191716", "soft": "#484542", "faint": "#716E68", "ghost": "#C4C0B7", "spot": "#F0412F", "onspot": "#17120E", "papern": 15723231, "inkn": 1644310, "spotn": 15745327}
+     "values": {"edition": "newsagent", "tone": "light", "paper": "#EFEADF", "card": "#F8F6F1", "ink": "#191716", "soft": "#484542", "faint": "#716E68", "ghost": "#C4C0B7", "spot": "#F0412F", "onspot": "#17120E", "papern": 939187, "inkn": 100909, "spotn": 932518}
     },
     {
      "id": "citrus", "name": "Grape and Lime",
-     "values": {"edition": "citrus", "tone": "light", "paper": "#F7F5E8", "card": "#FBFAF5", "ink": "#4A1D96", "soft": "#704DA8", "faint": "#8060AF", "ghost": "#D4CAD8", "spot": "#B9DB1F", "onspot": "#17120E", "papern": 16250344, "inkn": 4857238, "spotn": 12180255}
+     "values": {"edition": "citrus", "tone": "light", "paper": "#F7F5E8", "card": "#FBFAF5", "ink": "#4A1D96", "soft": "#704DA8", "faint": "#8060AF", "ghost": "#D4CAD8", "spot": "#B9DB1F", "onspot": "#17120E", "papern": 969590, "inkn": 291158, "spotn": 728512}
     },
     {
      "id": "sunflower", "name": "Forest and Sunflower",
-     "values": {"edition": "sunflower", "tone": "light", "paper": "#F8F1DD", "card": "#FCF9F0", "ink": "#12502F", "soft": "#3B6D4E", "faint": "#507B5E", "ghost": "#CAD1BA", "spot": "#FFB21A", "onspot": "#17120E", "papern": 16314845, "inkn": 1200175, "spotn": 16757274}
+     "values": {"edition": "sunflower", "tone": "light", "paper": "#F8F1DD", "card": "#FCF9F0", "ink": "#12502F", "soft": "#3B6D4E", "faint": "#507B5E", "ghost": "#CAD1BA", "spot": "#FFB21A", "onspot": "#17120E", "papern": 969486, "inkn": 73118, "spotn": 996910}
     },
     {
      "id": "afterhours", "name": "After Hours",
-     "values": {"edition": "afterhours", "tone": "dark", "paper": "#1B0F14", "card": "#2D2025", "ink": "#FFE6EC", "soft": "#CDB7BC", "faint": "#9D8A8F", "ghost": "#493A3F", "spot": "#FF4F93", "onspot": "#17120E", "papern": 1773332, "inkn": 16770796, "spotn": 16732051}
+     "values": {"edition": "afterhours", "tone": "dark", "paper": "#1B0F14", "card": "#2D2025", "ink": "#FFE6EC", "soft": "#CDB7BC", "faint": "#9D8A8F", "ghost": "#493A3F", "spot": "#FF4F93", "onspot": "#17120E", "papern": 100608, "inkn": 998992, "spotn": 993157}
     },
     {
      "id": "cocoa", "name": "Mint on Cocoa",
-     "values": {"edition": "cocoa", "tone": "dark", "paper": "#24150F", "card": "#312720", "ink": "#C9F2DE", "soft": "#A5C1B0", "faint": "#859789", "ghost": "#454138", "spot": "#FFB347", "onspot": "#17120E", "papern": 2364687, "inkn": 13234910, "spotn": 16757575}
+     "values": {"edition": "cocoa", "tone": "dark", "paper": "#24150F", "card": "#312720", "ink": "#C9F2DE", "soft": "#A5C1B0", "faint": "#859789", "ghost": "#454138", "spot": "#FFB347", "onspot": "#17120E", "papern": 140806, "inkn": 789486, "spotn": 996928}
     }
    ],
    "artwork": {"shape": "circle", "size": 0.5, "media": "$media", "shader": {"file": "shaders/print.agsl", "animated": true, "beat": true, "uniforms": {"paper": "$papern", "ink": "$inkn", "spot": "$spotn", "dots": "$dots", "slip": "$misreg", "mode": "$print"}}},
@@ -1667,35 +1667,35 @@
    "variants": [
     {
      "id": "nightshift", "name": "Night Shift",
-     "values": {"edition": "nightshift", "tone": "dark", "paper": "#12132E", "card": "#24243C", "ink": "#F5ECD9", "soft": "#C3BCB3", "faint": "#938F8F", "ghost": "#3F3E50", "spot": "#FF6A3A", "onspot": "#17120E", "papern": 1184558, "inkn": 16116953, "spotn": 16738874}
+     "values": {"edition": "nightshift", "tone": "dark", "paper": "#12132E", "card": "#24243C", "ink": "#F5ECD9", "soft": "#C3BCB3", "faint": "#938F8F", "ghost": "#3F3E50", "spot": "#FF6A3A", "onspot": "#17120E", "papern": 70718, "inkn": 959284, "spotn": 994123}
     },
     {
      "id": "cobalt", "name": "Cobalt and Tangerine",
-     "values": {"edition": "cobalt", "tone": "light", "paper": "#F6EEDC", "card": "#FBF7EF", "ink": "#1B36C9", "soft": "#4257CC", "faint": "#5668CE", "ghost": "#CAC9D8", "spot": "#FF5C2E", "onspot": "#17120E", "papern": 16183004, "inkn": 1783497, "spotn": 16735278}
+     "values": {"edition": "cobalt", "tone": "light", "paper": "#F6EEDC", "card": "#FBF7EF", "ink": "#1B36C9", "soft": "#4257CC", "faint": "#5668CE", "ghost": "#CAC9D8", "spot": "#FF5C2E", "onspot": "#17120E", "papern": 969285, "inkn": 102178, "spotn": 993618}
     },
     {
      "id": "bubblegum", "name": "Pine and Bubblegum",
-     "values": {"edition": "bubblegum", "tone": "light", "paper": "#FBF1E6", "card": "#FDF9F4", "ink": "#0B5A4E", "soft": "#2D6F63", "faint": "#3D7A6E", "ghost": "#CBD3C8", "spot": "#FF6FA8", "onspot": "#17120E", "papern": 16511462, "inkn": 744014, "spotn": 16740264}
+     "values": {"edition": "bubblegum", "tone": "light", "paper": "#FBF1E6", "card": "#FDF9F4", "ink": "#0B5A4E", "soft": "#2D6F63", "faint": "#3D7A6E", "ghost": "#CBD3C8", "spot": "#FF6FA8", "onspot": "#17120E", "papern": 979489, "inkn": 43530, "spotn": 994365}
     },
     {
      "id": "newsagent", "name": "Black and Red",
-     "values": {"edition": "newsagent", "tone": "light", "paper": "#EFEADF", "card": "#F8F6F1", "ink": "#191716", "soft": "#484542", "faint": "#716E68", "ghost": "#C4C0B7", "spot": "#F0412F", "onspot": "#17120E", "papern": 15723231, "inkn": 1644310, "spotn": 15745327}
+     "values": {"edition": "newsagent", "tone": "light", "paper": "#EFEADF", "card": "#F8F6F1", "ink": "#191716", "soft": "#484542", "faint": "#716E68", "ghost": "#C4C0B7", "spot": "#F0412F", "onspot": "#17120E", "papern": 939187, "inkn": 100909, "spotn": 932518}
     },
     {
      "id": "citrus", "name": "Grape and Lime",
-     "values": {"edition": "citrus", "tone": "light", "paper": "#F7F5E8", "card": "#FBFAF5", "ink": "#4A1D96", "soft": "#704DA8", "faint": "#8060AF", "ghost": "#D4CAD8", "spot": "#B9DB1F", "onspot": "#17120E", "papern": 16250344, "inkn": 4857238, "spotn": 12180255}
+     "values": {"edition": "citrus", "tone": "light", "paper": "#F7F5E8", "card": "#FBFAF5", "ink": "#4A1D96", "soft": "#704DA8", "faint": "#8060AF", "ghost": "#D4CAD8", "spot": "#B9DB1F", "onspot": "#17120E", "papern": 969590, "inkn": 291158, "spotn": 728512}
     },
     {
      "id": "sunflower", "name": "Forest and Sunflower",
-     "values": {"edition": "sunflower", "tone": "light", "paper": "#F8F1DD", "card": "#FCF9F0", "ink": "#12502F", "soft": "#3B6D4E", "faint": "#507B5E", "ghost": "#CAD1BA", "spot": "#FFB21A", "onspot": "#17120E", "papern": 16314845, "inkn": 1200175, "spotn": 16757274}
+     "values": {"edition": "sunflower", "tone": "light", "paper": "#F8F1DD", "card": "#FCF9F0", "ink": "#12502F", "soft": "#3B6D4E", "faint": "#507B5E", "ghost": "#CAD1BA", "spot": "#FFB21A", "onspot": "#17120E", "papern": 969486, "inkn": 73118, "spotn": 996910}
     },
     {
      "id": "afterhours", "name": "After Hours",
-     "values": {"edition": "afterhours", "tone": "dark", "paper": "#1B0F14", "card": "#2D2025", "ink": "#FFE6EC", "soft": "#CDB7BC", "faint": "#9D8A8F", "ghost": "#493A3F", "spot": "#FF4F93", "onspot": "#17120E", "papern": 1773332, "inkn": 16770796, "spotn": 16732051}
+     "values": {"edition": "afterhours", "tone": "dark", "paper": "#1B0F14", "card": "#2D2025", "ink": "#FFE6EC", "soft": "#CDB7BC", "faint": "#9D8A8F", "ghost": "#493A3F", "spot": "#FF4F93", "onspot": "#17120E", "papern": 100608, "inkn": 998992, "spotn": 993157}
     },
     {
      "id": "cocoa", "name": "Mint on Cocoa",
-     "values": {"edition": "cocoa", "tone": "dark", "paper": "#24150F", "card": "#312720", "ink": "#C9F2DE", "soft": "#A5C1B0", "faint": "#859789", "ghost": "#454138", "spot": "#FFB347", "onspot": "#17120E", "papern": 2364687, "inkn": 13234910, "spotn": 16757575}
+     "values": {"edition": "cocoa", "tone": "dark", "paper": "#24150F", "card": "#312720", "ink": "#C9F2DE", "soft": "#A5C1B0", "faint": "#859789", "ghost": "#454138", "spot": "#FFB347", "onspot": "#17120E", "papern": 140806, "inkn": 789486, "spotn": 996928}
     }
    ],
    "background": {"type": "artwork", "blur": 0, "color": "$paper", "media": "$media"},
@@ -2839,7 +2839,6 @@
    "blocks": [
     {"type": "shader", "shader": {"file": "shaders/masthead.agsl", "animated": true, "uniforms": {"paper": "$papern", "ink": "$inkn", "spot": "$spotn"}}, "image": "img/{$edition}/home.png", "height": 230, "corner": 0},
     {"type": "search", "text": "Find a song, album or artist", "background": "$card", "color": "$ink", "corner": 0},
-    {"type": "nowplaying", "background": "$ink", "color": "$paper", "corner": 0},
     {
      "type": "row", "gap": 12,
      "blocks": [
@@ -2958,8 +2957,8 @@
   {"id": "ghost", "type": "color", "name": "Ghost", "group": "Held by the inks", "default": "#CAC9D8", "when": "$edition=held"},
   {"id": "spot", "type": "color", "name": "Spot", "group": "Held by the inks", "default": "#FF5C2E", "when": "$edition=held"},
   {"id": "onspot", "type": "color", "name": "Onspot", "group": "Held by the inks", "default": "#17120E", "when": "$edition=held"},
-  {"id": "papern", "type": "slider", "name": "papern", "group": "Held by the inks", "min": 0, "max": 16777215, "step": 1, "default": 16183004, "when": "$edition=held"},
-  {"id": "inkn", "type": "slider", "name": "inkn", "group": "Held by the inks", "min": 0, "max": 16777215, "step": 1, "default": 1783497, "when": "$edition=held"},
-  {"id": "spotn", "type": "slider", "name": "spotn", "group": "Held by the inks", "min": 0, "max": 16777215, "step": 1, "default": 16735278, "when": "$edition=held"}
+  {"id": "papern", "type": "slider", "name": "papern", "group": "Held by the inks", "min": 0, "max": 999999, "step": 1, "default": 969285, "when": "$edition=held"},
+  {"id": "inkn", "type": "slider", "name": "inkn", "group": "Held by the inks", "min": 0, "max": 999999, "step": 1, "default": 102178, "when": "$edition=held"},
+  {"id": "spotn", "type": "slider", "name": "spotn", "group": "Held by the inks", "min": 0, "max": 999999, "step": 1, "default": 993618, "when": "$edition=held"}
  ]
 }

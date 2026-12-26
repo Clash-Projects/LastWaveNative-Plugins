@@ -7,8 +7,8 @@ uniform float paper;
 uniform float ink;
 uniform float spot;
 uniform float loud;
-// Edition colours arrive as one number each, 0xRRGGBB.
-float3 rgb(float v) { return float3(floor(v / 65536.0), floor(mod(v, 65536.0) / 256.0), mod(v, 256.0)) / 255.0; }
+// Edition colours arrive as one number each, RRGGBB with every channel 0-99 (a slider stops at 1000000).
+float3 rgb(float v) { float r = floor((v + 0.5) / 10000.0); float g = floor((v - r * 10000.0 + 0.5) / 100.0); return float3(r, g, v - r * 10000.0 - g * 100.0) / 99.0; }
 float hash(float2 p) { p = fract(p * float2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float noise(float2 p) {
     float2 i = floor(p);

@@ -24,7 +24,7 @@ under the skin that is on. The app follows every change, and Reset brings the de
 | `name`, `description`, `group` | what the user reads (48, 200 and 48 characters); settings of one `group` stand together |
 | `default` | the value until the user picks one. A `picture` default is a file in the zip |
 | `when` | shows the setting only while another one fits: `$crt`, `!$crt`, `$mode=night`, `$mode!=night`. A hidden setting keeps its value |
-| `min`, `max`, `step`, `unit` | `slider` only; `0` to `1` without steps unless you say otherwise |
+| `min`, `max`, `step`, `unit` | `slider` only; `0` to `1` without steps unless you say otherwise. Nothing past `1000000` either way is kept, so a colour packed as `0xRRGGBB` does not fit: use two digits (0-99) per channel |
 | `choices` | `choice` only, up to 24: a word, or `{ "id", "name", "patch" }` |
 
 At most 40 settings are read. A text can be 200 characters long.

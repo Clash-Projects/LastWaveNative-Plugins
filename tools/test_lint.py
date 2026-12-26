@@ -50,6 +50,22 @@ class LintTest(unittest.TestCase):
         page["settings"] = [{"id": "ink", "default": "#222222"}]
         self.assertTrue(any("foreground" in w for w in lint(page)))
 
+    def test_sliders_past_the_apps_limit(self):
+        page = skin([TOP, PLAY])
+        page["settings"] = [{"id": "ink", "type": "slider", "max": 16777215}, {"id": "dots", "type": "slider", "max": 999999}]
+        self.assertEqual(len(lint(page)), 1)
+
+    def test_app_pages(self):
+        page = skin([TOP, PLAY])
+        page["pages"] = [{"id": "home", "blocks": [{"type": "nowplaying"}, {"type": "search", "color": "#111", "background": "#222"}]}]
+        self.assertEqual(len(lint(page)), 2)
+
+    def test_every_sub_style_is_read(self):
+        page = skin([TOP, PLAY], foreground="$ink", background={"type": "color", "color": "#000"},
+                    variants=[{"id": "a", "values": {"ink": "#FFFFFF"}}, {"id": "b", "values": {"ink": "#222222"}}])
+        page["settings"] = [{"id": "ink", "default": "#FFFFFF"}]
+        self.assertTrue(any(w.startswith("b: ") for w in lint(page)))
+
 
 if __name__ == "__main__":
     unittest.main()

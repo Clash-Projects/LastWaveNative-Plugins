@@ -255,6 +255,22 @@ def theme_warnings(skin):
     return warnings
 
 
+def setting_warnings(skin):
+    """The app holds a slider between -1000000 and 1000000; a packed colour like 0xRRGGBB is cut to one flat teal."""
+    return [f"slider {s.get('id')} goes past 1000000, where the app cuts it off" for s in skin.get("settings") or []
+            if isinstance(s, dict) and s.get("type") == "slider" and any(abs(num(s, k, 0)) > 1e6 for k in ("min", "max", "default"))]
+
+
+def app_page_warnings(skin):
+    warnings = []
+    for page in skin.get("pages") or []:
+        for block in walk_dicts(page):
+            if block.get("type") == "nowplaying":
+                warnings.append(f"page {page.get('id')} has a nowplaying card: the mini player already shows the song below it")
+            warnings += color_warnings(f"page {page.get('id')}: a {block.get('type')}", block.get("color"), [block.get("background")], 4.5)
+    return warnings
+
+
 def aspect(file):
     """Width over height of a PNG; 1 for anything else."""
     try:
@@ -266,6 +282,19 @@ def aspect(file):
 
 
 def lint(skin, folder=Path(".")):
+    """Every sub-style is looked at with the settings it holds, since most of them bring their own colours."""
+    found = setting_warnings(skin)
+    players = [p for p in (skin.get("player"), *(skin.get("players") or [])) if isinstance(p, dict)]
+    looks = {json.dumps(v["values"], sort_keys=True): v for p in players for v in p.get("variants") or [] if isinstance(v.get("values"), dict)}
+    for look in list(looks.values()) or [{}]:
+        held = {k.lower(): v for k, v in look.get("values", {}).items()}
+        settings = [{**s, "default": held.get(s.get("id"), s.get("default"))} for s in skin.get("settings") or []]
+        label = f"{look.get('name') or look.get('id')}: " if len(looks) > 1 else ""
+        found += [label + w for w in lint_look({**skin, "settings": settings}, folder)]
+    return list(dict.fromkeys(found))
+
+
+def lint_look(skin, folder):
     skin = resolved(skin)
     for e in walk_dicts(skin):
         if e.get("type") == "image" and isinstance(e.get("image"), str):
@@ -273,7 +302,7 @@ def lint(skin, folder=Path(".")):
         elif e.get("type") == "vector":
             box = [float(n) for n in re.findall(r"-?[\d.]+", str(e.get("viewBox", "")))]
             e["aspect"] = box[2] / box[3] if len(box) == 4 and box[2] > 0 and box[3] > 0 else 1
-    found = theme_warnings(skin)
+    found = theme_warnings(skin) + app_page_warnings(skin)
     players = [skin.get("player"), *(skin.get("players") or [])]
     for player in players:
         if isinstance(player, dict) and player.get("enabled") is not False:
