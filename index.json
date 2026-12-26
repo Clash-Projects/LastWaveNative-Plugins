@@ -3,14 +3,23 @@
     "id": "misprint",
     "name": "Misprint",
     "author": "LastWave",
-    "version": "1.1",
+    "version": "1.1.1",
     "description": "A two-ink print shop. Covers and Canvas are screen-printed live, the second ink slips on every bass hit, and eight ink pairs recolour the whole app. Three players: The Press, Big Wheel and Billboard",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/misprint/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/misprint-1.1-5729f48e2e3f.lwp",
-    "sha256": "5729f48e2e3f1914c6800170b2ed4d67e6ce99d09fef9be52978f4a98ed2cd3f",
-    "size": 1752764,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/misprint-1.1.1-c2c28420a6b2.lwp",
+    "sha256": "c2c28420a6b2b63833794ac01b6ab2678ecb7f2ba66ccedae0c39d16ed5864e1",
+    "size": 1752913,
     "format": 1,
-    "code": false
+    "code": false,
+    "versions": [
+      {
+        "version": "1.1",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/misprint-1.1-5729f48e2e3f.lwp",
+        "sha256": "5729f48e2e3f1914c6800170b2ed4d67e6ce99d09fef9be52978f4a98ed2cd3f",
+        "size": 1752764,
+        "format": 1
+      }
+    ]
   },
   {
     "id": "newspaper",
@@ -29,14 +38,23 @@
     "id": "papercut",
     "name": "Papercut",
     "author": "LastWave",
-    "version": "1.1",
+    "version": "1.1.1",
     "description": "A living paper collage. Hills, suns and seaweed cut from the cover's own colours move with the music, and a paper boat sails through every song. Three players: Pop-Up Book, Scissors and Light Box",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/papercut/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/papercut-1.1-ffdd9e882f3e.lwp",
-    "sha256": "ffdd9e882f3ea60ebc34b9bb576b5dacab70b92f2c9b251c88cbdd568892199b",
-    "size": 1722410,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/papercut-1.1.1-035766c40108.lwp",
+    "sha256": "035766c40108408c7b70c3328c701f6eb0ee3d9825233f4108eb5b058fef944a",
+    "size": 1722536,
     "format": 1,
-    "code": false
+    "code": false,
+    "versions": [
+      {
+        "version": "1.1",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/papercut-1.1-ffdd9e882f3e.lwp",
+        "sha256": "ffdd9e882f3ea60ebc34b9bb576b5dacab70b92f2c9b251c88cbdd568892199b",
+        "size": 1722410,
+        "format": 1
+      }
+    ]
   },
   {
     "id": "pixel-night",
@@ -55,14 +73,23 @@
     "id": "pop-cast",
     "name": "Pop Cast",
     "author": "LastWave",
-    "version": "1.1",
+    "version": "1.1.1",
     "description": "Neo-brutalist pop-art audio studio: thick ink borders, hard shadows, pastel Mint, Buttercup & Lavender cards, custom home deck and 3 player styles.",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/pop-cast/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/pop-cast-1.1-b0c0262fbd95.lwp",
-    "sha256": "b0c0262fbd95fa2942effa6a779a77a22ea08cf0ec71ff4b2a7dced975599ab8",
-    "size": 701118,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/pop-cast-1.1.1-4662c6cafe42.lwp",
+    "sha256": "4662c6cafe421d2aface02d9dcc5b135d7f67e3aadd5c32a45a6e0ced1230efc",
+    "size": 701074,
     "format": 1,
-    "code": false
+    "code": false,
+    "versions": [
+      {
+        "version": "1.1",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/pop-cast-1.1-b0c0262fbd95.lwp",
+        "sha256": "b0c0262fbd95fa2942effa6a779a77a22ea08cf0ec71ff4b2a7dced975599ab8",
+        "size": 701118,
+        "format": 1
+      }
+    ]
   },
   {
     "id": "sample-blueprint",
