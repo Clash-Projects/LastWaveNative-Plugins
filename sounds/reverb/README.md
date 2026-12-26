@@ -6,7 +6,7 @@ the song, shift its pitch, add noise or change crossfade/AutoMix settings.
 
 ## Install
 
-Import the generated `sound-reverb-1.0-<hash>.lwp` using
+Import the generated `sound-reverb-2.0-<hash>.lwp` using
 **Settings → Sound modules → +**. After this module is merged and CI publishes
 it, it also appears in the online sound-module list. The package contains
 `sound.json` and a 512 × 512 PNG logo, not a skin manifest. Importing the bare
@@ -48,23 +48,27 @@ pair of headphones.
 ## Signal path
 
 ```text
-song ────────────────────────────────────────────────────── dry ─┐
-  └─ high-pass ─ low-pass ─ ambience ─ tail compressor ─ ducking ──┼─ output
-song ────────────────────────────────────────────────── ↑ key
+song ─────────────────────────────────────────────────────────── dry ─┐
+  └─ high-pass ─ low-pass ─┬─ early echoes ─ width ───┐                │
+                           ├─ short ambience ─────────┼─ tail compressor ─ ducking ─ output
+                           └─ long ambience ─ softer ─┘                    ↑ key: song
 ```
 
 Only the send is filtered: a 180 Hz high-pass keeps deep bass out of the tank,
-and a 9.5 kHz low-pass softens the input. The app's eight-line feedback-delay
-network supplies a wet-only, diffused tail, with modest fixed modulation.
+and a 9.5 kHz low-pass softens the input. Three wet-only returns share
+that send: quiet crossed echoes a few milliseconds apart draw the walls, a short
+ambience fills the gap behind them, and a long one from the app's eight-line
+feedback-delay network is the tail, with modest fixed modulation. Warmth also
+takes a little off the long tail around 2.8 kHz.
 A soft-knee compressor controls the return, then a second compressor keyed by
 the unmodified song ducks it. Neither compresses the dry path.
 
 As Reverb rises from 0 to 0.6, the dry gain falls linearly from 1 to 0.78 to leave
 some summing headroom. This is a parallel send, not a 100% wet crossfade or a
 brick-wall limiter. At zero, dry gain is exactly 1 and return gain exactly 0.
-The chain uses six blocks with an engine weight of 21, below even the original
-48-block/100-weight module budget. It uses no formulas, extra delay blocks,
-code, samples, network access or permissions.
+The chain uses twelve blocks with an engine weight of 41, below even the original
+48-block/100-weight module budget. It uses no formulas, code, samples, network
+access or permissions.
 
 The original logo is drawn in `logo.svg` and exported to `logo.png`; the SVG and
 this README are not included in the installable package.
@@ -89,13 +93,14 @@ Repository regression tests run with `python3 -m unittest discover -s tools`;
 `python3 tools/build.py --out dist` builds the installable `.lwp` and generated
 catalogue without editing the checked-in `sounds.json`.
 
-The module was also checked against the app's parser and native sound engine
+Version 1.0 was also checked against the app's parser and native sound engine
 at commit `8946897b7a9d38bb7880938047a99a941853a6a4`: all four presets,
 individual control endpoints and all 128 combinations of endpoints (147
 configurations including the defaults). Extra impulse and control-sweep checks
 at 44.1, 48 and 96 kHz cover dry bypass, pre-delay, decaying tails, mono return,
 wet-only ducking and finite output. These are offline engine checks, not an
-Android device or listening test.
+Android device or listening test. Version 2.0 was played through the engine at its
+default settings only (level, peak and cost).
 
 Device listening is still necessary: compare all presets on headphones and
 speakers, check mono playback, and move the controls during a sustained tail.

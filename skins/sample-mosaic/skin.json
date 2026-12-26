@@ -3,20 +3,27 @@
   "id": "sample-mosaic",
   "name": "Mosaic",
   "author": "LastWave",
-  "version": "1.1.1",
+  "version": "2.0",
   "description": "The cover set as stained glass: coloured cells in dark lead that light up with the beat",
   "preview": "preview.png",
 
   "theme": {
-    "colors": { "background": "#0E0D12", "surface": "#0E0D12", "container": "#1A1822", "ink": "#F1ECFF", "muted": "#A9A2BD", "accent": "#5FD3C4", "onAccent": "#0E0D12", "line": "#2E2A3A" },
+    "lyrics": {"style": "custom", "weight": 700, "textSize": 26, "align": "start", "anchor": 0.38, "gap": 14, "past": {"color": "$soft", "opacity": 0.7, "scale": 0.96}, "current": {"color": "$ink", "scale": 1.03}, "next": {"color": "$soft", "scale": 0.97}, "unsung": "$soft", "transition": 300, "fade": 0.14, "word": {"past": {"color": "$accent"}, "upcoming": {"color": "$soft"}}},
+    "queue": {"style": "custom", "title": "Next panes", "covers": true, "coverSize": 44, "coverCorner": 14, "times": true, "color": "$ink", "muted": "$soft", "current": "$accent", "gap": 6},
+    "colors": { "background": "$paper", "surface": "$paper", "container": "$card", "ink": "$ink", "muted": "$soft", "accent": "$accent", "onAccent": "$paper", "line": "$line" },
     "corners": "round",
     "motion": "fade"
   },
 
   "player": {
-    "background": { "type": "color", "color": "#0E0D12" },
-    "foreground": "#F1ECFF",
-    "accent": "#5FD3C4",
+    "variants": [
+      {"id": "chapel", "name": "Night chapel", "values": {"paper": "#0E0D12", "card": "#1A1822", "ink": "#F1ECFF", "soft": "#A9A2BD", "line": "#2E2A3A", "accent": "#5FD3C4"}},
+      {"id": "rose", "name": "Rose window", "values": {"paper": "#160A10", "card": "#28141D", "ink": "#FFEAF0", "soft": "#C9A3B0", "line": "#43222F", "accent": "#FF7E9D"}},
+      {"id": "daylight", "name": "Daylight", "values": {"paper": "#F5F1E8", "card": "#E8E1D2", "ink": "#2A2433", "soft": "#5E5569", "line": "#CFC5B2", "accent": "#1F6F65"}}
+    ],
+    "background": { "type": "color", "color": "$paper" },
+    "foreground": "$ink",
+    "accent": "$accent",
     "artwork": { "shape": "rounded", "corner": 28, "beat": 0.15, "shader": { "file": "shaders/glass.agsl", "beat": true } },
     "elements": [
       { "type": "column", "x": 0.5, "y": 0.5, "width": 0.92, "height": 0.97, "gap": 8, "children": [
@@ -56,9 +63,26 @@
     ]
   },
 
-  "miniPlayer": { "height": 60, "corner": 20 },
+  "miniPlayer": {"height": 62, "corner": 20, "margin": 12, "background": "$card", "foreground": "$ink", "borderWidth": 2, "borderColor": "$line", "artworkShape": "rounded", "progress": true},
 
   "options": [
     { "id": "glass", "name": "Stained glass cover", "off": { "player": { "artwork": { "shader": null } } } }
+  ],
+
+  "navBar": {"background": "$card", "borderWidth": 2, "borderColor": "$line", "corner": 22, "margin": 0, "height": 62, "labels": "selected", "ink": "$soft", "active": "$paper", "indicator": "pill", "indicatorColor": "$accent", "animations": {"select": {"seconds": 0.3, "easing": "back-out", "keyframes": [{"y": 5}, {"y": 0}]}}},
+
+  "sheet": {"surface": "$card", "ink": "$ink", "accent": "$accent", "corner": 24, "borderWidth": 2, "borderColor": "$line", "dim": 0.5, "handleColor": "$accent"},
+
+  "menu": {"surface": "$card", "ink": "$ink", "accent": "$accent", "corner": 16, "borderWidth": 2, "borderColor": "$line"},
+
+  "dialog": {"surface": "$card", "ink": "$ink", "accent": "$accent", "corner": 24, "borderWidth": 2, "borderColor": "$line"},
+
+  "settings": [
+    {"id": "paper", "type": "color", "name": "Background", "group": "Colours", "default": "#0E0D12"},
+    {"id": "card", "type": "color", "name": "Cards", "group": "Colours", "default": "#1A1822"},
+    {"id": "ink", "type": "color", "name": "Text", "group": "Colours", "default": "#F1ECFF"},
+    {"id": "soft", "type": "color", "name": "Quiet text", "group": "Colours", "default": "#A9A2BD"},
+    {"id": "line", "type": "color", "name": "Lines", "group": "Colours", "default": "#2E2A3A"},
+    {"id": "accent", "type": "color", "name": "Accent", "group": "Colours", "default": "#5FD3C4"}
   ]
 }

@@ -12059,6 +12059,7 @@
   "seconds": 2.4
  },
  "settings": [
+  {"id": "pagesset", "type": "choice", "name": "Cartoon pages", "group": "Whole app", "default": "all", "choices": [{"id": "all", "name": "Home, library, albums and artists"}, {"id": "home", "name": "Home"}, {"id": "none", "name": "Off"}], "description": "The palette button on each page always brings the normal page back"},
   {
    "id": "stock",
    "type": "choice",
@@ -12465,5 +12466,47 @@
    "default": 0.0408,
    "when": "$tv=held"
   }
+ ],
+ "pages": [
+  {"id": "home", "replace": "home", "title": "Saturday Toon", "header": false, "when": "$pagesset!=none", "blocks": [
+    {"type": "picture", "image": "img/{$stock}/title-home.png", "corner": 0, "text": "The Big Show"},
+    {"type": "search", "text": "What's on?", "corner": 12},
+    {"type": "row", "gap": 12, "blocks": [{"type": "picture", "image": "img/{$stock}/cel-liked.png", "corner": 0, "go": "liked", "text": "Liked songs"}, {"type": "picture", "image": "img/{$stock}/cel-downloads.png", "corner": 0, "go": "downloads", "text": "Downloads"}]},
+    {"type": "row", "gap": 12, "blocks": [{"type": "picture", "image": "img/{$stock}/cel-local.png", "corner": 0, "go": "local", "text": "Local songs"}, {"type": "picture", "image": "img/{$stock}/cel-stats.png", "corner": 0, "go": "stats", "text": "Stats"}]},
+    {"type": "speeddial"},
+    {"type": "songs", "text": "Reruns", "source": "recent", "layout": "row", "height": 138, "limit": 16, "gap": 14, "corner": 12},
+    {"type": "songs", "text": "Fan favourites", "source": "top", "layout": "list", "limit": 5, "corner": 12},
+    {"type": "feed"},
+    {"type": "heading", "text": "Change the channel", "size": 24},
+    {"type": "styles"},
+    {"type": "links", "links": ["discover", "genres", "podcasts", "releases"]}
+  ]},
+  {"id": "library", "replace": "library", "title": "Library", "header": false, "when": "$pagesset=all", "blocks": [
+    {"type": "picture", "image": "img/{$stock}/title-library.png", "corner": 0, "text": "The Vault"},
+    {"type": "row", "gap": 12, "blocks": [{"type": "picture", "image": "img/{$stock}/cel-liked.png", "corner": 0, "go": "liked", "text": "Liked songs"}, {"type": "picture", "image": "img/{$stock}/cel-downloads.png", "corner": 0, "go": "downloads", "text": "Downloads"}]},
+    {"type": "row", "gap": 12, "blocks": [{"type": "picture", "image": "img/{$stock}/cel-local.png", "corner": 0, "go": "local", "text": "Local songs"}, {"type": "picture", "image": "img/{$stock}/cel-stats.png", "corner": 0, "go": "stats", "text": "Stats"}]},
+    {"type": "playlists", "text": "Playlists", "source": "library", "layout": "grid", "columns": 2, "gap": 14, "corner": 12, "limit": 60},
+    {"type": "albums", "text": "Albums on repeat", "source": "top", "layout": "row", "height": 138, "gap": 14, "corner": 12},
+    {"type": "artists", "text": "Stars of the show", "source": "top", "layout": "row", "height": 104, "gap": 14}
+  ]},
+  {"id": "album", "replace": "album", "title": "", "when": "$pagesset=all", "blocks": [
+    {"type": "header", "height": 250, "corner": 12},
+    {"type": "divider", "height": 3},
+    {"type": "songs", "source": "this", "layout": "list", "covers": false},
+    {"type": "albums", "text": "Other versions", "source": "this", "layout": "row", "height": 138, "gap": 14, "corner": 12}
+  ]},
+  {"id": "playlist", "replace": "playlist", "title": "", "when": "$pagesset=all", "blocks": [
+    {"type": "header", "height": 220, "corner": 12},
+    {"type": "divider", "height": 3},
+    {"type": "songs", "source": "this", "layout": "list", "corner": 12, "limit": 500}
+  ]},
+  {"id": "artist", "replace": "artist", "title": "", "when": "$pagesset=all", "blocks": [
+    {"type": "artist", "height": 280, "corner": 12},
+    {"type": "songs", "text": "Best episodes", "source": "this", "layout": "list", "limit": 8, "corner": 12},
+    {"type": "albums", "text": "Albums", "source": "this", "layout": "row", "height": 150, "gap": 14, "corner": 12},
+    {"type": "albums", "text": "Singles", "source": "singles", "layout": "row", "height": 130, "gap": 14, "corner": 12},
+    {"type": "artists", "text": "Guest stars", "source": "this", "layout": "row", "height": 104, "gap": 14},
+    {"type": "bio"}
+  ]}
  ]
 }

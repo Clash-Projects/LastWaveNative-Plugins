@@ -1,0 +1,14 @@
+// Prints a black plate in the paper's own ink, a little uneven like cheap ink. White on the plate is paper.
+uniform shader content;
+uniform float2 resolution;
+uniform float inkR;
+uniform float inkG;
+uniform float inkB;
+float hash(float2 p) { p = fract(p * float2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+half4 main(float2 p) {
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
+    half4 c = content.eval(p);
+    float worn = 0.86 + 0.14 * hash(floor(p / 2.0));
+    float a = float(c.a - max(c.r, max(c.g, c.b))) * worn;
+    return half4(half3(float3(inkR, inkG, inkB) * a), half(a));
+}

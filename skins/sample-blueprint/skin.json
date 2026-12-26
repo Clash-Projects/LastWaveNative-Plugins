@@ -3,23 +3,30 @@
   "id": "sample-blueprint",
   "name": "Blueprint",
   "author": "LastWave",
-  "version": "1.1.1",
+  "version": "2.0",
   "description": "The song drawn up as a plan: a white-line cover on a blue grid, with every part labelled and measured",
   "preview": "preview.png",
 
   "theme": {
-    "colors": { "background": "#0B2A52", "surface": "#0B2A52", "container": "#123766", "ink": "#E8F1FF", "muted": "#9DB7DA", "accent": "#FFFFFF", "onAccent": "#0B2A52", "line": "#2D5A92" },
+    "lyrics": {"style": "custom", "weight": 700, "textSize": 26, "align": "start", "anchor": 0.38, "gap": 14, "past": {"color": "$soft", "opacity": 0.7, "scale": 0.96}, "current": {"color": "$ink", "scale": 1.03}, "next": {"color": "$soft", "scale": 0.97}, "unsung": "$soft", "transition": 300, "fade": 0.14, "word": {"past": {"color": "$accent"}, "upcoming": {"color": "$soft"}}},
+    "queue": {"style": "custom", "title": "Parts list", "covers": true, "coverSize": 44, "coverCorner": 0, "times": true, "color": "$ink", "muted": "$soft", "current": "$accent", "gap": 6},
+    "colors": { "background": "$paper", "surface": "$paper", "container": "$card", "ink": "$ink", "muted": "$soft", "accent": "$accent", "onAccent": "$paper", "line": "$line" },
     "corners": "square",
     "glass": false,
     "motion": "cut"
   },
 
   "player": {
-    "background": { "type": "color", "color": "#0B2A52" },
+    "variants": [
+      {"id": "blueprint", "name": "Blueprint", "values": {"paper": "#0B2A52", "card": "#123766", "ink": "#E8F1FF", "soft": "#9DB7DA", "line": "#2D5A92", "accent": "#FFFFFF"}},
+      {"id": "whiteprint", "name": "Whiteprint", "values": {"paper": "#F4F8FF", "card": "#E1EAF8", "ink": "#0B2A52", "soft": "#47628B", "line": "#A9BEDD", "accent": "#0B2A52"}},
+      {"id": "chalk", "name": "Chalkboard", "values": {"paper": "#17211D", "card": "#22302A", "ink": "#F2F2EA", "soft": "#A9B5AC", "line": "#43574D", "accent": "#FFD95A"}}
+    ],
+    "background": { "type": "color", "color": "$paper" },
     "backgroundShader": { "file": "shaders/grid.agsl" },
-    "foreground": "#E8F1FF",
-    "accent": "#FFFFFF",
-    "artwork": { "shape": "square", "borderWidth": 2, "borderColor": "#E8F1FF" },
+    "foreground": "$ink",
+    "accent": "$accent",
+    "artwork": { "shape": "square", "borderWidth": 2, "borderColor": "$ink" },
     "elements": [
       { "type": "column", "x": 0.5, "y": 0.5, "width": 0.92, "height": 0.97, "gap": 8, "children": [
         { "type": "row", "width": 0.88, "arrange": "between", "children": [
@@ -52,10 +59,31 @@
           { "type": "button", "action": "play", "size": 64 },
           { "type": "button", "action": "next" },
           { "type": "button", "action": "repeat" }
+        ] },
+        { "type": "row", "width": 0.84, "gap": 8, "children": [
+          { "type": "stack", "weight": 1, "minHeight": 48, "borderWidth": 1, "borderColor": "$line", "action": "queue", "children": [ { "type": "text", "text": "NEXT: {nexttitle}", "textSize": 12 } ] },
+          { "type": "button", "action": "like" }
         ] }
       ] }
     ]
   },
 
-  "miniPlayer": { "height": 56, "corner": 0, "borderWidth": 1, "artworkShape": "square" }
+  "miniPlayer": {"height": 60, "corner": 0, "margin": 0, "background": "$paper", "foreground": "$ink", "borderWidth": 1, "borderColor": "$ink", "artworkShape": "square", "progress": true},
+
+  "navBar": {"background": "$paper", "borderWidth": 2, "borderColor": "$line", "corner": 0, "margin": 0, "height": 62, "labels": "always", "ink": "$soft", "active": "$accent", "indicator": "line", "indicatorColor": "$accent", "animations": {"select": {"seconds": 0.3, "easing": "back-out", "keyframes": [{"y": 5}, {"y": 0}]}}},
+
+  "sheet": {"surface": "$paper", "ink": "$ink", "accent": "$accent", "corner": 1, "borderWidth": 2, "borderColor": "$line", "dim": 0.5, "handleColor": "$accent"},
+
+  "menu": {"surface": "$paper", "ink": "$ink", "accent": "$accent", "corner": 1, "borderWidth": 2, "borderColor": "$line"},
+
+  "dialog": {"surface": "$paper", "ink": "$ink", "accent": "$accent", "corner": 1, "borderWidth": 2, "borderColor": "$line"},
+
+  "settings": [
+    {"id": "paper", "type": "color", "name": "Background", "group": "Colours", "default": "#0B2A52"},
+    {"id": "card", "type": "color", "name": "Cards", "group": "Colours", "default": "#123766"},
+    {"id": "ink", "type": "color", "name": "Text", "group": "Colours", "default": "#E8F1FF"},
+    {"id": "soft", "type": "color", "name": "Quiet text", "group": "Colours", "default": "#9DB7DA"},
+    {"id": "line", "type": "color", "name": "Lines", "group": "Colours", "default": "#2D5A92"},
+    {"id": "accent", "type": "color", "name": "Accent", "group": "Colours", "default": "#FFFFFF"}
+  ]
 }

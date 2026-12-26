@@ -147,7 +147,7 @@ class ReverbModuleTest(unittest.TestCase):
         self.assertEqual(self.manifest["blocks"][-1]["type"], "mix")
         self.assertEqual(blocks["output"]["in"], "song")
         self.assertEqual(blocks["output"]["with"], "clear")
-        self.assertTrue(all(block["type"] in {"filter", "ambience", "compressor", "mix"} for block in blocks.values()))
+        self.assertTrue(all(block["type"] in {"filter", "ambience", "compressor", "mix", "delay", "width"} for block in blocks.values()))
 
     def test_zero_reverb_is_unity_dry_and_more_reverb_leaves_summing_headroom(self):
         output = self.manifest["blocks"][-1]

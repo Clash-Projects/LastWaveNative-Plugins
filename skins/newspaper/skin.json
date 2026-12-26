@@ -13,7 +13,7 @@
    "container": "$paper",
    "ink": "$ink",
    "muted": "$grey",
-   "accent": "$red",
+   "accent": "$ink",
    "onAccent": "$paper",
    "line": "$rule",
    "error": "$red"
@@ -2399,6 +2399,7 @@
   "menuBlur": false
  },
  "settings": [
+  {"id": "pagesset", "type": "choice", "name": "Printed pages", "group": "Whole app", "default": "all", "choices": [{"id": "all", "name": "Home, library, albums and artists"}, {"id": "home", "name": "Home"}, {"id": "none", "name": "Off"}], "description": "The palette button on each page always brings the normal page back"},
   {
    "id": "masthead",
    "type": "text",
@@ -2851,5 +2852,47 @@
     "dialog": null
    }
   }
+ ],
+ "pages": [
+  {"id": "home", "replace": "home", "title": "Front page", "header": false, "when": "$pagesset!=none", "blocks": [
+    {"type": "shader", "image": "img/head-home.png", "height": 118, "corner": 0, "shader": {"file": "shaders/plate.agsl", "uniforms": {"inkR": "$inkr", "inkG": "$inkg", "inkB": "$inkb"}}},
+    {"type": "search", "text": "Search the archive", "corner": 0, "background": "$paper", "color": "$ink"},
+    {"type": "row", "gap": 12, "blocks": [{"type": "card", "go": "liked", "background": "$paper", "padding": 0, "corner": 0, "blocks": [{"type": "shader", "image": "img/ad-liked.png", "height": 82, "corner": 0, "shader": {"file": "shaders/plate.agsl", "uniforms": {"inkR": "$inkr", "inkG": "$inkg", "inkB": "$inkb"}}}]}, {"type": "card", "go": "downloads", "background": "$paper", "padding": 0, "corner": 0, "blocks": [{"type": "shader", "image": "img/ad-downloads.png", "height": 82, "corner": 0, "shader": {"file": "shaders/plate.agsl", "uniforms": {"inkR": "$inkr", "inkG": "$inkg", "inkB": "$inkb"}}}]}]},
+    {"type": "row", "gap": 12, "blocks": [{"type": "card", "go": "local", "background": "$paper", "padding": 0, "corner": 0, "blocks": [{"type": "shader", "image": "img/ad-local.png", "height": 82, "corner": 0, "shader": {"file": "shaders/plate.agsl", "uniforms": {"inkR": "$inkr", "inkG": "$inkg", "inkB": "$inkb"}}}]}, {"type": "card", "go": "stats", "background": "$paper", "padding": 0, "corner": 0, "blocks": [{"type": "shader", "image": "img/ad-stats.png", "height": 82, "corner": 0, "shader": {"file": "shaders/plate.agsl", "uniforms": {"inkR": "$inkr", "inkG": "$inkg", "inkB": "$inkb"}}}]}]},
+    {"type": "speeddial"},
+    {"type": "songs", "text": "Just in", "source": "recent", "layout": "row", "height": 138, "limit": 16, "gap": 14, "corner": 0},
+    {"type": "songs", "text": "Most read", "source": "top", "layout": "list", "limit": 5, "corner": 0},
+    {"type": "feed"},
+    {"type": "heading", "text": "Change the paper", "size": 24},
+    {"type": "styles"},
+    {"type": "links", "links": ["discover", "genres", "podcasts", "releases"]}
+  ]},
+  {"id": "library", "replace": "library", "title": "Library", "header": false, "when": "$pagesset=all", "blocks": [
+    {"type": "shader", "image": "img/head-library.png", "height": 118, "corner": 0, "shader": {"file": "shaders/plate.agsl", "uniforms": {"inkR": "$inkr", "inkG": "$inkg", "inkB": "$inkb"}}},
+    {"type": "row", "gap": 12, "blocks": [{"type": "card", "go": "liked", "background": "$paper", "padding": 0, "corner": 0, "blocks": [{"type": "shader", "image": "img/ad-liked.png", "height": 82, "corner": 0, "shader": {"file": "shaders/plate.agsl", "uniforms": {"inkR": "$inkr", "inkG": "$inkg", "inkB": "$inkb"}}}]}, {"type": "card", "go": "downloads", "background": "$paper", "padding": 0, "corner": 0, "blocks": [{"type": "shader", "image": "img/ad-downloads.png", "height": 82, "corner": 0, "shader": {"file": "shaders/plate.agsl", "uniforms": {"inkR": "$inkr", "inkG": "$inkg", "inkB": "$inkb"}}}]}]},
+    {"type": "row", "gap": 12, "blocks": [{"type": "card", "go": "local", "background": "$paper", "padding": 0, "corner": 0, "blocks": [{"type": "shader", "image": "img/ad-local.png", "height": 82, "corner": 0, "shader": {"file": "shaders/plate.agsl", "uniforms": {"inkR": "$inkr", "inkG": "$inkg", "inkB": "$inkb"}}}]}, {"type": "card", "go": "stats", "background": "$paper", "padding": 0, "corner": 0, "blocks": [{"type": "shader", "image": "img/ad-stats.png", "height": 82, "corner": 0, "shader": {"file": "shaders/plate.agsl", "uniforms": {"inkR": "$inkr", "inkG": "$inkg", "inkB": "$inkb"}}}]}]},
+    {"type": "playlists", "text": "Playlists", "source": "library", "layout": "grid", "columns": 2, "gap": 14, "corner": 0, "limit": 60},
+    {"type": "albums", "text": "Albums on file", "source": "top", "layout": "row", "height": 138, "gap": 14, "corner": 0},
+    {"type": "artists", "text": "People in the news", "source": "top", "layout": "row", "height": 104, "gap": 14}
+  ]},
+  {"id": "album", "replace": "album", "title": "", "when": "$pagesset=all", "blocks": [
+    {"type": "header", "height": 250, "corner": 0},
+    {"type": "divider", "height": 3},
+    {"type": "songs", "source": "this", "layout": "list", "covers": false},
+    {"type": "albums", "text": "Other versions", "source": "this", "layout": "row", "height": 138, "gap": 14, "corner": 0}
+  ]},
+  {"id": "playlist", "replace": "playlist", "title": "", "when": "$pagesset=all", "blocks": [
+    {"type": "header", "height": 220, "corner": 0},
+    {"type": "divider", "height": 3},
+    {"type": "songs", "source": "this", "layout": "list", "corner": 0, "limit": 500}
+  ]},
+  {"id": "artist", "replace": "artist", "title": "", "when": "$pagesset=all", "blocks": [
+    {"type": "artist", "height": 280, "corner": 0},
+    {"type": "songs", "text": "The headlines", "source": "this", "layout": "list", "limit": 8, "corner": 0},
+    {"type": "albums", "text": "Albums", "source": "this", "layout": "row", "height": 150, "gap": 14, "corner": 0},
+    {"type": "albums", "text": "Singles", "source": "singles", "layout": "row", "height": 130, "gap": 14, "corner": 0},
+    {"type": "artists", "text": "Also reported", "source": "this", "layout": "row", "height": 104, "gap": 14},
+    {"type": "bio"}
+  ]}
  ]
 }

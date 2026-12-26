@@ -3,22 +3,29 @@
   "id": "sample-postcard",
   "name": "Postcard",
   "author": "LastWave",
-  "version": "1.1",
+  "version": "2.0",
   "description": "A card sent from the song: the cover as the photo, the track number on the stamp, and a wavy postmark that moves with the music",
   "preview": "preview.png",
 
   "theme": {
-    "colors": { "background": "#F6F1E7", "surface": "#F6F1E7", "container": "#ECE4D4", "ink": "#1B2630", "muted": "#5A6772", "accent": "#C2552A", "onAccent": "#FFFFFF", "line": "#D6CCB8" },
+    "lyrics": {"style": "custom", "weight": 700, "textSize": 26, "align": "start", "anchor": 0.38, "gap": 14, "past": {"color": "$soft", "opacity": 0.7, "scale": 0.96}, "current": {"color": "$ink", "scale": 1.03}, "next": {"color": "$soft", "scale": 0.97}, "unsung": "$soft", "transition": 300, "fade": 0.14, "word": {"past": {"color": "$accent"}, "upcoming": {"color": "$soft"}}},
+    "queue": {"style": "custom", "title": "In the post", "covers": true, "coverSize": 44, "coverCorner": 6, "times": true, "color": "$ink", "muted": "$soft", "current": "$accent", "gap": 6},
+    "colors": { "background": "$paper", "surface": "$paper", "container": "$card", "ink": "$ink", "muted": "$soft", "accent": "$accent", "onAccent": "$onaccent", "line": "$line" },
     "cornerScale": 0.4,
     "motion": "fade"
   },
 
   "player": {
-    "background": { "type": "gradient", "colors": ["#BFDDEB", "#F6F1E7"], "angle": 0 },
-    "foreground": "#1B2630",
-    "accent": "#C2552A",
+    "variants": [
+      {"id": "seaside", "name": "Seaside", "values": {"paper": "#F6F1E7", "card": "#ECE4D4", "ink": "#1B2630", "soft": "#5A6772", "line": "#D6CCB8", "accent": "#C2552A", "onaccent": "#FFFFFF", "sky": "#BFDDEB", "stamp": "#FFFFFF"}},
+      {"id": "nighttrain", "name": "Night train", "values": {"paper": "#1C2233", "card": "#2A3247", "ink": "#F3EDE0", "soft": "#A9AFC0", "line": "#465273", "accent": "#F0A65A", "onaccent": "#1C2233", "sky": "#0E1322", "stamp": "#2A3247"}},
+      {"id": "autumn", "name": "Autumn", "values": {"paper": "#F7EAD3", "card": "#ECD9B8", "ink": "#3A2413", "soft": "#6E5138", "line": "#D5B98C", "accent": "#A6401F", "onaccent": "#FFFFFF", "sky": "#F2C48D", "stamp": "#FFF8EA"}}
+    ],
+    "background": { "type": "gradient", "colors": ["$sky", "$paper"], "angle": 0 },
+    "foreground": "$ink",
+    "accent": "$accent",
     "artwork": { "shape": "square", "borderWidth": 8, "borderColor": "#FFFFFF", "shadow": 18 },
-    "visualizer": { "style": "line", "height": 40, "color": "#1B2630", "thickness": 0.4 },
+    "visualizer": { "style": "line", "height": 40, "color": "$ink", "thickness": 0.4 },
     "animations": {
       "land": { "seconds": 0.6, "easing": "back-out", "keyframes": [ { "y": -40, "rotate": 6, "opacity": 0 }, { "y": 0, "rotate": -2, "opacity": 1 } ] }
     },
@@ -33,9 +40,9 @@
         { "type": "spacer" },
         { "type": "row", "width": 0.84, "gap": 16, "children": [
           { "type": "visualizer", "weight": 1 },
-          { "type": "column", "minWidth": 64, "padding": 8, "color": "#FFFFFF", "corner": 2, "borderWidth": 2, "borderColor": "#C2552A", "children": [
-            { "type": "text", "text": "{index}", "textSize": 24, "bold": true, "color": "#C2552A" },
-            { "type": "text", "text": "POST", "textSize": 9, "color": "#C2552A" }
+          { "type": "column", "minWidth": 64, "padding": 8, "color": "$stamp", "corner": 2, "borderWidth": 2, "borderColor": "$accent", "children": [
+            { "type": "text", "text": "{index}", "textSize": 24, "bold": true, "color": "$accent" },
+            { "type": "text", "text": "POST", "textSize": 9, "color": "$accent" }
           ] }
         ] },
         { "type": "text", "text": "Greetings from", "textSize": 14, "width": 0.84, "align": "start", "alpha": 0.75 },
@@ -43,13 +50,35 @@
         { "type": "text", "text": "wish you were here, {artist}", "textSize": 14, "width": 0.84, "align": "start" },
         { "type": "seekbar", "width": 0.84 },
         { "type": "row", "width": 0.88, "arrange": "evenly", "children": [
+          { "type": "button", "action": "like" },
           { "type": "button", "action": "previous" },
           { "type": "button", "action": "play", "size": 64 },
-          { "type": "button", "action": "next" }
+          { "type": "button", "action": "next" },
+          { "type": "button", "action": "shuffle" }
         ] }
       ] }
     ]
   },
 
-  "miniPlayer": { "height": 62, "corner": 6, "artworkShape": "square" }
+  "miniPlayer": {"height": 64, "corner": 6, "margin": 12, "background": "$paper", "foreground": "$ink", "borderWidth": 2, "borderColor": "$accent", "artworkShape": "square", "progress": true},
+
+  "navBar": {"background": "$paper", "borderWidth": 1, "borderColor": "$line", "corner": 6, "margin": 0, "height": 62, "labels": "always", "ink": "$soft", "active": "$accent", "indicator": "line", "indicatorColor": "$accent", "animations": {"select": {"seconds": 0.3, "easing": "back-out", "keyframes": [{"y": 5}, {"y": 0}]}}},
+
+  "sheet": {"surface": "$paper", "ink": "$ink", "accent": "$accent", "corner": 8, "borderWidth": 1, "borderColor": "$line", "dim": 0.5, "handleColor": "$accent"},
+
+  "menu": {"surface": "$paper", "ink": "$ink", "accent": "$accent", "corner": 8, "borderWidth": 1, "borderColor": "$line"},
+
+  "dialog": {"surface": "$paper", "ink": "$ink", "accent": "$accent", "corner": 8, "borderWidth": 1, "borderColor": "$line"},
+
+  "settings": [
+    {"id": "paper", "type": "color", "name": "Background", "group": "Colours", "default": "#F6F1E7"},
+    {"id": "card", "type": "color", "name": "Cards", "group": "Colours", "default": "#ECE4D4"},
+    {"id": "ink", "type": "color", "name": "Text", "group": "Colours", "default": "#1B2630"},
+    {"id": "soft", "type": "color", "name": "Quiet text", "group": "Colours", "default": "#5A6772"},
+    {"id": "line", "type": "color", "name": "Lines", "group": "Colours", "default": "#D6CCB8"},
+    {"id": "accent", "type": "color", "name": "Accent", "group": "Colours", "default": "#C2552A"},
+    {"id": "onaccent", "type": "color", "name": "Text on the accent", "group": "Colours", "default": "#FFFFFF"},
+    {"id": "sky", "type": "color", "name": "Sky", "group": "Colours", "default": "#BFDDEB"},
+    {"id": "stamp", "type": "color", "name": "Stamp", "group": "Colours", "default": "#FFFFFF"}
+  ]
 }

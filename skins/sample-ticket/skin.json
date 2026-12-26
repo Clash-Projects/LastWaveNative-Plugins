@@ -3,58 +3,87 @@
   "id": "sample-ticket",
   "name": "Ticket",
   "author": "LastWave",
-  "version": "1.1",
+  "version": "2.0",
   "description": "Every song is a night out: the player is a ticket stub with your seat, the act and the doors time",
   "preview": "preview.png",
 
   "theme": {
-    "colors": { "background": "#2A0E12", "surface": "#2A0E12", "container": "#3A161B", "ink": "#FBEFD9", "muted": "#CDB79A", "accent": "#F2B544", "onAccent": "#2A0E12", "line": "#5A2A30" },
+    "lyrics": {"style": "custom", "weight": 700, "textSize": 26, "align": "start", "anchor": 0.38, "gap": 14, "past": {"color": "$soft", "opacity": 0.7, "scale": 0.96}, "current": {"color": "$stub", "scale": 1.03}, "next": {"color": "$soft", "scale": 0.97}, "unsung": "$soft", "transition": 300, "fade": 0.14, "word": {"past": {"color": "$gold"}, "upcoming": {"color": "$soft"}}},
+    "queue": {"style": "custom", "title": "On the bill", "covers": true, "coverSize": 44, "coverCorner": 14, "times": true, "color": "$stub", "muted": "$soft", "current": "$gold", "gap": 6},
+    "colors": { "background": "$paper", "surface": "$paper", "container": "$card", "ink": "$stub", "muted": "$soft", "accent": "$gold", "onAccent": "$paper", "line": "$line" },
     "cornerScale": 0.6,
     "motion": "fade"
   },
 
   "player": {
-    "background": { "type": "gradient", "colors": ["#3A0F16", "#1C080B"], "angle": 0 },
-    "foreground": "#FBEFD9",
-    "accent": "#F2B544",
+    "variants": [
+      {"id": "theatre", "name": "Theatre", "values": {"paper": "#2A0E12", "card": "#3A161B", "stub": "#FBEFD9", "soft": "#CDB79A", "line": "#5A2A30", "gold": "#F2B544", "red": "#A8323E", "top": "#3A0F16", "low": "#1C080B"}},
+      {"id": "jazz", "name": "Jazz club", "values": {"paper": "#0E1A2B", "card": "#182A42", "stub": "#EAF3FB", "soft": "#A9BACF", "line": "#2B4263", "gold": "#7FD0FF", "red": "#1F5E9C", "top": "#14304F", "low": "#08111D"}},
+      {"id": "circus", "name": "Circus", "values": {"paper": "#12291C", "card": "#1D3D2B", "stub": "#FFF3C9", "soft": "#B9CDB4", "line": "#2F5A41", "gold": "#FFD23A", "red": "#B3281E", "top": "#1E4A32", "low": "#0A1810"}}
+    ],
+    "background": { "type": "gradient", "colors": ["$top", "$low"], "angle": 0 },
+    "foreground": "$stub",
+    "accent": "$gold",
     "animations": {
       "tear": { "seconds": 0.5, "easing": "back-out", "keyframes": [ { "y": 18, "rotate": -3, "opacity": 0 }, { "y": 0, "rotate": 0, "opacity": 1 } ] }
     },
     "elements": [
       { "type": "column", "x": 0.5, "y": 0.5, "width": 0.92, "height": 0.97, "gap": 8, "children": [
         { "type": "row", "width": 0.88, "arrange": "between", "children": [
-          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "collapse", "children": [ { "type": "text", "text": "Close", "textSize": 15, "color": "#FBEFD9" } ] },
-          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "lyrics", "children": [ { "type": "text", "text": "Lyrics", "textSize": 15, "color": "#FBEFD9" } ] },
-          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "queue", "children": [ { "type": "text", "text": "Queue", "textSize": 15, "color": "#FBEFD9" } ] }
+          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "collapse", "children": [ { "type": "text", "text": "Close", "textSize": 15, "color": "$stub" } ] },
+          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "lyrics", "children": [ { "type": "text", "text": "Lyrics", "textSize": 15, "color": "$stub" } ] },
+          { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "queue", "children": [ { "type": "text", "text": "Queue", "textSize": 15, "color": "$stub" } ] }
         ] },
-        { "type": "column", "width": 0.88, "padding": 16, "gap": 6, "color": "#FBEFD9", "corner": 18, "shrink": true, "enter": { "animation": "tear", "eachSong": true }, "children": [
-          { "type": "text", "text": "ADMIT ONE", "textSize": 13, "bold": true, "color": "#A8323E" },
-          { "type": "text", "text": "{title}", "textSize": 28, "bold": true, "width": 0.76, "color": "#2A0E12" },
-          { "type": "text", "text": "live: {artist}", "textSize": 17, "width": 0.76, "color": "#2A0E12" },
-          { "type": "text", "text": "{album}", "textSize": 13, "width": 0.76, "color": "#2A0E12", "alpha": 0.7 },
-          { "type": "box", "width": 0.76, "height": 0.003, "color": "#2A0E12", "alpha": 0.35 },
+        { "type": "column", "width": 0.88, "padding": 16, "gap": 6, "color": "$stub", "corner": 18, "shrink": true, "enter": { "animation": "tear", "eachSong": true }, "children": [
+          { "type": "text", "text": "ADMIT ONE", "textSize": 13, "bold": true, "color": "$red" },
+          { "type": "text", "text": "{title}", "textSize": 28, "bold": true, "width": 0.76, "color": "$paper" },
+          { "type": "text", "text": "live: {artist}", "textSize": 17, "width": 0.76, "color": "$paper" },
+          { "type": "text", "text": "{album}", "textSize": 13, "width": 0.76, "color": "$paper", "alpha": 0.7 },
+          { "type": "box", "width": 0.76, "height": 0.003, "color": "$paper", "alpha": 0.35 },
           { "type": "row", "width": 0.76, "gap": 8, "children": [
-            { "type": "column", "weight": 1, "gap": 2, "children": [ { "type": "text", "text": "SEAT", "textSize": 11, "color": "#2A0E12", "alpha": 0.7 }, { "type": "text", "text": "{index}", "textSize": 24, "bold": true, "color": "#2A0E12" } ] },
-            { "type": "column", "weight": 1, "gap": 2, "children": [ { "type": "text", "text": "DOORS", "textSize": 11, "color": "#2A0E12", "alpha": 0.7 }, { "type": "text", "text": "{time}", "textSize": 24, "bold": true, "color": "#2A0E12" } ] },
-            { "type": "column", "weight": 1, "gap": 2, "children": [ { "type": "text", "text": "ENDS", "textSize": 11, "color": "#2A0E12", "alpha": 0.7 }, { "type": "text", "text": "{duration}", "textSize": 24, "bold": true, "color": "#2A0E12" } ] }
+            { "type": "column", "weight": 1, "gap": 2, "children": [ { "type": "text", "text": "SEAT", "textSize": 11, "color": "$paper", "alpha": 0.7 }, { "type": "text", "text": "{index}", "textSize": 24, "bold": true, "color": "$paper" } ] },
+            { "type": "column", "weight": 1, "gap": 2, "children": [ { "type": "text", "text": "DOORS", "textSize": 11, "color": "$paper", "alpha": 0.7 }, { "type": "text", "text": "{time}", "textSize": 24, "bold": true, "color": "$paper" } ] },
+            { "type": "column", "weight": 1, "gap": 2, "children": [ { "type": "text", "text": "ENDS", "textSize": 11, "color": "$paper", "alpha": 0.7 }, { "type": "text", "text": "{duration}", "textSize": 24, "bold": true, "color": "$paper" } ] }
           ] },
-          { "type": "box", "width": 0.76, "height": 0.004, "color": "#1C080B", "alpha": 0.5 },
+          { "type": "box", "width": 0.76, "height": 0.004, "color": "$low", "alpha": 0.5 },
           { "type": "artwork", "width": 0.5, "maxWidth": 300, "shrink": true },
           { "type": "row", "width": 0.76, "arrange": "between", "children": [
-            { "type": "text", "text": "Keep this stub", "textSize": 13, "color": "#2A0E12", "alpha": 0.7 },
-            { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "like", "children": [ { "type": "text", "text": "Like it", "textSize": 18, "bold": true, "color": "#A8323E" } ] }
+            { "type": "text", "text": "Keep this stub", "textSize": 13, "color": "$paper", "alpha": 0.7 },
+            { "type": "stack", "minWidth": 64, "minHeight": 48, "action": "like", "children": [ { "type": "text", "text": "Like it", "textSize": 18, "bold": true, "color": "$red" } ] }
           ] }
         ] },
         { "type": "spacer" },
         { "type": "seekbar", "width": 0.88 },
         { "type": "row", "width": 0.88, "arrange": "evenly", "children": [
-          { "type": "button", "action": "previous", "color": "#FBEFD9" },
-          { "type": "button", "action": "play", "size": 64, "color": "#F2B544" },
-          { "type": "button", "action": "next", "color": "#FBEFD9" }
+          { "type": "button", "action": "shuffle", "color": "$stub" },
+          { "type": "button", "action": "previous", "color": "$stub" },
+          { "type": "button", "action": "play", "size": 64, "color": "$gold" },
+          { "type": "button", "action": "next", "color": "$stub" },
+          { "type": "button", "action": "repeat", "color": "$stub" }
         ] }
       ] }
     ]
   },
 
-  "miniPlayer": { "height": 60, "corner": 14, "background": "#FBEFD9", "foreground": "#2A0E12" }
+  "miniPlayer": {"height": 62, "corner": 14, "margin": 12, "background": "$stub", "foreground": "$paper", "artworkShape": "rounded", "progress": true},
+
+  "navBar": {"background": "$card", "borderWidth": 1, "borderColor": "$line", "corner": 14, "margin": 0, "height": 62, "labels": "selected", "ink": "$soft", "active": "$paper", "indicator": "pill", "indicatorColor": "$gold", "animations": {"select": {"seconds": 0.3, "easing": "back-out", "keyframes": [{"y": 5}, {"y": 0}]}}},
+
+  "sheet": {"surface": "$card", "ink": "$stub", "accent": "$gold", "corner": 16, "borderWidth": 1, "borderColor": "$line", "dim": 0.5, "handleColor": "$gold"},
+
+  "menu": {"surface": "$card", "ink": "$stub", "accent": "$gold", "corner": 16, "borderWidth": 1, "borderColor": "$line"},
+
+  "dialog": {"surface": "$card", "ink": "$stub", "accent": "$gold", "corner": 16, "borderWidth": 1, "borderColor": "$line"},
+
+  "settings": [
+    {"id": "paper", "type": "color", "name": "Background", "group": "Colours", "default": "#2A0E12"},
+    {"id": "card", "type": "color", "name": "Cards", "group": "Colours", "default": "#3A161B"},
+    {"id": "stub", "type": "color", "name": "Ticket", "group": "Colours", "default": "#FBEFD9"},
+    {"id": "soft", "type": "color", "name": "Quiet text", "group": "Colours", "default": "#CDB79A"},
+    {"id": "line", "type": "color", "name": "Lines", "group": "Colours", "default": "#5A2A30"},
+    {"id": "gold", "type": "color", "name": "Gold", "group": "Colours", "default": "#F2B544"},
+    {"id": "red", "type": "color", "name": "Print", "group": "Colours", "default": "#A8323E"},
+    {"id": "top", "type": "color", "name": "Glow", "group": "Colours", "default": "#3A0F16"},
+    {"id": "low", "type": "color", "name": "Shade", "group": "Colours", "default": "#1C080B"}
+  ]
 }

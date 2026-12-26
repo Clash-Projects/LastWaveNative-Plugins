@@ -3,16 +3,23 @@
   "id": "sample-lissajous",
   "name": "Lissajous",
   "author": "LastWave",
-  "version": "1.1",
+  "version": "2.0",
   "description": "A looping curve whose shape is picked by each song and swells with the beat, drawn by the skin's own code",
   "code": { "file": "code/lissajous.dex", "class": "com.lastwave.samples.LissajousSkin" },
   "theme": {
-    "colors": { "background": "#05070D", "surface": "#05070D", "container": "#101624", "ink": "#E6F7FF", "muted": "#93A9B8", "accent": "#7FE0FF", "onAccent": "#05070D", "line": "#22304A" }
+    "lyrics": {"style": "custom", "weight": 700, "textSize": 26, "align": "start", "anchor": 0.38, "gap": 14, "past": {"color": "$soft", "opacity": 0.7, "scale": 0.96}, "current": {"color": "$ink", "scale": 1.03}, "next": {"color": "$soft", "scale": 0.97}, "unsung": "$soft", "transition": 300, "fade": 0.14, "word": {"past": {"color": "$accent"}, "upcoming": {"color": "$soft"}}},
+    "queue": {"style": "custom", "title": "Up next", "covers": true, "coverSize": 44, "coverCorner": 14, "times": true, "color": "$ink", "muted": "$soft", "current": "$accent", "gap": 6},
+    "colors": { "background": "$paper", "surface": "$paper", "container": "$card", "ink": "$ink", "muted": "$soft", "accent": "$accent", "onAccent": "$paper", "line": "$line" }
   },
   "player": {
-    "background": { "type": "color", "color": "#05070D" },
-    "foreground": "#E6F7FF",
-    "accent": "#7FE0FF",
+    "variants": [
+      {"id": "deep", "name": "Deep blue", "values": {"paper": "#05070D", "card": "#101624", "ink": "#E6F7FF", "soft": "#93A9B8", "line": "#22304A", "accent": "#7FE0FF"}},
+      {"id": "violet", "name": "Violet dusk", "values": {"paper": "#0B0618", "card": "#1C1233", "ink": "#F1ECFF", "soft": "#A99FC6", "line": "#382A5C", "accent": "#B9A5FF"}},
+      {"id": "black", "name": "Pure black", "values": {"paper": "#000000", "card": "#0F1113", "ink": "#F2F5F7", "soft": "#9AA3A9", "line": "#2A3035", "accent": "#7FE0FF"}}
+    ],
+    "background": { "type": "color", "color": "$paper" },
+    "foreground": "$ink",
+    "accent": "$accent",
     "elements": [
       { "type": "column", "x": 0.5, "y": 0.5, "width": 0.92, "height": 0.97, "gap": 8, "children": [
         { "type": "row", "width": 0.88, "arrange": "between", "children": [
@@ -28,5 +35,24 @@
         { "type": "controls", "width": 0.88 }
       ] }
     ]
-  }
+  },
+
+  "miniPlayer": {"height": 62, "corner": 31, "margin": 12, "background": "$card", "foreground": "$ink", "borderWidth": 1, "borderColor": "$line", "artworkShape": "circle", "progress": true},
+
+  "navBar": {"background": "$card", "borderWidth": 0, "borderColor": "$line", "corner": 24, "margin": 0, "height": 62, "labels": "selected", "ink": "$soft", "active": "$accent", "indicator": "glow", "indicatorColor": "$accent", "animations": {"select": {"seconds": 0.3, "easing": "back-out", "keyframes": [{"y": 5}, {"y": 0}]}}},
+
+  "sheet": {"surface": "$card", "ink": "$ink", "accent": "$accent", "corner": 20, "borderWidth": 1, "borderColor": "$line", "dim": 0.5, "handleColor": "$accent"},
+
+  "menu": {"surface": "$card", "ink": "$ink", "accent": "$accent", "corner": 16, "borderWidth": 1, "borderColor": "$line"},
+
+  "dialog": {"surface": "$card", "ink": "$ink", "accent": "$accent", "corner": 20, "borderWidth": 1, "borderColor": "$line"},
+
+  "settings": [
+    {"id": "paper", "type": "color", "name": "Background", "group": "Colours", "default": "#05070D"},
+    {"id": "card", "type": "color", "name": "Cards", "group": "Colours", "default": "#101624"},
+    {"id": "ink", "type": "color", "name": "Text", "group": "Colours", "default": "#E6F7FF"},
+    {"id": "soft", "type": "color", "name": "Quiet text", "group": "Colours", "default": "#93A9B8"},
+    {"id": "line", "type": "color", "name": "Lines", "group": "Colours", "default": "#22304A"},
+    {"id": "accent", "type": "color", "name": "Accent", "group": "Colours", "default": "#7FE0FF"}
+  ]
 }

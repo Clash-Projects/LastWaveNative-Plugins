@@ -9020,6 +9020,7 @@
   }
  ],
  "settings": [
+  {"id": "pagesset", "type": "choice", "name": "Pixel pages", "group": "Whole app", "default": "all", "choices": [{"id": "all", "name": "Home, library, albums and artists"}, {"id": "home", "name": "Home"}, {"id": "none", "name": "Off"}], "description": "The palette button on each page always brings the normal page back"},
   {
    "id": "callsign",
    "type": "text",
@@ -9286,5 +9287,47 @@
    "default": 0.475,
    "when": "$tv=held"
   }
+ ],
+ "pages": [
+  {"id": "home", "replace": "home", "title": "Pixel Night", "header": false, "when": "$pagesset!=none", "blocks": [
+    {"type": "picture", "image": "img/sign-home.png", "corner": 0, "text": "Press play"},
+    {"type": "search", "text": "Find a song, album or artist", "corner": 0, "background": "#10122A", "color": "#F4F1FF"},
+    {"type": "row", "gap": 12, "blocks": [{"type": "picture", "image": "img/slot-liked.png", "corner": 0, "go": "liked", "text": "Liked songs"}, {"type": "picture", "image": "img/slot-downloads.png", "corner": 0, "go": "downloads", "text": "Downloads"}]},
+    {"type": "row", "gap": 12, "blocks": [{"type": "picture", "image": "img/slot-local.png", "corner": 0, "go": "local", "text": "Local songs"}, {"type": "picture", "image": "img/slot-stats.png", "corner": 0, "go": "stats", "text": "Stats"}]},
+    {"type": "speeddial"},
+    {"type": "songs", "text": "Last played", "source": "recent", "layout": "row", "height": 138, "limit": 16, "gap": 14, "corner": 0},
+    {"type": "songs", "text": "High scores", "source": "top", "layout": "list", "limit": 5, "corner": 0},
+    {"type": "feed"},
+    {"type": "heading", "text": "Change the screen", "size": 24},
+    {"type": "styles"},
+    {"type": "links", "links": ["discover", "genres", "podcasts", "releases"]}
+  ]},
+  {"id": "library", "replace": "library", "title": "Library", "header": false, "when": "$pagesset=all", "blocks": [
+    {"type": "picture", "image": "img/sign-library.png", "corner": 0, "text": "Inventory"},
+    {"type": "row", "gap": 12, "blocks": [{"type": "picture", "image": "img/slot-liked.png", "corner": 0, "go": "liked", "text": "Liked songs"}, {"type": "picture", "image": "img/slot-downloads.png", "corner": 0, "go": "downloads", "text": "Downloads"}]},
+    {"type": "row", "gap": 12, "blocks": [{"type": "picture", "image": "img/slot-local.png", "corner": 0, "go": "local", "text": "Local songs"}, {"type": "picture", "image": "img/slot-stats.png", "corner": 0, "go": "stats", "text": "Stats"}]},
+    {"type": "playlists", "text": "Playlists", "source": "library", "layout": "grid", "columns": 2, "gap": 14, "corner": 0, "limit": 60},
+    {"type": "albums", "text": "Albums on repeat", "source": "top", "layout": "row", "height": 138, "gap": 14, "corner": 0},
+    {"type": "artists", "text": "Top players", "source": "top", "layout": "row", "height": 104, "gap": 14}
+  ]},
+  {"id": "album", "replace": "album", "title": "", "when": "$pagesset=all", "blocks": [
+    {"type": "header", "height": 250, "corner": 0},
+    {"type": "divider", "height": 3},
+    {"type": "songs", "source": "this", "layout": "list", "covers": false},
+    {"type": "albums", "text": "Other versions", "source": "this", "layout": "row", "height": 138, "gap": 14, "corner": 0}
+  ]},
+  {"id": "playlist", "replace": "playlist", "title": "", "when": "$pagesset=all", "blocks": [
+    {"type": "header", "height": 220, "corner": 0},
+    {"type": "divider", "height": 3},
+    {"type": "songs", "source": "this", "layout": "list", "corner": 0, "limit": 500}
+  ]},
+  {"id": "artist", "replace": "artist", "title": "", "when": "$pagesset=all", "blocks": [
+    {"type": "artist", "height": 280, "corner": 0},
+    {"type": "songs", "text": "Greatest hits", "source": "this", "layout": "list", "limit": 8, "corner": 0},
+    {"type": "albums", "text": "Albums", "source": "this", "layout": "row", "height": 150, "gap": 14, "corner": 0},
+    {"type": "albums", "text": "Singles", "source": "singles", "layout": "row", "height": 130, "gap": 14, "corner": 0},
+    {"type": "artists", "text": "Same guild", "source": "this", "layout": "row", "height": 104, "gap": 14},
+    {"type": "bio"}
+  ]}
  ]
 }

@@ -12,5 +12,5 @@ half4 main(float2 p) {
     float fine = 1.0 - smoothstep(0.0, 1.2, min(g.x, g.y));
     float bold = 1.0 - smoothstep(0.0, 1.6, min(G.x, G.y));
     float line = max(fine * 0.12, bold * 0.28);
-    return half4(mix(c.rgb, half3(0.91, 0.95, 1.0), half(line)), c.a);
+    return half4(mix(c.rgb, (dot(c.rgb, half3(0.333)) > 0.5 ? half3(0.04, 0.16, 0.32) : half3(0.91, 0.95, 1.0)), half(line)), c.a);
 }
