@@ -5,6 +5,8 @@ uniform float time;
 uniform float mode;
 uniform float scan;
 half4 main(float2 p) {
+    // Android runs a cover's shader past the cover's own edge, so everything outside is left clear.
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
     float2 u = p / resolution;
     float unit = resolution.x / 150.0;
     // Gate weave: the film never sits quite still in the projector.

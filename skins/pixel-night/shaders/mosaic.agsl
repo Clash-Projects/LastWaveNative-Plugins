@@ -15,6 +15,8 @@ float bayer(float2 c) {
 }
 
 half4 main(float2 p) {
+    // Android runs a cover's shader past the cover's own edge, so everything outside is left clear.
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
     float px = max(1.0, floor(resolution.x / cells + 0.5));
     float2 c = floor(p / px);
     half4 src = content.eval(min((c + 0.5) * px, resolution - 1.0));

@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "papercut", "name": "Papercut", "author": "LastWave", "version": "1.1.1",
+ "format": 1, "id": "papercut", "name": "Papercut", "author": "LastWave", "version": "1.2",
  "description": "A living paper collage. Hills, suns and seaweed cut from the cover's own colours move with the music, and a paper boat sails through every song. Three players: Pop-Up Book, Scissors and Light Box",
  "preview": "preview.png",
  "theme": {
@@ -11,7 +11,7 @@
  },
  "looks": {"themeMode": "$tone", "pureBlack": false, "glass": false, "menuBlur": false, "nowPlayingColors": false},
  "navBar": {
-  "background": "$card", "borderWidth": 2, "borderColor": "$ghost", "corner": 34, "margin": 14, "height": 70, "labels": "selected", "iconSize": 36, "ink": "$soft",
+  "background": "$card", "borderWidth": 2, "borderColor": "$ghost", "corner": 34, "margin": 0, "height": 70, "labels": "selected", "iconSize": 36, "ink": "$soft",
   "active": "$ink", "indicator": "none",
   "icons": {"feed": "icons/{$edition}/feed.png", "stats": "icons/{$edition}/stats.png", "playlists": "icons/{$edition}/playlists.png"},
   "activeIcons": {"feed": "icons/{$edition}/feed-on.png", "stats": "icons/{$edition}/stats-on.png", "playlists": "icons/{$edition}/playlists-on.png"},
@@ -1004,8 +1004,7 @@
        {
         "type": "row", "width": 1, "align": "center",
         "children": [
-         {"type": "text", "text": "{time}", "textSize": 14, "color": "$soft", "font": "fonts/Gabarito-SemiBold.ttf", "width": 0.12}, {"type": "seekbar", "weight": 1},
-         {"type": "text", "text": "{duration}", "textSize": 14, "color": "$soft", "font": "fonts/Gabarito-SemiBold.ttf", "width": 0.12}
+         {"type": "seekbar", "weight": 1}
         ]
        },
        {

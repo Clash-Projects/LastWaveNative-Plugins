@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "1.1.1",
+ "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "1.2",
  "description": "A two-ink print shop. Covers and Canvas are screen-printed live, the second ink slips on every bass hit, and eight ink pairs recolour the whole app. Three players: The Press, Big Wheel and Billboard",
  "preview": "preview.png",
  "theme": {
@@ -12,7 +12,7 @@
  },
  "looks": {"themeMode": "$tone", "pureBlack": false, "glass": false, "menuBlur": false, "nowPlayingColors": false},
  "navBar": {
-  "background": "$card", "borderWidth": 3, "borderColor": "$ink", "corner": 0, "margin": 12, "height": 66, "labels": "always", "iconSize": 30, "ink": "$soft",
+  "background": "$card", "borderWidth": 3, "borderColor": "$ink", "corner": 0, "margin": 0, "height": 66, "labels": "always", "iconSize": 30, "ink": "$soft",
   "active": "$ink", "indicator": "line", "indicatorColor": "$spot",
   "icons": {"feed": "icons/{$edition}/feed.png", "stats": "icons/{$edition}/stats.png", "playlists": "icons/{$edition}/playlists.png"},
   "activeIcons": {"feed": "icons/{$edition}/feed-on.png", "stats": "icons/{$edition}/stats-on.png", "playlists": "icons/{$edition}/playlists-on.png"},

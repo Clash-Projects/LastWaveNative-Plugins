@@ -4,6 +4,8 @@ uniform float2 resolution;
 uniform float bend;
 
 half4 main(float2 p) {
+    // Android runs a cover's shader past the cover's own edge, so everything outside is left clear.
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
     float2 uv = p / resolution * 2.0 - 1.0;
     uv *= 1.0 + bend * 0.05 * uv.yx * uv.yx;
     float2 q = (uv + 1.0) * 0.5 * resolution;

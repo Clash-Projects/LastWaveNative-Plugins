@@ -1,6 +1,8 @@
+import tempfile
 import unittest
+from pathlib import Path
 
-from lint import lint
+from lint import lint, shader_warnings
 
 
 def skin(elements, **player):
@@ -54,6 +56,14 @@ class LintTest(unittest.TestCase):
         page = skin([TOP, PLAY])
         page["settings"] = [{"id": "ink", "type": "slider", "max": 16777215}, {"id": "dots", "type": "slider", "max": 999999}]
         self.assertEqual(len(lint(page)), 1)
+
+    def test_a_cover_shader_stops_at_its_edge(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder, "print.agsl")
+            file.write_text("uniform shader content;\nhalf4 main(float2 p) { return content.eval(p); }")
+            self.assertEqual(len(shader_warnings(Path(folder))), 1)
+            file.write_text("uniform shader content;\nhalf4 main(float2 p) { if (p.x > resolution.x) return half4(0.0); return content.eval(p); }")
+            self.assertEqual(shader_warnings(Path(folder)), [])
 
     def test_app_pages(self):
         page = skin([TOP, PLAY])

@@ -14,6 +14,8 @@ float noise(float2 p) {
 
 // Newsprint: fine speckle, long pulp fibres, a soft fold, and age that browns the edges.
 half4 main(float2 p) {
+    // Android runs a cover's shader past the cover's own edge, so everything outside is left clear.
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
     half4 c = content.eval(p);
     float2 uv = p / resolution;
     float g = grain / 100.0;

@@ -9,6 +9,8 @@ float2 seed(float2 cell) {
 
 // Each pixel takes the colour at the middle of its cell; the gap between the two nearest cells is lead.
 half4 main(float2 p) {
+    // Android runs a cover's shader past the cover's own edge, so everything outside is left clear.
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
     float size = resolution.x / 9.0;
     float2 q = p / size;
     float2 base = floor(q);

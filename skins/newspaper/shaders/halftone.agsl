@@ -5,6 +5,8 @@ uniform float inkR, inkG, inkB;  // the edition's ink, 0-1
 
 // A news photo: round ink dots on a 45 degree screen, larger where the cover is darker; the paper shows between them.
 half4 main(float2 p) {
+    // Android runs a cover's shader past the cover's own edge, so everything outside is left clear.
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
     float cell = max(resolution.x / max(dots, 8.0), 2.0);
     float2x2 turn = float2x2(0.7071, 0.7071, -0.7071, 0.7071);
     float2 q = (turn * p) / cell;

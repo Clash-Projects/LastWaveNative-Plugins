@@ -26,7 +26,9 @@ A shader is an AGSL file in the skin, at most 64 KB. Name it as a path or as an 
 
 ## Two kinds
 
-- A shader with `uniform shader content;` **changes what is under it**. It needs Android 13.
+- A shader with `uniform shader content;` **changes what is under it**. It needs Android 13. Android also
+  runs it past the edge of a cover, so start `main` with `if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);`
+  or it can paint over the whole page.
 - One without it **makes its own picture**, drawn on top (return alpha below 1 to let things through; colours are
   premultiplied). It also runs on Android 7 to 12, translated to GLSL ES.
 

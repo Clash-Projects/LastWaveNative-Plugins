@@ -4,6 +4,8 @@ uniform float2 resolution;
 uniform float cells;
 uniform float amount;
 half4 main(float2 p) {
+    // Android runs a cover's shader past the cover's own edge, so everything outside is left clear.
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
     float cell = min(resolution.x, resolution.y) / cells;
     float2 q = float2(p.x * 0.866 + p.y * 0.5, -p.x * 0.5 + p.y * 0.866) / cell;
     float2 mid = (floor(q) + 0.5) * cell;

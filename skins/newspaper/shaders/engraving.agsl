@@ -5,6 +5,8 @@ uniform float inkR, inkG, inkB;
 
 // An engraved portrait: wavy horizontal lines, thicker where the cover is darker.
 half4 main(float2 p) {
+    // Android runs a cover's shader past the cover's own edge, so everything outside is left clear.
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
     float pitch = max(resolution.x / max(dots, 8.0), 2.0);
     half3 rgb = content.eval(p).rgb;
     float dark = 1.0 - dot(float3(rgb), float3(0.299, 0.587, 0.114));

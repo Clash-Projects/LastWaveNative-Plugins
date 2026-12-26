@@ -54,6 +54,8 @@ float frond(float2 p, float len, float wide, float fingers) {
     return max(abs(p.x) - half_, max(-p.y, p.y - len)) * 0.55;
 }
 half4 main(float2 p) {
+    // Android runs a cover's shader past the cover's own edge, so everything outside is left clear.
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
     float unit = min(resolution.x, resolution.y) / 400.0;
     float2 q = p / unit;
     float H = resolution.y / unit;

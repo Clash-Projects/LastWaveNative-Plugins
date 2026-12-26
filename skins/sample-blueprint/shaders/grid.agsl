@@ -3,6 +3,8 @@ uniform float2 resolution;
 
 // Drafting paper: fine lines every few millimetres, a stronger one every fifth.
 half4 main(float2 p) {
+    // Android runs a cover's shader past the cover's own edge, so everything outside is left clear.
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
     half4 c = content.eval(p);
     float cell = resolution.x / 30.0;
     float2 g = abs(fract(p / cell + 0.5) - 0.5) * cell;

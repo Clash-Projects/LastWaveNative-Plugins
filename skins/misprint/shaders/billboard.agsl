@@ -45,6 +45,8 @@ float2 plates(float3 c, float3 paper, float3 ink, float3 spot) {
 }
 float3 at(float2 p) { return float3(content.eval(clamp(p, float2(0.5), resolution - 0.5)).rgb); }
 half4 main(float2 p) {
+    // Android runs a cover's shader past the cover's own edge, so everything outside is left clear.
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
     float3 P = rgb(paper);
     float3 I = rgb(ink);
     float3 S = rgb(spot);

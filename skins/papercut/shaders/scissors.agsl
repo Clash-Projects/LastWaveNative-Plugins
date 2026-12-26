@@ -25,6 +25,8 @@ float3 lay(float3 under, float3 sheet, float d, float unit, float lift) {
     return mix(c, mix(sheet, float3(1.0), rim * 0.38), inside);
 }
 half4 main(float2 p) {
+    // Android runs a cover's shader past the cover's own edge, so everything outside is left clear.
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
     float unit = resolution.x / 340.0;
     float2 q = (p - resolution * 0.5) / unit;
     float r = length(q);

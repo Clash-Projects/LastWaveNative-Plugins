@@ -3,7 +3,7 @@
  "id": "newspaper",
  "name": "The Daily Wave",
  "author": "LastWave",
- "version": "1.1",
+ "version": "1.2",
  "description": "Your music as a broadsheet: blackletter masthead, halftone photo, live lyrics in print, classifieds for a queue. Five editions, 34 settings",
  "preview": "preview.png",
  "theme": {
@@ -2108,72 +2108,87 @@
   }
  ],
  "miniPlayer": {
-  "height": 64,
-  "margin": 0,
-  "corner": 0,
-  "background": "$paper",
-  "foreground": "$ink",
-  "borderWidth": 1,
-  "borderColor": "$rule",
-  "artworkShape": "square",
-  "progress": false,
-  "blocks": [
-   {
-    "type": "row",
-    "x": 0.5,
-    "y": 0.5,
-    "width": 1,
-    "height": 1,
-    "padding": 8,
-    "gap": 10,
-    "align": "center",
-    "children": [
-     {
-      "type": "box",
-      "padding": 4,
-      "color": "$red",
-      "children": [
-       {
-        "type": "text",
-        "text": "EXTRA",
-        "textSize": 9,
-        "font": "fonts/SpecialElite-Regular.ttf",
-        "color": "$paper",
-        "spacing": 0.1
-       }
-      ]
-     },
-     {
-      "type": "column",
-      "weight": 1,
-      "children": [
-       {
-        "type": "text",
-        "text": "{title}",
-        "textSize": 15,
-        "font": "fonts/PlayfairDisplay.ttf",
-        "bold": true,
-        "align": "start"
-       },
-       {
-        "type": "text",
-        "text": "{artist}",
-        "textSize": 12,
-        "font": "fonts/OldStandard-Italic.ttf",
-        "color": "$grey",
-        "align": "start"
-       }
-      ]
-     },
-     {
-      "type": "button",
-      "action": "play",
-      "size": 44
-     }
+    "height": 64,
+    "margin": 0,
+    "corner": 0,
+    "background": "$paper",
+    "foreground": "$ink",
+    "borderWidth": 1,
+    "borderColor": "$rule",
+    "artworkShape": "square",
+    "progress": false,
+    "blocks": [
+      {
+        "type": "row",
+        "x": 0.5,
+        "y": 0.48,
+        "width": 1,
+        "height": 0.96,
+        "padding": 8,
+        "gap": 10,
+        "align": "center",
+        "children": [
+          {
+            "type": "stack",
+            "borderWidth": 1,
+            "borderColor": "$rule",
+            "padding": 2,
+            "children": [
+              {
+                "type": "image",
+                "source": "cover",
+                "width": 0.115
+              }
+            ]
+          },
+          {
+            "type": "column",
+            "weight": 1,
+            "children": [
+              {
+                "type": "text",
+                "text": "{title}",
+                "textSize": 15,
+                "font": "fonts/PlayfairDisplay.ttf",
+                "bold": true,
+                "align": "start"
+              },
+              {
+                "type": "text",
+                "text": "{artist}",
+                "textSize": 12,
+                "font": "fonts/OldStandard-Italic.ttf",
+                "color": "$grey",
+                "align": "start"
+              }
+            ],
+            "align": "start",
+            "gap": 1
+          },
+          {
+            "type": "button",
+            "action": "play",
+            "size": 44
+          },
+          {
+            "type": "button",
+            "action": "next",
+            "size": 44
+          }
+        ]
+      },
+      {
+        "type": "progress",
+        "x": 0.5,
+        "y": 0.975,
+        "width": 1,
+        "style": "line",
+        "thickness": 3,
+        "color": "$red",
+        "track": "#00000000"
+      }
     ]
-   }
-  ]
- },
+  },
  "sheets": [
   {
    "id": "article",

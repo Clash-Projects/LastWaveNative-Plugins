@@ -261,6 +261,13 @@ def setting_warnings(skin):
             if isinstance(s, dict) and s.get("type") == "slider" and any(abs(num(s, k, 0)) > 1e6 for k in ("min", "max", "default"))]
 
 
+def shader_warnings(folder):
+    """A shader over a cover also runs outside it, and paints the whole page unless it stops at its own edge."""
+    texts = {f.name: f.read_text(encoding="utf-8") for f in sorted(folder.glob("**/*.agsl"))}
+    return [f"{name} reads `content` but does not stop at `resolution`: it can paint over the whole page" for name, text in texts.items()
+            if re.search(r"uniform\s+shader\s+content", text) and not re.search(r">\s*resolution\.x", text)]
+
+
 def app_page_warnings(skin):
     warnings = []
     for page in skin.get("pages") or []:
@@ -315,7 +322,7 @@ def main():
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "skins"
     for path in sorted(root.glob("*/skin.json")):
         try:
-            found = lint(json.loads(path.read_text(encoding="utf-8")), path.parent)
+            found = lint(json.loads(path.read_text(encoding="utf-8")), path.parent) + shader_warnings(path.parent)
         except Exception as e:  # build.py is what rejects a broken manifest
             found = [f"could not be checked: {e}"]
         for warning in found:
