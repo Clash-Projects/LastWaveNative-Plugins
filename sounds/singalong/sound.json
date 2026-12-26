@@ -52,7 +52,7 @@
     {"id": "band1", "type": "mix", "in": "edgesFull", "with": "lowTone"},
     {"id": "bandHits", "type": "mix", "in": "band1", "with": "hitsTone", "withLevel": {"from": 0, "to": 0.55, "by": "$clean"}},
     {"id": "band", "type": "mix", "in": "bandHits", "with": "highBand"},
-    {"id": "bandGlue", "type": "compressor", "in": "band", "threshold": -18, "ratio": 1.8, "attack": 18, "release": 200, "knee": 10, "makeup": 1},
+    {"id": "bandGlue", "type": "compressor", "in": "band", "threshold": -16, "ratio": 1.6, "attack": 18, "release": 200, "knee": 10, "makeup": 2},
     {"id": "voice1", "type": "filter", "in": "middle", "shape": "highpass", "freq": 140},
     {"id": "voice2", "type": "filter", "in": "voice1", "shape": "peak", "freq": 3100, "q": 0.8, "gain": "$clarity"},
     {"id": "voice3", "type": "gate", "in": "voice2", "threshold": -46, "range": 18, "attack": 3, "release": 180},

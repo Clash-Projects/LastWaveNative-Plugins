@@ -6,7 +6,7 @@
   "about": "Real sub-bass: an octave below the kick, a tight centred low end, and harmonics that let small speakers hint at it.",
   "logo": "logo.png",
   "controls": [
-    {"id": "boost", "label": "Sub boost", "min": 0, "max": 1, "default": 0.45, "group": "Sub"},
+    {"id": "boost", "label": "Sub boost", "min": 0, "max": 1, "default": 0.6, "group": "Sub"},
     {"id": "cross", "label": "Crossover", "min": 55, "max": 180, "default": 100, "unit": "Hz", "scale": "log", "group": "Sub"},
     {"id": "punch", "label": "Punch", "min": 0, "max": 1, "default": 0.4, "group": "Sub"},
     {"id": "anchor", "label": "Center bass", "type": "switch", "default": true, "group": "Sub", "about": "Keeps sub-bass strictly centered for tight impact without phase smear."},

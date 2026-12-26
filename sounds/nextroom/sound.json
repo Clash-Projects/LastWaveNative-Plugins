@@ -48,7 +48,7 @@
     {"id": "beams", "type": "filter", "in": "wall2", "shape": "peak", "freq": {"pick": "$place", "values": [72, 58, 50, 66, 54, 95]}, "q": 1.3, "gain": "$boom"},
     {"id": "beams2", "type": "filter", "in": "beams", "shape": "peak", "freq": {"pick": "$place", "values": [140, 115, 125, 150, 110, 210]}, "q": 2.2, "gain": {"from": 0, "to": 5, "by": "shutness"}},
     {"id": "floorRaw", "type": "filter", "in": "partyHall", "shape": "lowpass", "freq": 95, "q": 0.8},
-    {"id": "floorWay", "type": "delay", "in": "floorRaw", "time": 6, "offset": 0, "feedback": 0, "damping": 2000, "cross": 0},
+    {"id": "floorWay", "type": "delay", "in": "floorRaw", "time": 1.2, "offset": 0, "feedback": 0, "damping": 2000, "cross": 0},
     {"id": "floorOne", "type": "width", "in": "floorWay", "centre": 1, "sides": 0},
     {"id": "felt", "type": "mix", "in": "beams2", "with": "floorOne", "withLevel": {"from": 0, "to": 0.35, "by": "shutness"}},
     {"id": "shakeIn", "type": "filter", "in": "wall2", "shape": "bandpass", "freq": 75, "q": 1},

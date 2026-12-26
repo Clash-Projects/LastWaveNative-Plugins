@@ -21,7 +21,7 @@
     {"id": "decay", "label": "Echo length", "min": 0.3, "max": 10, "default": 2.2, "unit": "s", "scale": "log", "group": "Room"},
     {"id": "dark", "label": "Brightness", "min": 1500, "max": 14000, "default": 5500, "unit": "Hz", "scale": "log", "group": "Room"},
     {"id": "walls", "label": "Nearby walls", "min": 0, "max": 1, "default": 0.4, "group": "Room"},
-    {"id": "air", "label": "Air", "min": -6, "max": 8, "default": 1.5, "unit": "dB", "group": "Tone"},
+    {"id": "air", "label": "Air", "min": -6, "max": 8, "default": 2.5, "unit": "dB", "group": "Tone"},
     {"id": "glue", "label": "Even out the volume", "min": 0, "max": 1, "default": 0.4, "group": "Tone"}
   ],
   "presets": [
