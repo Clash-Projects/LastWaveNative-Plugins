@@ -29,6 +29,8 @@
         ] },
         { "type": "surface", "width": 0.84, "maxWidth": 480, "shrink": true, "text": "A curve drawn from the song" },
         { "type": "spacer" },
+        {"type": "lyrics", "width": 0.84, "height": 0.13, "when": "singing", "lyrics": {"style": "custom", "weight": 700, "textSize": 20, "align": "center", "anchor": 0.5, "gap": 8, "past": {"color": "$soft", "opacity": 0.5}, "current": {"color": "$ink"}, "next": {"color": "$soft", "opacity": 0.7}, "unsung": "$soft", "fade": 0.3}},
+        { "type": "spacer" },
         { "type": "text", "text": "{code.ratio}", "textSize": 13, "alpha": 0.7 },
         { "type": "title", "width": 0.88 },
         { "type": "seekbar", "width": 0.88 },

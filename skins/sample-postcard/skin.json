@@ -38,6 +38,8 @@
         ] },
         { "type": "artwork", "width": 0.74, "maxWidth": 440, "shrink": true, "enter": { "animation": "land", "eachSong": true } },
         { "type": "spacer" },
+        {"type": "lyrics", "width": 0.84, "height": 0.13, "when": "singing", "lyrics": {"style": "custom", "weight": 700, "textSize": 20, "align": "start", "anchor": 0.5, "gap": 8, "past": {"color": "$soft", "opacity": 0.5}, "current": {"color": "$ink"}, "next": {"color": "$soft", "opacity": 0.7}, "unsung": "$soft", "fade": 0.3}},
+        { "type": "spacer" },
         { "type": "row", "width": 0.84, "gap": 16, "children": [
           { "type": "visualizer", "weight": 1 },
           { "type": "column", "minWidth": 64, "padding": 8, "color": "$stamp", "corner": 2, "borderWidth": 2, "borderColor": "$accent", "children": [

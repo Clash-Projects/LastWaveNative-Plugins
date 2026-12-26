@@ -3,7 +3,7 @@
  "id": "newspaper",
  "name": "The Daily Wave",
  "author": "LastWave",
- "version": "1.2",
+ "version": "1.3",
  "description": "Your music as a broadsheet: blackletter masthead, halftone photo, live lyrics in print, classifieds for a queue. Five editions, 34 settings",
  "preview": "preview.png",
  "theme": {

@@ -34,6 +34,8 @@
         ] },
         { "type": "artwork", "width": 0.84, "maxWidth": 480, "shrink": true },
         { "type": "spacer" },
+        {"type": "lyrics", "width": 0.84, "height": 0.13, "when": "singing", "lyrics": {"style": "custom", "weight": 700, "textSize": 20, "align": "center", "anchor": 0.5, "gap": 8, "past": {"color": "$soft", "opacity": 0.5}, "current": {"color": "$ink"}, "next": {"color": "$soft", "opacity": 0.7}, "unsung": "$soft", "fade": 0.3}},
+        { "type": "spacer" },
         { "type": "text", "text": "{title}", "textSize": 26, "bold": true, "width": 0.84 },
         { "type": "text", "text": "{artist}", "textSize": 16, "width": 0.84, "alpha": 0.75 },
         { "type": "seekbar", "width": 0.84 },
