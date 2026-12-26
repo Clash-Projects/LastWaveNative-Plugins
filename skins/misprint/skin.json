@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "1.2",
+ "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "1.3",
  "description": "A two-ink print shop. Covers and Canvas are screen-printed live, the second ink slips on every bass hit, and eight ink pairs recolour the whole app. Three players: The Press, Big Wheel and Billboard",
  "preview": "preview.png",
  "theme": {
@@ -2855,7 +2855,7 @@
     },
     {"type": "speeddial"}, {"type": "songs", "text": "Hot off the press", "source": "recent", "layout": "row", "height": 138, "limit": 16, "gap": 14, "corner": 0},
     {"type": "songs", "text": "Most reprinted", "source": "top", "layout": "list", "limit": 5, "corner": 0}, {"type": "feed"},
-    {"type": "heading", "text": "Change the inks", "size": 24}, {"type": "styles"}, {"type": "links", "links": ["discover", "genres", "podcasts", "stats", "local"]}
+    {"type": "heading", "text": "Change the inks", "size": 24}, {"type": "styles"}, {"type": "links", "links": ["discover", "podcasts", "stats", "local"]}
    ]
   },
   {

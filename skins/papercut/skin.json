@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "papercut", "name": "Papercut", "author": "LastWave", "version": "1.2",
+ "format": 1, "id": "papercut", "name": "Papercut", "author": "LastWave", "version": "1.3",
  "description": "A living paper collage. Hills, suns and seaweed cut from the cover's own colours move with the music, and a paper boat sails through every song. Three players: Pop-Up Book, Scissors and Light Box",
  "preview": "preview.png",
  "theme": {
@@ -2951,7 +2951,7 @@
      "type": "card", "background": "$card", "color": "$ink", "corner": 28, "padding": 16, "gap": 8,
      "blocks": [{"type": "heading", "text": "Pick your paper", "size": 22}, {"type": "styles"}]
     },
-    {"type": "links", "links": ["discover", "genres", "podcasts", "stats", "local"]}
+    {"type": "links", "links": ["discover", "podcasts", "stats", "local"]}
    ]
   },
   {
