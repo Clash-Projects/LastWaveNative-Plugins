@@ -67,7 +67,7 @@
 
   "miniPlayer": {"height": 62, "corner": 14, "margin": 12, "background": "$stub", "foreground": "$paper", "artworkShape": "rounded", "progress": true},
 
-  "navBar": {"background": "$card", "borderWidth": 1, "borderColor": "$line", "corner": 14, "margin": 0, "height": 62, "labels": "selected", "ink": "$soft", "active": "$paper", "indicator": "pill", "indicatorColor": "$gold", "animations": {"select": {"seconds": 0.3, "easing": "back-out", "keyframes": [{"y": 5}, {"y": 0}]}}},
+  "navBar": {"background": "$card", "borderWidth": 1, "borderColor": "$line", "corner": 14, "margin": 0, "height": 62, "labels": "selected", "ink": "$soft", "active": "$gold", "indicator": "line", "indicatorColor": "$gold", "animations": {"select": {"seconds": 0.3, "easing": "back-out", "keyframes": [{"y": 5}, {"y": 0}]}}},
 
   "sheet": {"surface": "$card", "ink": "$stub", "accent": "$gold", "corner": 16, "borderWidth": 1, "borderColor": "$line", "dim": 0.5, "handleColor": "$gold"},
 

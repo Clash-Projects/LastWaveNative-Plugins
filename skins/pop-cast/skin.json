@@ -134,7 +134,7 @@
     "labels": "selected",
     "height": 64,
     "iconSize": 24,
-    "margin": 0,
+    "margin": 16,
     "corner": 32,
     "background": "#FFFFFF",
     "borderWidth": 2,

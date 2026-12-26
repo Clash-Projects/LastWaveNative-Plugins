@@ -71,7 +71,7 @@
     { "id": "glass", "name": "Stained glass cover", "off": { "player": { "artwork": { "shader": null } } } }
   ],
 
-  "navBar": {"background": "$card", "borderWidth": 2, "borderColor": "$line", "corner": 22, "margin": 0, "height": 62, "labels": "selected", "ink": "$soft", "active": "$paper", "indicator": "pill", "indicatorColor": "$accent", "animations": {"select": {"seconds": 0.3, "easing": "back-out", "keyframes": [{"y": 5}, {"y": 0}]}}},
+  "navBar": {"background": "$card", "borderWidth": 2, "borderColor": "$line", "corner": 22, "margin": 0, "height": 62, "labels": "selected", "ink": "$soft", "active": "$accent", "indicator": "line", "indicatorColor": "$accent", "animations": {"select": {"seconds": 0.3, "easing": "back-out", "keyframes": [{"y": 5}, {"y": 0}]}}},
 
   "sheet": {"surface": "$card", "ink": "$ink", "accent": "$accent", "corner": 24, "borderWidth": 2, "borderColor": "$line", "dim": 0.5, "handleColor": "$accent"},
 
