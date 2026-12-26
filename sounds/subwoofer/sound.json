@@ -2,8 +2,8 @@
   "id": "subwoofer",
   "name": "Sub-Woofer",
   "author": "LastWave",
-  "version": "2.0",
-  "about": "Focused, mono-anchored sub-bass with clean crossover control and peak-taming punch for hip-hop, EDM, and gym listening.",
+  "version": "3.0",
+  "about": "Real sub-bass: an octave below the kick, a tight centred low end, and harmonics that let small speakers hint at it.",
   "logo": "logo.png",
   "controls": [
     {"id": "boost", "label": "Sub boost", "min": 0, "max": 1, "default": 0.45, "group": "Sub"},
@@ -20,13 +20,23 @@
   "blocks": [
     {"id": "subBand", "type": "filter", "in": "song", "shape": "lowpass", "freq": "$cross", "q": 0.707},
     {"id": "upperBand", "type": "mix", "in": "song", "with": "subBand", "withLevel": -1},
+    {"id": "mud", "type": "filter", "in": "upperBand", "shape": "peak", "freq": 230, "q": 1, "gain": -1.8},
     {"id": "subMono", "type": "width", "in": "subBand", "centre": 1, "sides": {"from": 1, "to": 0, "by": "$anchor"}},
-    {"id": "subPunch", "type": "punch", "in": "subMono", "attack": {"from": 0, "to": 6, "by": "$punch"}, "sustain": {"from": 0, "to": -2, "by": "$punch"}},
+    {"id": "clean", "type": "filter", "in": "subMono", "shape": "highpass", "freq": 24, "q": 0.707},
+    {"id": "pure", "type": "filter", "in": "clean", "shape": "lowpass", "freq": 90, "q": 0.707},
+    {"id": "halved", "type": "formula", "in": "pure", "formula": "edge = if(last < 0, if(in > 0, 1, 0), 0); turn = if(edge > 0.5, if(turn > 0, -1, 1), turn); last = in; in * turn"},
+    {"id": "octave", "type": "filter", "in": "halved", "shape": "lowpass", "freq": 58, "q": 0.8},
+    {"id": "octaveTight", "type": "gate", "in": "octave", "with": "pure", "threshold": -32, "range": 40, "attack": 6, "release": 120},
+    {"id": "deeper", "type": "mix", "in": "clean", "with": "octaveTight", "withLevel": {"from": 0, "to": 0.75, "by": "$boost"}},
+    {"id": "subPunch", "type": "punch", "in": "deeper", "attack": {"from": 0, "to": 6, "by": "$punch"}, "sustain": {"from": 0, "to": -2, "by": "$punch"}},
     {"id": "subBoost", "type": "gain", "in": "subPunch", "level": {"from": 1, "to": 2.2, "by": "$boost"}},
+    {"id": "harmRaw", "type": "drive", "in": "subBoost", "shape": "tube", "amount": 16, "bias": 0.3},
+    {"id": "harm", "type": "filter", "in": "harmRaw", "shape": "bandpass", "freq": 190, "q": 0.8},
     {"id": "subControl", "type": "compressor", "in": "subBoost", "threshold": -14, "ratio": 3.2, "attack": 8, "release": 110, "knee": 6, "makeup": 0},
-    {"id": "recombine", "type": "mix", "in": "upperBand", "with": "subControl", "level": 1, "withLevel": 1},
+    {"id": "subFull", "type": "mix", "in": "subControl", "with": "harm", "withLevel": {"from": 0, "to": 0.3, "by": "$boost"}},
+    {"id": "recombine", "type": "mix", "in": "mud", "with": "subFull", "level": 1, "withLevel": 1},
     {"id": "glue", "type": "compressor", "in": "recombine", "threshold": -12, "ratio": 2, "attack": 15, "release": 160, "knee": 8, "makeup": 0},
-    {"id": "headroom", "type": "gain", "in": "glue", "level": 0.86},
+    {"id": "headroom", "type": "gain", "in": "glue", "level": 0.92},
     {"id": "whole", "type": "mix", "in": "song", "with": "headroom", "level": {"from": 1, "to": 0, "by": "$mix"}, "withLevel": "$mix"}
   ]
 }

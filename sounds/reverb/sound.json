@@ -2,30 +2,36 @@
   "id": "reverb",
   "name": "Afterglow Reverb",
   "author": "LastWave",
-  "version": "1.0",
+  "version": "2.0",
   "logo": "logo.png",
   "about": "From a close room to a dreamy hall. A filtered stereo tail with pre-delay and gentle ducking keeps the original song up front. No speed or pitch changes.",
   "controls": [
-    { "id": "amount", "label": "Reverb", "min": 0, "max": 0.6, "default": 0.25, "group": "Mix", "about": "How much reverb joins the song. Zero leaves the original sound unchanged." },
-    { "id": "clarity", "label": "Clarity", "min": 0, "max": 1, "default": 0.4, "group": "Mix", "about": "Ducks only the reverb while the song is loud, then lets the tail bloom in the gaps." },
-    { "id": "decay", "label": "Decay", "min": 0.6, "max": 5, "default": 2.4, "unit": "s", "scale": "log", "group": "Space", "about": "How long the tail lasts. Warmth makes the high frequencies fade sooner." },
-    { "id": "size", "label": "Room size", "min": 0.5, "max": 1.6, "default": 1, "unit": "x", "group": "Space", "about": "The spacing of the reflections, independent of the decay time." },
-    { "id": "predelay", "label": "Pre-delay", "min": 0, "max": 80, "default": 28, "unit": "ms", "group": "Space", "about": "Waits before feeding the reverb so vocals and drum attacks have room to speak." },
-    { "id": "warmth", "label": "Warmth", "min": 0, "max": 1, "default": 0.55, "group": "Tone", "about": "Higher values soften the top end of the tail without dulling the original song." },
-    { "id": "width", "label": "Stereo width", "min": 0, "max": 1, "default": 1, "group": "Tone", "about": "From a mono tail to full stereo. The original song keeps its stereo image." }
+    {"id": "amount", "label": "Reverb", "min": 0, "max": 0.6, "default": 0.25, "group": "Mix", "about": "How much reverb joins the song. Zero leaves the original sound unchanged."},
+    {"id": "clarity", "label": "Clarity", "min": 0, "max": 1, "default": 0.4, "group": "Mix", "about": "Ducks only the reverb while the song is loud, then lets the tail bloom in the gaps."},
+    {"id": "decay", "label": "Decay", "min": 0.6, "max": 5, "default": 2.4, "unit": "s", "scale": "log", "group": "Space", "about": "How long the tail lasts. Warmth makes the high frequencies fade sooner."},
+    {"id": "size", "label": "Room size", "min": 0.5, "max": 1.6, "default": 1, "unit": "x", "group": "Space", "about": "The spacing of the reflections, independent of the decay time."},
+    {"id": "predelay", "label": "Pre-delay", "min": 0, "max": 80, "default": 28, "unit": "ms", "group": "Space", "about": "Waits before feeding the reverb so vocals and drum attacks have room to speak."},
+    {"id": "warmth", "label": "Warmth", "min": 0, "max": 1, "default": 0.55, "group": "Tone", "about": "Higher values soften the top end of the tail without dulling the original song."},
+    {"id": "width", "label": "Stereo width", "min": 0, "max": 1, "default": 1, "group": "Tone", "about": "From a mono tail to full stereo. The original song keeps its stereo image."}
   ],
   "presets": [
-    { "name": "Clean Room", "values": { "amount": 0.16, "clarity": 0.55, "decay": 0.75, "size": 0.6, "predelay": 12, "warmth": 0.25, "width": 0.8 } },
-    { "name": "Warm Hall", "values": { "amount": 0.25, "clarity": 0.4, "decay": 2.4, "size": 1, "predelay": 28, "warmth": 0.55, "width": 1 } },
-    { "name": "Vocal Air", "values": { "amount": 0.2, "clarity": 0.75, "decay": 1.8, "size": 0.9, "predelay": 45, "warmth": 0.35, "width": 0.9 } },
-    { "name": "Dreamscape", "values": { "amount": 0.42, "clarity": 0.25, "decay": 4.5, "size": 1.45, "predelay": 40, "warmth": 0.72, "width": 1 } }
+    {"name": "Clean Room", "values": {"amount": 0.16, "clarity": 0.55, "decay": 0.75, "size": 0.6, "predelay": 12, "warmth": 0.25, "width": 0.8}},
+    {"name": "Warm Hall", "values": {"amount": 0.25, "clarity": 0.4, "decay": 2.4, "size": 1, "predelay": 28, "warmth": 0.55, "width": 1}},
+    {"name": "Vocal Air", "values": {"amount": 0.2, "clarity": 0.75, "decay": 1.8, "size": 0.9, "predelay": 45, "warmth": 0.35, "width": 0.9}},
+    {"name": "Dreamscape", "values": {"amount": 0.42, "clarity": 0.25, "decay": 4.5, "size": 1.45, "predelay": 40, "warmth": 0.72, "width": 1}}
   ],
   "blocks": [
-    { "id": "lowcut", "type": "filter", "in": "song", "shape": "highpass", "freq": 180, "q": 0.707 },
-    { "id": "send", "type": "filter", "in": "lowcut", "shape": "lowpass", "freq": 9500, "q": 0.707 },
-    { "id": "tail", "type": "ambience", "in": "send", "size": "$size", "decay": "$decay", "predelay": "$predelay", "damping": { "from": 9500, "to": 2600, "by": "$warmth" }, "lowcut": 180, "motion": 0.12, "width": "$width" },
-    { "id": "balanced", "type": "compressor", "in": "tail", "threshold": -14, "ratio": 2, "attack": 12, "release": 350, "makeup": 0, "knee": 6 },
-    { "id": "clear", "type": "compressor", "in": "balanced", "with": "song", "threshold": -20, "ratio": { "from": 1, "to": 4, "by": "$clarity" }, "attack": 8, "release": 320, "makeup": 0, "knee": 6 },
-    { "id": "output", "type": "mix", "in": "song", "with": "clear", "level": { "from": 1, "to": 0.78, "by": "$amount" }, "withLevel": "$amount" }
+    {"id": "lowcut", "type": "filter", "in": "song", "shape": "highpass", "freq": 180, "q": 0.707},
+    {"id": "send", "type": "filter", "in": "lowcut", "shape": "lowpass", "freq": 9500, "q": 0.707},
+    {"id": "near", "type": "delay", "in": "send", "time": 13, "offset": 5, "feedback": 0.22, "damping": 5200, "cross": 1},
+    {"id": "nearWide", "type": "width", "in": "near", "centre": 0.75, "sides": "$width"},
+    {"id": "bloom", "type": "ambience", "in": "send", "size": {"from": 0, "to": 0.55, "by": "$size"}, "decay": {"from": 0, "to": 0.35, "by": "$decay"}, "predelay": 8, "damping": {"from": 9000, "to": 4200, "by": "$warmth"}, "lowcut": 260, "motion": 0.2, "width": "$width"},
+    {"id": "tail", "type": "ambience", "in": "send", "size": "$size", "decay": "$decay", "predelay": "$predelay", "damping": {"from": 9500, "to": 2600, "by": "$warmth"}, "lowcut": 180, "motion": 0.12, "width": "$width"},
+    {"id": "tailSoft", "type": "filter", "in": "tail", "shape": "peak", "freq": 2800, "q": 0.7, "gain": {"from": 0, "to": -3, "by": "$warmth"}},
+    {"id": "tails", "type": "mix", "in": "tailSoft", "with": "bloom", "withLevel": 0.5},
+    {"id": "space", "type": "mix", "in": "tails", "with": "nearWide", "withLevel": 0.28},
+    {"id": "balanced", "type": "compressor", "in": "space", "threshold": -14, "ratio": 2, "attack": 12, "release": 350, "makeup": 0, "knee": 6},
+    {"id": "clear", "type": "compressor", "in": "balanced", "with": "song", "threshold": -20, "ratio": {"from": 1, "to": 4, "by": "$clarity"}, "attack": 8, "release": 320, "makeup": 0, "knee": 6},
+    {"id": "output", "type": "mix", "in": "song", "with": "clear", "level": {"from": 1, "to": 0.78, "by": "$amount"}, "withLevel": "$amount"}
   ]
 }
