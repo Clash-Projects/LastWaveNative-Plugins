@@ -3,14 +3,21 @@
     "id": "dj",
     "name": "DJ Blend",
     "author": "LastWave",
-    "version": "2.0",
-    "description": "Silent until two songs meet, then one leaves with style while the next arrives. Needs Crossfade or AutoMix on.",
+    "version": "3.0",
+    "description": "Silent until two songs meet, then leaves and arrives a different way each time: echoes, sweeps, spin-downs. Needs Crossfade or AutoMix.",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/sounds/dj/logo.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-dj-2.0-2dbcf29cb2b1.lwp",
-    "sha256": "2dbcf29cb2b104f632b7ad1e0d36f49fe267676f0db17181399c48a78c044619",
-    "size": 67661,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-dj-3.0-cc24b9a1c753.lwp",
+    "sha256": "cc24b9a1c753809ca2fe25d2a812d8f42eebe7ffbc035f12c34ae345230ad509",
+    "size": 67986,
     "format": 1,
     "versions": [
+      {
+        "version": "2.0",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-dj-2.0-2dbcf29cb2b1.lwp",
+        "sha256": "2dbcf29cb2b104f632b7ad1e0d36f49fe267676f0db17181399c48a78c044619",
+        "size": 67661,
+        "format": 1
+      },
       {
         "version": "1.0",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-dj-1.0-80dc4e9e74b1.json",
@@ -24,14 +31,21 @@
     "id": "lofi",
     "name": "Lo-fi Tape",
     "author": "LastWave",
-    "version": "2.0",
-    "description": "Five worn-out machines, from a cassette to a pocket radio, each with its own wobble, dust, hiss and tone.",
+    "version": "3.0",
+    "description": "Five worn-out machines with their own wobble, dust and tone. The tape hiss rubs louder with the music, and the two sides drift apart.",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/sounds/lofi/logo.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-lofi-2.0-18c82da2126f.lwp",
-    "sha256": "18c82da2126fefead5107b073d09f884d2981a7a33d76075bbc424c5f865405f",
-    "size": 54081,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-lofi-3.0-9ceec8a20c3f.lwp",
+    "sha256": "9ceec8a20c3fc0f8b2cf168e918f3c0c177e8e61f86774edc3d5930891953829",
+    "size": 54391,
     "format": 1,
     "versions": [
+      {
+        "version": "2.0",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-lofi-2.0-18c82da2126f.lwp",
+        "sha256": "18c82da2126fefead5107b073d09f884d2981a7a33d76075bbc424c5f865405f",
+        "size": 54081,
+        "format": 1
+      },
       {
         "version": "1.0",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-lofi-1.0-0d677de7c3e4.json",
@@ -45,14 +59,21 @@
     "id": "nextroom",
     "name": "Next Room",
     "author": "LastWave",
-    "version": "2.0",
-    "description": "The party is somewhere else in the building. Choose where you are, and how far the door is open.",
+    "version": "3.0",
+    "description": "The party is somewhere else in the building. You feel it through the floor, hear glasses, and now and then someone opens the door.",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/sounds/nextroom/logo.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-nextroom-2.0-284e730c9552.lwp",
-    "sha256": "284e730c9552403ed470d94d8589c998b190f32fcd352b5632bc863cbaa2dc85",
-    "size": 52734,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-nextroom-3.0-12e05bdd5e58.lwp",
+    "sha256": "12e05bdd5e589baf7636d6db9aa92f116c231ece542368f201063d9963ea57c4",
+    "size": 52999,
     "format": 1,
     "versions": [
+      {
+        "version": "2.0",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-nextroom-2.0-284e730c9552.lwp",
+        "sha256": "284e730c9552403ed470d94d8589c998b190f32fcd352b5632bc863cbaa2dc85",
+        "size": 52734,
+        "format": 1
+      },
       {
         "version": "1.0",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-nextroom-1.0-4eeb4cf64e5b.json",
@@ -66,26 +87,42 @@
     "id": "nightdrive",
     "name": "Night Drive",
     "author": "LastWave",
-    "version": "2.0",
-    "description": "Warm sub-bass, tight car-cabin acoustics, and smooth late-night tone for highway listening on headphones.",
+    "version": "3.0",
+    "description": "The sound of a car at night: bass in the seat, voices off the windscreen, speakers behind you and highs that dim like street lamps.",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/sounds/nightdrive/logo.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-nightdrive-2.0-c89e4ba6aad9.lwp",
-    "sha256": "c89e4ba6aad9098db7768a65413fd48360e4071f55c177bc6e8b695a5b0f6d86",
-    "size": 278509,
-    "format": 1
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-nightdrive-3.0-cd69a1d8c729.lwp",
+    "sha256": "cd69a1d8c7291a3a25bc9d650986c7248cf1b2217262637c6861ce15db0f763c",
+    "size": 278878,
+    "format": 1,
+    "versions": [
+      {
+        "version": "2.0",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-nightdrive-2.0-c89e4ba6aad9.lwp",
+        "sha256": "c89e4ba6aad9098db7768a65413fd48360e4071f55c177bc6e8b695a5b0f6d86",
+        "size": 278509,
+        "format": 1
+      }
+    ]
   },
   {
     "id": "orbit",
     "name": "8D Orbit",
     "author": "LastWave",
-    "version": "2.0",
-    "description": "The song travels around your head while the bass stays put. Pick the path, the pace and the room. For headphones.",
+    "version": "3.0",
+    "description": "The song circles your head and dulls as it passes behind, while the walls answer from the far side. The bass stays put. For headphones.",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/sounds/orbit/logo.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-orbit-2.0-45d2dc5e79f6.lwp",
-    "sha256": "45d2dc5e79f663612e39e0774ab6c3371dc26d238599e7b3834b8bf4b5195bdf",
-    "size": 77247,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-orbit-3.0-a0339279d949.lwp",
+    "sha256": "a0339279d949037ba6cfc2e42b5648f69369ec41cb174d53f646fdb872f46220",
+    "size": 77565,
     "format": 1,
     "versions": [
+      {
+        "version": "2.0",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-orbit-2.0-45d2dc5e79f6.lwp",
+        "sha256": "45d2dc5e79f663612e39e0774ab6c3371dc26d238599e7b3834b8bf4b5195bdf",
+        "size": 77247,
+        "format": 1
+      },
       {
         "version": "1.0",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-orbit-1.0-38d1971c5fb0.json",
@@ -99,26 +136,42 @@
     "id": "reverb",
     "name": "Afterglow Reverb",
     "author": "LastWave",
-    "version": "1.0",
+    "version": "2.0",
     "description": "From a close room to a dreamy hall. A filtered stereo tail with pre-delay and gentle ducking keeps the original song up front. No speed or pitch changes.",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/sounds/reverb/logo.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-reverb-1.0-b590f94e83d7.lwp",
-    "sha256": "b590f94e83d793cfa22c39ee697829a7def15e69867dbffe4619dacbe827b3fa",
-    "size": 86688,
-    "format": 1
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-reverb-2.0-3176f2523386.lwp",
+    "sha256": "3176f25233863d325337db47eb474f879aec099a93aff631cd7a99a16c3dd07c",
+    "size": 86868,
+    "format": 1,
+    "versions": [
+      {
+        "version": "1.0",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-reverb-1.0-b590f94e83d7.lwp",
+        "sha256": "b590f94e83d793cfa22c39ee697829a7def15e69867dbffe4619dacbe827b3fa",
+        "size": 86688,
+        "format": 1
+      }
+    ]
   },
   {
     "id": "singalong",
     "name": "Sing Along",
     "author": "LastWave",
-    "version": "2.0",
-    "description": "Takes the singer out, or leaves only the singer, and moves the song to your key. How well depends on how the song was mixed.",
+    "version": "3.0",
+    "description": "Takes the singer out but keeps the drums that sit in the middle, for singing over. How well depends on how the song was mixed.",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/sounds/singalong/logo.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-singalong-2.0-fb86545d2bb1.lwp",
-    "sha256": "fb86545d2bb16f4f26bf7865234e93dcb2b29eb01a64187374b4986721944d64",
-    "size": 68176,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-singalong-3.0-befe02cd9c00.lwp",
+    "sha256": "befe02cd9c00b1634d009ccae585353ccc5cf028f89a45f980257341e38635ec",
+    "size": 68335,
     "format": 1,
     "versions": [
+      {
+        "version": "2.0",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-singalong-2.0-fb86545d2bb1.lwp",
+        "sha256": "fb86545d2bb16f4f26bf7865234e93dcb2b29eb01a64187374b4986721944d64",
+        "size": 68176,
+        "format": 1
+      },
       {
         "version": "1.0",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-singalong-1.0-c9e1872202a2.json",
@@ -132,14 +185,21 @@
     "id": "softcore",
     "name": "Softcore",
     "author": "LastWave",
-    "version": "2.0",
-    "description": "Velvet edges, warm lows and a soft halo. Harsh sounds are calmed only when they appear, so the song keeps its life.",
+    "version": "3.0",
+    "description": "Velvet edges, warm steady lows and a halo that waits for the gaps. Harsh sounds are calmed only when they appear.",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/sounds/softcore/logo.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-softcore-2.0-ea629c7c524d.lwp",
-    "sha256": "ea629c7c524def8e2843407bd278101fe4365f6e2708d52e45ed677bad4a710d",
-    "size": 54829,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-softcore-3.0-b80a4da60e4f.lwp",
+    "sha256": "b80a4da60e4ff80c884f7aea2dac86301c45fd8c1d958ff49d1e035a7d272aaf",
+    "size": 55038,
     "format": 1,
     "versions": [
+      {
+        "version": "2.0",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-softcore-2.0-ea629c7c524d.lwp",
+        "sha256": "ea629c7c524def8e2843407bd278101fe4365f6e2708d52e45ed677bad4a710d",
+        "size": 54829,
+        "format": 1
+      },
       {
         "version": "1.0",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-softcore-1.0-b5b93f08d659.json",
@@ -153,14 +213,21 @@
     "id": "stage",
     "name": "3D Stage",
     "author": "LastWave",
-    "version": "2.0",
-    "description": "Takes the music out of your head and puts a band in front of you, in a room you choose. For headphones.",
+    "version": "3.0",
+    "description": "Puts a band in front of you in a real room: both side walls answer, the hall steps back when the singer sings. For headphones.",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/sounds/stage/logo.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-stage-2.0-772d5740d490.lwp",
-    "sha256": "772d5740d490eb97b071e754bf85c5a3cbc571fb69b6fda28737350a361c75c0",
-    "size": 78247,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-stage-3.0-9506c0f6901e.lwp",
+    "sha256": "9506c0f6901e77dd6874bf26ce7257be5fb43b8336632097258f7ec5eaaf6bf7",
+    "size": 78531,
     "format": 1,
     "versions": [
+      {
+        "version": "2.0",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-stage-2.0-772d5740d490.lwp",
+        "sha256": "772d5740d490eb97b071e754bf85c5a3cbc571fb69b6fda28737350a361c75c0",
+        "size": 78247,
+        "format": 1
+      },
       {
         "version": "1.0",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-stage-1.0-e102cc47d18e.json",
@@ -174,12 +241,21 @@
     "id": "subwoofer",
     "name": "Sub-Woofer",
     "author": "LastWave",
-    "version": "2.0",
-    "description": "Focused, mono-anchored sub-bass with clean crossover control and peak-taming punch for hip-hop, EDM, and gym listening.",
+    "version": "3.0",
+    "description": "Real sub-bass: an octave below the kick, a tight centred low end, and harmonics that let small speakers hint at it.",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/sounds/subwoofer/logo.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-subwoofer-2.0-76d8534aada4.lwp",
-    "sha256": "76d8534aada4fd39054b6d30f3bd0d27298a488e0bfbb8cced1a7e17f0b4e4c8",
-    "size": 289168,
-    "format": 1
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-subwoofer-3.0-4eb6956fdf40.lwp",
+    "sha256": "4eb6956fdf409bb4c76ea319f55f7aa1a199822202d65b1684c347cbe77c9101",
+    "size": 289477,
+    "format": 1,
+    "versions": [
+      {
+        "version": "2.0",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sound-subwoofer-2.0-76d8534aada4.lwp",
+        "sha256": "76d8534aada4fd39054b6d30f3bd0d27298a488e0bfbb8cced1a7e17f0b4e4c8",
+        "size": 289168,
+        "format": 1
+      }
+    ]
   }
 ]

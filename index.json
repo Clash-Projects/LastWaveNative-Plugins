@@ -3,15 +3,22 @@
     "id": "misprint",
     "name": "Misprint",
     "author": "LastWave",
-    "version": "1.2",
+    "version": "1.3",
     "description": "A two-ink print shop. Covers and Canvas are screen-printed live, the second ink slips on every bass hit, and eight ink pairs recolour the whole app. Three players: The Press, Big Wheel and Billboard",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/misprint/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/misprint-1.2-d38d8f546c32.lwp",
-    "sha256": "d38d8f546c32c0cbda168bd9ecbe9ad6dad0ed632bb2a463a5bc439ed902c9aa",
-    "size": 1753164,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/misprint-1.3-ecb0bf8f5354.lwp",
+    "sha256": "ecb0bf8f5354c66ad37afa5f7dd4999e5803802e5d63889ee692d3931e33f77f",
+    "size": 1753158,
     "format": 1,
     "code": false,
     "versions": [
+      {
+        "version": "1.2",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/misprint-1.2-d38d8f546c32.lwp",
+        "sha256": "d38d8f546c32c0cbda168bd9ecbe9ad6dad0ed632bb2a463a5bc439ed902c9aa",
+        "size": 1753164,
+        "format": 1
+      },
       {
         "version": "1.1.1",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/misprint-1.1.1-c2c28420a6b2.lwp",
@@ -32,15 +39,22 @@
     "id": "newspaper",
     "name": "The Daily Wave",
     "author": "LastWave",
-    "version": "1.2",
+    "version": "1.3",
     "description": "Your music as a broadsheet: blackletter masthead, halftone photo, live lyrics in print, classifieds for a queue. Five editions, 34 settings",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/newspaper/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/newspaper-1.2-e2dfea6426c7.lwp",
-    "sha256": "e2dfea6426c78e3509dab5ae805400102dac47f1cf8d9243712698bbe79ba4aa",
-    "size": 736407,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/newspaper-1.3-5165d1474d8a.lwp",
+    "sha256": "5165d1474d8a203ec9b23cf860bad6c9f63b0bf737ea19858aa2346c9dba6561",
+    "size": 768411,
     "format": 1,
     "code": false,
     "versions": [
+      {
+        "version": "1.2",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/newspaper-1.2-e2dfea6426c7.lwp",
+        "sha256": "e2dfea6426c78e3509dab5ae805400102dac47f1cf8d9243712698bbe79ba4aa",
+        "size": 736407,
+        "format": 1
+      },
       {
         "version": "1.1",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/newspaper-1.1-631be15baf8d.lwp",
@@ -54,15 +68,22 @@
     "id": "papercut",
     "name": "Papercut",
     "author": "LastWave",
-    "version": "1.2",
+    "version": "1.3",
     "description": "A living paper collage. Hills, suns and seaweed cut from the cover's own colours move with the music, and a paper boat sails through every song. Three players: Pop-Up Book, Scissors and Light Box",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/papercut/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/papercut-1.2-59270f471846.lwp",
-    "sha256": "59270f471846f22ed888974a03e87e78f26c50645863d933e9e3d0aa3d0f95fc",
-    "size": 1722850,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/papercut-1.3-ea5267082593.lwp",
+    "sha256": "ea5267082593934c43b9a6e5acca9db9025f65c6c81bd0d681bbeb8c49be71da",
+    "size": 1722843,
     "format": 1,
     "code": false,
     "versions": [
+      {
+        "version": "1.2",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/papercut-1.2-59270f471846.lwp",
+        "sha256": "59270f471846f22ed888974a03e87e78f26c50645863d933e9e3d0aa3d0f95fc",
+        "size": 1722850,
+        "format": 1
+      },
       {
         "version": "1.1.1",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/papercut-1.1.1-035766c40108.lwp",
@@ -83,15 +104,22 @@
     "id": "pixel-night",
     "name": "Pixel Night",
     "author": "LastWave",
-    "version": "1.2",
+    "version": "1.3",
     "description": "A night in an 8-bit town: covers play on a CRT television, lyrics in an RPG dialog box, progress as an XP bar. Three players: Living room, Drive-in and Pocket",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/pixel-night/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/pixel-night-1.2-5e38cab26650.lwp",
-    "sha256": "5e38cab26650f51afbc03d5f170d195c7657a3b7627187f7c564ee575d7041bf",
-    "size": 176408,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/pixel-night-1.3-61289f3ba3ba.lwp",
+    "sha256": "61289f3ba3baf662a603eda47d5eace837b411ce684df87ff8c291341c228d0b",
+    "size": 186501,
     "format": 1,
     "code": false,
     "versions": [
+      {
+        "version": "1.2",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/pixel-night-1.2-5e38cab26650.lwp",
+        "sha256": "5e38cab26650f51afbc03d5f170d195c7657a3b7627187f7c564ee575d7041bf",
+        "size": 176408,
+        "format": 1
+      },
       {
         "version": "1.1",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/pixel-night-1.1-8ace1e976a0d.lwp",
@@ -105,15 +133,22 @@
     "id": "pop-cast",
     "name": "Pop Cast",
     "author": "LastWave",
-    "version": "1.1.2",
+    "version": "1.2",
     "description": "Neo-brutalist pop-art audio studio: thick ink borders, hard shadows, pastel Mint, Buttercup & Lavender cards, custom home deck and 3 player styles.",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/pop-cast/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/pop-cast-1.1.2-fb1c73d07542.lwp",
-    "sha256": "fb1c73d07542e653b0d63bddb9cc80fb1e11650e9f643040b41777edc699442e",
-    "size": 701174,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/pop-cast-1.2-746fefa8e8a7.lwp",
+    "sha256": "746fefa8e8a7a288cea8cd1da48b2144f3a3a6f80abd5644fd1dc66df4be5b5c",
+    "size": 829439,
     "format": 1,
     "code": false,
     "versions": [
+      {
+        "version": "1.1.2",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/pop-cast-1.1.2-fb1c73d07542.lwp",
+        "sha256": "fb1c73d07542e653b0d63bddb9cc80fb1e11650e9f643040b41777edc699442e",
+        "size": 701174,
+        "format": 1
+      },
       {
         "version": "1.1.1",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/pop-cast-1.1.1-4662c6cafe42.lwp",
@@ -134,15 +169,22 @@
     "id": "sample-blueprint",
     "name": "Blueprint",
     "author": "LastWave",
-    "version": "1.1.1",
+    "version": "2.0",
     "description": "The song drawn up as a plan: a white-line cover on a blue grid, with every part labelled and measured",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-blueprint/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-blueprint-1.1.1-c89983eeb5c8.lwp",
-    "sha256": "c89983eeb5c8407a7fb8daeb21197dcd6aed7e91834a097eadc94410e08ea5e2",
-    "size": 4682,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-blueprint-2.0-146099ca50f2.lwp",
+    "sha256": "146099ca50f2523e9fc044f0eccbaa7a5d49c069337603d22cfebbd9e4e686e3",
+    "size": 5424,
     "format": 1,
     "code": false,
     "versions": [
+      {
+        "version": "1.1.1",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-blueprint-1.1.1-c89983eeb5c8.lwp",
+        "sha256": "c89983eeb5c8407a7fb8daeb21197dcd6aed7e91834a097eadc94410e08ea5e2",
+        "size": 4682,
+        "format": 1
+      },
       {
         "version": "1.1",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-blueprint-1.1-a05f7d72f1fb.lwp",
@@ -156,27 +198,43 @@
     "id": "sample-lissajous",
     "name": "Lissajous",
     "author": "LastWave",
-    "version": "1.1",
+    "version": "2.0",
     "description": "A looping curve whose shape is picked by each song and swells with the beat, drawn by the skin's own code",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-lissajous-1.1-d7603e2f5aaf.lwp",
-    "sha256": "d7603e2f5aaf9418e55598b30cb08bb27e8527e35c8292d610bc28a02957d1ba",
-    "size": 2646,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-lissajous-2.0-4bc92f568f2b.lwp",
+    "sha256": "4bc92f568f2bc9d38c72c9f6a3c6019bde9fc8369d5d0464e589abd38b526e37",
+    "size": 3449,
     "format": 1,
-    "code": true
+    "code": true,
+    "versions": [
+      {
+        "version": "1.1",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-lissajous-1.1-d7603e2f5aaf.lwp",
+        "sha256": "d7603e2f5aaf9418e55598b30cb08bb27e8527e35c8292d610bc28a02957d1ba",
+        "size": 2646,
+        "format": 1
+      }
+    ]
   },
   {
     "id": "sample-mosaic",
     "name": "Mosaic",
     "author": "LastWave",
-    "version": "1.1.1",
+    "version": "2.0",
     "description": "The cover set as stained glass: coloured cells in dark lead that light up with the beat",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-mosaic/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-mosaic-1.1.1-bfeaacd2c8f9.lwp",
-    "sha256": "bfeaacd2c8f99fd25192c0e84d7f6c091e7a4206703446d6e530cd577eda2b81",
-    "size": 4183,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-mosaic-2.0-22c38a507806.lwp",
+    "sha256": "22c38a50780604332250ca5d9c3a78f0d9ba7d0f9f6e1237c6b860dc90c369ae",
+    "size": 4962,
     "format": 1,
     "code": false,
     "versions": [
+      {
+        "version": "1.1.1",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-mosaic-1.1.1-bfeaacd2c8f9.lwp",
+        "sha256": "bfeaacd2c8f99fd25192c0e84d7f6c091e7a4206703446d6e530cd577eda2b81",
+        "size": 4183,
+        "format": 1
+      },
       {
         "version": "1.1",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-mosaic-1.1-0c88a92340e9.lwp",
@@ -190,41 +248,66 @@
     "id": "sample-postcard",
     "name": "Postcard",
     "author": "LastWave",
-    "version": "1.1",
+    "version": "2.0",
     "description": "A card sent from the song: the cover as the photo, the track number on the stamp, and a wavy postmark that moves with the music",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-postcard/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-postcard-1.1-264806747f85.lwp",
-    "sha256": "264806747f854eb8bf3bfc50e9efb26d04d0378a1b829bfda1e8c31135f99c6a",
-    "size": 3466,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-postcard-2.0-25b9bfba5527.lwp",
+    "sha256": "25b9bfba5527011876fa496a7b0407a64697c0bd5367d79e7f4207898ddf24b9",
+    "size": 4272,
     "format": 1,
-    "code": false
+    "code": false,
+    "versions": [
+      {
+        "version": "1.1",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-postcard-1.1-264806747f85.lwp",
+        "sha256": "264806747f854eb8bf3bfc50e9efb26d04d0378a1b829bfda1e8c31135f99c6a",
+        "size": 3466,
+        "format": 1
+      }
+    ]
   },
   {
     "id": "sample-ticket",
     "name": "Ticket",
     "author": "LastWave",
-    "version": "1.1",
+    "version": "2.0",
     "description": "Every song is a night out: the player is a ticket stub with your seat, the act and the doors time",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-ticket/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-ticket-1.1-8acd0567b106.lwp",
-    "sha256": "8acd0567b106c1dd781658f9d751b6b98c81ba905fa70244637a1dfe76ca82f0",
-    "size": 3242,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-ticket-2.0-d3b2f4688526.lwp",
+    "sha256": "d3b2f46885265ef581c5ca5d9226ca1e7cee4133e045050739397acaa2141bd4",
+    "size": 4027,
     "format": 1,
-    "code": false
+    "code": false,
+    "versions": [
+      {
+        "version": "1.1",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-ticket-1.1-8acd0567b106.lwp",
+        "sha256": "8acd0567b106c1dd781658f9d751b6b98c81ba905fa70244637a1dfe76ca82f0",
+        "size": 3242,
+        "format": 1
+      }
+    ]
   },
   {
     "id": "saturday-toon",
     "name": "Saturday Toon",
     "author": "LastWave, after pinakiroy695-boop",
-    "version": "1.1",
+    "version": "1.2",
     "description": "A hand-inked Saturday-morning cartoon: the Toon-O-Vision set with a film-leader countdown, a 45 RPM deck and a full-screen comic page. POW! bursts, a live ticker and four paper stocks",
     "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/saturday-toon/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/saturday-toon-1.1-ca37e69cc0c2.lwp",
-    "sha256": "ca37e69cc0c2706673e7d96fe0862a4bcdbe615b1a8681804ecb866d1b0a19eb",
-    "size": 2034343,
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/saturday-toon-1.2-04c4b4a05bfb.lwp",
+    "sha256": "04c4b4a05bfbf527f0ce3f66225f2826394dba3539ee61f145b2d0a54b4d1555",
+    "size": 2245360,
     "format": 1,
     "code": false,
     "versions": [
+      {
+        "version": "1.1",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/saturday-toon-1.1-ca37e69cc0c2.lwp",
+        "sha256": "ca37e69cc0c2706673e7d96fe0862a4bcdbe615b1a8681804ecb866d1b0a19eb",
+        "size": 2034343,
+        "format": 1
+      },
       {
         "version": "1.0.2",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/saturday-toon-1.0.2-bea256e9d63b.lwp",
