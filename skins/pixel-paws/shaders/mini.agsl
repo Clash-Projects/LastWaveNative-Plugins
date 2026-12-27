@@ -1,0 +1,230 @@
+// The mini player's cat: it nods along and dozes off when the music stops.
+uniform float2 resolution;
+uniform float time;
+uniform float playing;
+
+// The cats: 24 x 18 drawings, eight pixels to a number and three bits to a pixel (generated from the sprite sheet).
+float3 sitTop(float y) {
+  if (y < 6.0) {
+    if (y < 3.0) {
+      if (y < 1.0) {
+        return float3(4096.0, 0.0, 1.0);
+      } else {
+        if (y < 2.0) {
+          return float3(41472.0, 2097152.0, 10.0);
+        } else {
+          return float3(336384.0, 4456448.0, 10.0);
+        }
+      }
+    } else {
+      if (y < 4.0) {
+        return float3(2793984.0, 11047497.0, 10.0);
+      } else {
+        if (y < 5.0) {
+          return float3(4891136.0, 11089107.0, 10.0);
+        } else {
+          return float3(4792832.0, 4794010.0, 10.0);
+        }
+      }
+    }
+  } else {
+    if (y < 9.0) {
+      if (y < 7.0) {
+        return float3(14492736.0, 6005906.0, 82.0);
+      } else {
+        return float3(14230592.0, 5973138.0, 82.0);
+      }
+    } else {
+      if (y < 10.0) {
+        return float3(4904000.0, 11086178.0, 85.0);
+      } else {
+        if (y < 11.0) {
+          return float3(4793408.0, 4801292.0, 82.0);
+        } else {
+          return float3(4792832.0, 4802850.0, 10.0);
+        }
+      }
+    }
+  }
+}
+float3 tail0(float y) {
+  if (y < 15.0) {
+    if (y < 13.0) {
+      return float3(4755456.0, 2696338.0, 4609.0);
+    } else {
+      return float3(4751360.0, 4868388.0, 42049.0);
+    }
+  } else {
+    if (y < 16.0) {
+      return float3(4788224.0, 4802850.0, 5258.0);
+    } else {
+      if (y < 17.0) {
+        return float3(9506816.0, 9507985.0, 5266.0);
+      } else {
+        return float3(2392064.0, 2396745.0, 585.0);
+      }
+    }
+  }
+}
+float3 tail1(float y) {
+  if (y < 15.0) {
+    if (y < 13.0) {
+      return float3(4755456.0, 2696338.0, 1.0);
+    } else {
+      if (y < 14.0) {
+        return float3(4751360.0, 4868388.0, 36865.0);
+      } else {
+        return float3(4751360.0, 4868388.0, 336385.0);
+      }
+    }
+  } else {
+    if (y < 16.0) {
+      return float3(4788224.0, 4802850.0, 336970.0);
+    } else {
+      if (y < 17.0) {
+        return float3(9506816.0, 9507985.0, 42130.0);
+      } else {
+        return float3(2392064.0, 2396745.0, 4681.0);
+      }
+    }
+  }
+}
+float3 nap(float y) {
+  if (y < 9.0) {
+    if (y < 4.0) {
+      return float3(0.0, 0.0, 0.0);
+    } else {
+      if (y < 6.0) {
+        if (y < 5.0) {
+          return float3(0.0, 0.0, 0.0);
+        } else {
+          return float3(262144.0, 262144.0, 0.0);
+        }
+      } else {
+        if (y < 7.0) {
+          return float3(2654208.0, 2654208.0, 0.0);
+        } else {
+          if (y < 8.0) {
+            return float3(4751360.0, 2691657.0, 0.0);
+          } else {
+            return float3(5574656.0, 5580442.0, 4681.0);
+          }
+        }
+      }
+    }
+  } else {
+    if (y < 13.0) {
+      if (y < 11.0) {
+        if (y < 10.0) {
+          return float3(4788224.0, 4793554.0, 304273.0);
+        } else {
+          return float3(4792832.0, 4793490.0, 337098.0);
+        }
+      } else {
+        if (y < 12.0) {
+          return float3(4760064.0, 2692241.0, 2700490.0);
+        } else {
+          return float3(2433536.0, 4498578.0, 2729610.0);
+        }
+      }
+    } else {
+      if (y < 15.0) {
+        if (y < 14.0) {
+          return float3(5677568.0, 11872610.0, 2700426.0);
+        } else {
+          return float3(4788224.0, 4801292.0, 2696337.0);
+        }
+      } else {
+        if (y < 16.0) {
+          return float3(2433536.0, 4498578.0, 2691658.0);
+        } else {
+          if (y < 17.0) {
+            return float3(4792832.0, 4756041.0, 337042.0);
+          } else {
+            return float3(2396160.0, 2396745.0, 37449.0);
+          }
+        }
+      }
+    }
+  }
+}
+
+// Coats: 0 grey tabby, 1 pink, 2 white, 3 smoke, 4 cream. Codes: 1 outline, 2 fur, 3 stripe, 4 light, 5 pink, 6 eye, 7 glint.
+float3 fur(float coat, float code) {
+  if (code > 6.5) return float3(1.0);
+  if (coat < 0.5) {
+    if (code < 1.5) return float3(0.290, 0.275, 0.325);
+    if (code < 2.5) return float3(0.663, 0.643, 0.698);
+    if (code < 3.5) return float3(0.502, 0.478, 0.545);
+    if (code < 4.5) return float3(0.914, 0.902, 0.933);
+    if (code < 5.5) return float3(1.000, 0.612, 0.761);
+    return float3(0.169, 0.157, 0.200);
+  }
+  if (coat < 1.5) {
+    if (code < 1.5) return float3(0.612, 0.290, 0.447);
+    if (code < 2.5) return float3(1.000, 0.702, 0.820);
+    if (code < 3.5) return float3(0.961, 0.537, 0.706);
+    if (code < 4.5) return float3(1.000, 0.906, 0.945);
+    if (code < 5.5) return float3(0.949, 0.420, 0.639);
+    return float3(0.290, 0.125, 0.220);
+  }
+  if (coat < 2.5) {
+    if (code < 1.5) return float3(0.541, 0.518, 0.580);
+    if (code < 2.5) return float3(0.984, 0.973, 0.988);
+    if (code < 3.5) return float3(0.867, 0.843, 0.890);
+    if (code < 4.5) return float3(1.000, 1.000, 1.000);
+    if (code < 5.5) return float3(1.000, 0.651, 0.788);
+    return float3(0.227, 0.208, 0.263);
+  }
+  if (coat < 3.5) {
+    if (code < 1.5) return float3(0.149, 0.137, 0.173);
+    if (code < 2.5) return float3(0.357, 0.337, 0.400);
+    if (code < 3.5) return float3(0.271, 0.251, 0.314);
+    if (code < 4.5) return float3(0.557, 0.533, 0.604);
+    if (code < 5.5) return float3(1.000, 0.553, 0.729);
+    return float3(1.000, 0.839, 0.420);
+  }
+  {
+    if (code < 1.5) return float3(0.604, 0.416, 0.357);
+    if (code < 2.5) return float3(1.000, 0.851, 0.749);
+    if (code < 3.5) return float3(0.961, 0.714, 0.592);
+    if (code < 4.5) return float3(1.000, 0.953, 0.918);
+    if (code < 5.5) return float3(1.000, 0.612, 0.710);
+    return float3(0.290, 0.184, 0.165);
+  }
+}
+
+// One pixel of a cat. pose: 0-2 walking, 3-4 sitting, 5 asleep. dip lowers the head a pixel; shut closes the eyes; sing opens the mouth.
+float4 cat(float2 q, float pose, float coat, float flip, float dip, float shut, float sing) {
+  if (q.x < 0.0 || q.x > 23.0 || q.y < 0.0 || q.y > 17.0) return float4(0.0);
+  float x = flip > 0.5 ? 23.0 - q.x : q.x;
+  float y = q.y;
+  if (pose > 2.5 && dip > 0.5 && y < (pose > 4.5 ? 15.0 : 12.0)) y -= 1.0;
+  if (y < 0.0) return float4(0.0);
+  float3 r = float3(0.0);
+  if (pose > 4.5) r = nap(y);
+  if (pose > 2.5 && pose < 4.5) { if (y < 12.0) r = sitTop(y); else if (pose < 3.5) r = tail0(y); else r = tail1(y); }
+  float v = x < 8.0 ? r.x : (x < 16.0 ? r.y : r.z);
+  float k = mod(x, 8.0);
+  if (k > 3.5) { v = floor(v * 0.000244140625); k -= 4.0; }
+  if (k > 1.5) { v = floor(v * 0.015625); k -= 2.0; }
+  if (k > 0.5) v = floor(v * 0.125);
+  float code = v - 8.0 * floor(v * 0.125);
+  if (shut > 0.5 && code > 5.5) code = abs(y - (pose < 2.5 ? 6.0 : 8.0)) < 0.5 ? 1.0 : 2.0;
+  if (sing > 0.5 && pose > 2.5 && pose < 4.5 && abs(x - 10.0) < 1.5 && y > 9.5 && y < 12.5)
+    code = y < 11.5 ? (y > 10.5 && abs(x - 10.0) < 0.5 ? 5.0 : 1.0) : (abs(x - 10.0) < 0.5 ? 1.0 : code);
+  if (code < 0.5) return float4(0.0);
+  return float4(fur(coat, code), 1.0);
+}
+
+float hash(float2 p) { return fract(sin(dot(mod(p, 289.0), float2(12.9898, 78.233))) * 4375.5453); }
+
+float stride(float t) { float k = mod(floor(t * 7.0), 4.0); return k > 2.5 ? 1.0 : k; }
+
+half4 main(float2 p) {
+  float px = max(1.0, floor(min(resolution.y / 18.0, resolution.x / 24.0)));
+  float2 c = float2(floor((p.x - (resolution.x - 24.0 * px) * 0.5) / px), 17.0 - floor((resolution.y - p.y) / px));
+  float on = step(0.5, playing);
+  float4 k = cat(c, on > 0.5 ? 3.0 + mod(floor(time * 1.7), 2.0) : 5.0, 1.0, 0.0, on * step(0.6, fract(time * 1.9)), step(0.96, fract(time * 0.27)), 0.0);
+  return half4(half3(k.rgb), 1.0) * half(k.a);
+}

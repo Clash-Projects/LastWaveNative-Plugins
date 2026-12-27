@@ -1,0 +1,262 @@
+// A cat that walks the song: it is as far along the bar as the music, and a fish waits at the end.
+uniform float2 resolution;
+uniform float time;
+uniform float playing;
+uniform float progress;
+
+// The cats: 24 x 18 drawings, eight pixels to a number and three bits to a pixel (generated from the sprite sheet).
+float3 walkTop(float y) {
+  if (y < 7.0) {
+    if (y < 3.0) {
+      if (y < 1.0) {
+        return float3(0.0, 32768.0, 4096.0);
+      } else {
+        if (y < 2.0) {
+          return float3(0.0, 331776.0, 41472.0);
+        } else {
+          return float3(64.0, 2691072.0, 336457.0);
+        }
+      }
+    } else {
+      if (y < 5.0) {
+        if (y < 4.0) {
+          return float3(648.0, 5574656.0, 349395.0);
+        } else {
+          return float3(648.0, 4792832.0, 2696403.0);
+        }
+      } else {
+        if (y < 6.0) {
+          return float3(648.0, 15278592.0, 2847894.0);
+        } else {
+          return float3(5256.0, 13181440.0, 2843798.0);
+        }
+      }
+    }
+  } else {
+    if (y < 10.0) {
+      if (y < 8.0) {
+        return float3(2401344.0, 13182025.0, 2843798.0);
+      } else {
+        if (y < 9.0) {
+          return float3(5055552.0, 11867290.0, 3582306.0);
+        } else {
+          return float3(5054976.0, 4760730.0, 410402.0);
+        }
+      }
+    } else {
+      if (y < 12.0) {
+        if (y < 11.0) {
+          return float3(4792832.0, 2434194.0, 299593.0);
+        } else {
+          return float3(4792832.0, 4793490.0, 82.0);
+        }
+      } else {
+        if (y < 13.0) {
+          return float3(8987136.0, 4802852.0, 82.0);
+        } else {
+          return float3(9511424.0, 4868388.0, 10.0);
+        }
+      }
+    }
+  }
+}
+float3 legs0(float y) {
+  if (y < 16.0) {
+    if (y < 15.0) {
+      return float3(2433536.0, 2691657.0, 82.0);
+    } else {
+      return float3(42048.0, 336384.0, 657.0);
+    }
+  } else {
+    if (y < 17.0) {
+      return float3(51264.0, 410112.0, 801.0);
+    } else {
+      return float3(37440.0, 299520.0, 585.0);
+    }
+  }
+}
+float3 legs1(float y) {
+  if (y < 16.0) {
+    return float3(2691072.0, 4751360.0, 1.0);
+  } else {
+    if (y < 17.0) {
+      return float3(3280896.0, 9469952.0, 1.0);
+    } else {
+      return float3(2396160.0, 2392064.0, 1.0);
+    }
+  }
+}
+float3 legs2(float y) {
+  if (y < 16.0) {
+    if (y < 15.0) {
+      return float3(4530688.0, 4530762.0, 10.0);
+    } else {
+      return float3(336384.0, 4752017.0, 1.0);
+    }
+  } else {
+    if (y < 17.0) {
+      return float3(3280896.0, 9476360.0, 1.0);
+    } else {
+      return float3(2396160.0, 2396744.0, 1.0);
+    }
+  }
+}
+float3 nap(float y) {
+  if (y < 9.0) {
+    if (y < 4.0) {
+      return float3(0.0, 0.0, 0.0);
+    } else {
+      if (y < 6.0) {
+        if (y < 5.0) {
+          return float3(0.0, 0.0, 0.0);
+        } else {
+          return float3(262144.0, 262144.0, 0.0);
+        }
+      } else {
+        if (y < 7.0) {
+          return float3(2654208.0, 2654208.0, 0.0);
+        } else {
+          if (y < 8.0) {
+            return float3(4751360.0, 2691657.0, 0.0);
+          } else {
+            return float3(5574656.0, 5580442.0, 4681.0);
+          }
+        }
+      }
+    }
+  } else {
+    if (y < 13.0) {
+      if (y < 11.0) {
+        if (y < 10.0) {
+          return float3(4788224.0, 4793554.0, 304273.0);
+        } else {
+          return float3(4792832.0, 4793490.0, 337098.0);
+        }
+      } else {
+        if (y < 12.0) {
+          return float3(4760064.0, 2692241.0, 2700490.0);
+        } else {
+          return float3(2433536.0, 4498578.0, 2729610.0);
+        }
+      }
+    } else {
+      if (y < 15.0) {
+        if (y < 14.0) {
+          return float3(5677568.0, 11872610.0, 2700426.0);
+        } else {
+          return float3(4788224.0, 4801292.0, 2696337.0);
+        }
+      } else {
+        if (y < 16.0) {
+          return float3(2433536.0, 4498578.0, 2691658.0);
+        } else {
+          if (y < 17.0) {
+            return float3(4792832.0, 4756041.0, 337042.0);
+          } else {
+            return float3(2396160.0, 2396745.0, 37449.0);
+          }
+        }
+      }
+    }
+  }
+}
+
+// Coats: 0 grey tabby, 1 pink, 2 white, 3 smoke, 4 cream. Codes: 1 outline, 2 fur, 3 stripe, 4 light, 5 pink, 6 eye, 7 glint.
+float3 fur(float coat, float code) {
+  if (code > 6.5) return float3(1.0);
+  if (coat < 0.5) {
+    if (code < 1.5) return float3(0.290, 0.275, 0.325);
+    if (code < 2.5) return float3(0.663, 0.643, 0.698);
+    if (code < 3.5) return float3(0.502, 0.478, 0.545);
+    if (code < 4.5) return float3(0.914, 0.902, 0.933);
+    if (code < 5.5) return float3(1.000, 0.612, 0.761);
+    return float3(0.169, 0.157, 0.200);
+  }
+  if (coat < 1.5) {
+    if (code < 1.5) return float3(0.612, 0.290, 0.447);
+    if (code < 2.5) return float3(1.000, 0.702, 0.820);
+    if (code < 3.5) return float3(0.961, 0.537, 0.706);
+    if (code < 4.5) return float3(1.000, 0.906, 0.945);
+    if (code < 5.5) return float3(0.949, 0.420, 0.639);
+    return float3(0.290, 0.125, 0.220);
+  }
+  if (coat < 2.5) {
+    if (code < 1.5) return float3(0.541, 0.518, 0.580);
+    if (code < 2.5) return float3(0.984, 0.973, 0.988);
+    if (code < 3.5) return float3(0.867, 0.843, 0.890);
+    if (code < 4.5) return float3(1.000, 1.000, 1.000);
+    if (code < 5.5) return float3(1.000, 0.651, 0.788);
+    return float3(0.227, 0.208, 0.263);
+  }
+  if (coat < 3.5) {
+    if (code < 1.5) return float3(0.149, 0.137, 0.173);
+    if (code < 2.5) return float3(0.357, 0.337, 0.400);
+    if (code < 3.5) return float3(0.271, 0.251, 0.314);
+    if (code < 4.5) return float3(0.557, 0.533, 0.604);
+    if (code < 5.5) return float3(1.000, 0.553, 0.729);
+    return float3(1.000, 0.839, 0.420);
+  }
+  {
+    if (code < 1.5) return float3(0.604, 0.416, 0.357);
+    if (code < 2.5) return float3(1.000, 0.851, 0.749);
+    if (code < 3.5) return float3(0.961, 0.714, 0.592);
+    if (code < 4.5) return float3(1.000, 0.953, 0.918);
+    if (code < 5.5) return float3(1.000, 0.612, 0.710);
+    return float3(0.290, 0.184, 0.165);
+  }
+}
+
+// One pixel of a cat. pose: 0-2 walking, 3-4 sitting, 5 asleep. dip lowers the head a pixel; shut closes the eyes; sing opens the mouth.
+float4 cat(float2 q, float pose, float coat, float flip, float dip, float shut, float sing) {
+  if (q.x < 0.0 || q.x > 23.0 || q.y < 0.0 || q.y > 17.0) return float4(0.0);
+  float x = flip > 0.5 ? 23.0 - q.x : q.x;
+  float y = q.y;
+  if (pose > 2.5 && dip > 0.5 && y < (pose > 4.5 ? 15.0 : 12.0)) y -= 1.0;
+  if (y < 0.0) return float4(0.0);
+  float3 r = float3(0.0);
+  if (pose > 4.5) r = nap(y);
+  if (pose < 2.5) { if (y < 14.0) r = walkTop(y); else if (pose < 0.5) r = legs0(y); else if (pose < 1.5) r = legs1(y); else r = legs2(y); }
+  float v = x < 8.0 ? r.x : (x < 16.0 ? r.y : r.z);
+  float k = mod(x, 8.0);
+  if (k > 3.5) { v = floor(v * 0.000244140625); k -= 4.0; }
+  if (k > 1.5) { v = floor(v * 0.015625); k -= 2.0; }
+  if (k > 0.5) v = floor(v * 0.125);
+  float code = v - 8.0 * floor(v * 0.125);
+  if (shut > 0.5 && code > 5.5) code = abs(y - (pose < 2.5 ? 6.0 : 8.0)) < 0.5 ? 1.0 : 2.0;
+  if (sing > 0.5 && pose > 2.5 && pose < 4.5 && abs(x - 10.0) < 1.5 && y > 9.5 && y < 12.5)
+    code = y < 11.5 ? (y > 10.5 && abs(x - 10.0) < 0.5 ? 5.0 : 1.0) : (abs(x - 10.0) < 0.5 ? 1.0 : code);
+  if (code < 0.5) return float4(0.0);
+  return float4(fur(coat, code), 1.0);
+}
+
+float hash(float2 p) { return fract(sin(dot(mod(p, 289.0), float2(12.9898, 78.233))) * 4375.5453); }
+
+float stride(float t) { float k = mod(floor(t * 7.0), 4.0); return k > 2.5 ? 1.0 : k; }
+
+float zed(float2 q) {
+  if (q.x < 0.0 || q.x > 2.0 || q.y < 0.0 || q.y > 2.0) return 0.0;
+  return abs(q.y - 1.0) > 0.5 || abs(q.x - 1.0) < 0.5 ? 1.0 : 0.0;
+}
+
+float fish(float2 q) {
+  if (q.x < 0.0 || q.x > 10.0 || q.y < 0.0 || q.y > 4.0) return 0.0;
+  float up = abs(q.y - 2.0);
+  if (q.x < 3.0) return up <= 2.0 - q.x ? 1.0 : 0.0;
+  if (q.x == 8.0 && q.y == 1.0) return 2.0;
+  return up <= min(2.0, min(q.x - 2.0, 11.0 - q.x)) ? 1.0 : 0.0;
+}
+
+half4 main(float2 p) {
+  float px = max(1.0, floor(resolution.y / 19.0));
+  float w = floor(resolution.x / px);
+  float2 c = float2(floor(p.x / px), 17.0 - floor((resolution.y - p.y) / px));
+  float x = floor(clamp(progress * w - 12.0, 0.0, w - 24.0));
+  float on = step(0.5, playing);
+  float4 k = cat(c - float2(x, 0.0), on > 0.5 ? stride(time) : 5.0, 0.0, 0.0, 0.0, step(0.96, fract(time * 0.27)), 0.0);
+  if (k.a < 0.5) {
+    float f = fish(c - float2(w - 12.0, 12.0 - step(0.5, fract(time * 0.8))));
+    if (f > 0.5) k = f > 1.5 ? float4(0.23, 0.12, 0.20, 1.0) : float4(1.0, 0.61, 0.76, 1.0);
+    if (on < 0.5 && zed(c - float2(x + 20.0, 1.0)) > 0.5) k = float4(1.0, 0.61, 0.76, 1.0);
+  }
+  return half4(half3(k.rgb), 1.0) * half(k.a);
+}
