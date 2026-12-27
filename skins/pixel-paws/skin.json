@@ -6,6 +6,11 @@
  "version": "1.0",
  "description": "Grey, pink and white pixel cats live in your player: they pace along the cover, walk the seek bar to a fish, sing the lyrics in a choir and fall asleep when you pause. Swipe the player for the choir. Three moods, two players.",
  "preview": "preview.png",
+ "screenshots": [
+  "shots/blossom.png",
+  "shots/choir.png",
+  "shots/landscape.png"
+ ],
  "theme": {
   "font": "fonts/Nunito-Bold.ttf",
   "corners": "default",
@@ -575,100 +580,73 @@
                }
               ],
               "width": 1,
-              "minHeight": 100,
-              "maxHeight": 100
+              "minHeight": 66,
+              "maxHeight": 66
              },
              {
-              "type": "column",
-              "children": [
-               {
-                "type": "spacer",
-                "weight": 0.9
-               },
-               {
-                "type": "progress",
-                "style": "line",
-                "seek": true,
-                "thickness": 8,
-                "track": "#4DA08FA6",
-                "width": 1
-               },
-               {
-                "type": "spacer",
-                "weight": 1.7
-               }
-              ],
-              "width": 1,
-              "minHeight": 100,
-              "maxHeight": 100
-             },
-             {
-              "type": "column",
-              "children": [
-               {
-                "type": "spacer",
-                "weight": 1
-               },
-               {
-                "type": "row",
-                "children": [
-                 {
-                  "type": "text",
-                  "text": "{time}",
-                  "textSize": 14,
-                  "font": "fonts/Nunito-Bold.ttf",
-                  "align": "start",
-                  "weight": 1
-                 },
-                 {
-                  "type": "stack",
-                  "children": [
-                   {
-                    "type": "stack",
-                    "children": [
-                     {
-                      "type": "text",
-                      "text": "{quality}",
-                      "textSize": 12,
-                      "font": "fonts/Nunito-Bold.ttf"
-                     }
-                    ],
-                    "padding": 7,
-                    "color": "#24A08FA6",
-                    "corner": 16
-                   }
-                  ],
-                  "minHeight": 48,
-                  "action": "quality",
-                  "when": "quality"
-                 },
-                 {
-                  "type": "row",
-                  "children": [
-                   {
-                    "type": "text",
-                    "text": "{duration}",
-                    "textSize": 14,
-                    "font": "fonts/Nunito-Bold.ttf"
-                   }
-                  ],
-                  "arrange": "end",
-                  "weight": 1
-                 }
-                ],
-                "width": 1,
-                "align": "center",
-                "gap": 6
-               }
-              ],
-              "width": 1,
-              "minHeight": 100,
-              "maxHeight": 100
+              "type": "progress",
+              "style": "line",
+              "seek": true,
+              "thickness": 8,
+              "track": "#4DA08FA6",
+              "width": 1
              }
             ],
             "width": 1,
-            "minHeight": 100,
-            "maxHeight": 100
+            "minHeight": 66,
+            "maxHeight": 66,
+            "align": "end"
+           },
+           {
+            "type": "row",
+            "children": [
+             {
+              "type": "text",
+              "text": "{time}",
+              "textSize": 14,
+              "font": "fonts/Nunito-Bold.ttf",
+              "align": "start",
+              "weight": 1
+             },
+             {
+              "type": "stack",
+              "children": [
+               {
+                "type": "stack",
+                "children": [
+                 {
+                  "type": "text",
+                  "text": "{quality}",
+                  "textSize": 12,
+                  "font": "fonts/Nunito-Bold.ttf"
+                 }
+                ],
+                "padding": 7,
+                "color": "#24A08FA6",
+                "corner": 16
+               }
+              ],
+              "minHeight": 48,
+              "action": "quality",
+              "when": "quality"
+             },
+             {
+              "type": "row",
+              "children": [
+               {
+                "type": "text",
+                "text": "{duration}",
+                "textSize": 14,
+                "font": "fonts/Nunito-Bold.ttf"
+               }
+              ],
+              "arrange": "end",
+              "weight": 1
+             }
+            ],
+            "width": 1,
+            "align": "center",
+            "gap": 6
            },
            {
             "type": "row",
@@ -1535,100 +1513,73 @@
                 }
                ],
                "width": 1,
-               "minHeight": 100,
-               "maxHeight": 100
+               "minHeight": 66,
+               "maxHeight": 66
               },
               {
-               "type": "column",
-               "children": [
-                {
-                 "type": "spacer",
-                 "weight": 0.9
-                },
-                {
-                 "type": "progress",
-                 "style": "line",
-                 "seek": true,
-                 "thickness": 8,
-                 "track": "#4DA08FA6",
-                 "width": 1
-                },
-                {
-                 "type": "spacer",
-                 "weight": 1.7
-                }
-               ],
-               "width": 1,
-               "minHeight": 100,
-               "maxHeight": 100
-              },
-              {
-               "type": "column",
-               "children": [
-                {
-                 "type": "spacer",
-                 "weight": 1
-                },
-                {
-                 "type": "row",
-                 "children": [
-                  {
-                   "type": "text",
-                   "text": "{time}",
-                   "textSize": 14,
-                   "font": "fonts/Nunito-Bold.ttf",
-                   "align": "start",
-                   "weight": 1
-                  },
-                  {
-                   "type": "stack",
-                   "children": [
-                    {
-                     "type": "stack",
-                     "children": [
-                      {
-                       "type": "text",
-                       "text": "{quality}",
-                       "textSize": 12,
-                       "font": "fonts/Nunito-Bold.ttf"
-                      }
-                     ],
-                     "padding": 7,
-                     "color": "#24A08FA6",
-                     "corner": 16
-                    }
-                   ],
-                   "minHeight": 48,
-                   "action": "quality",
-                   "when": "quality"
-                  },
-                  {
-                   "type": "row",
-                   "children": [
-                    {
-                     "type": "text",
-                     "text": "{duration}",
-                     "textSize": 14,
-                     "font": "fonts/Nunito-Bold.ttf"
-                    }
-                   ],
-                   "arrange": "end",
-                   "weight": 1
-                  }
-                 ],
-                 "width": 1,
-                 "align": "center",
-                 "gap": 6
-                }
-               ],
-               "width": 1,
-               "minHeight": 100,
-               "maxHeight": 100
+               "type": "progress",
+               "style": "line",
+               "seek": true,
+               "thickness": 8,
+               "track": "#4DA08FA6",
+               "width": 1
               }
              ],
              "width": 1,
-             "minHeight": 100,
-             "maxHeight": 100
+             "minHeight": 66,
+             "maxHeight": 66,
+             "align": "end"
+            },
+            {
+             "type": "row",
+             "children": [
+              {
+               "type": "text",
+               "text": "{time}",
+               "textSize": 14,
+               "font": "fonts/Nunito-Bold.ttf",
+               "align": "start",
+               "weight": 1
+              },
+              {
+               "type": "stack",
+               "children": [
+                {
+                 "type": "stack",
+                 "children": [
+                  {
+                   "type": "text",
+                   "text": "{quality}",
+                   "textSize": 12,
+                   "font": "fonts/Nunito-Bold.ttf"
+                  }
+                 ],
+                 "padding": 7,
+                 "color": "#24A08FA6",
+                 "corner": 16
+                }
+               ],
+               "minHeight": 48,
+               "action": "quality",
+               "when": "quality"
+              },
+              {
+               "type": "row",
+               "children": [
+                {
+                 "type": "text",
+                 "text": "{duration}",
+                 "textSize": 14,
+                 "font": "fonts/Nunito-Bold.ttf"
+                }
+               ],
+               "arrange": "end",
+               "weight": 1
+              }
+             ],
+             "width": 1,
+             "align": "center",
+             "gap": 6
             },
             {
              "type": "row",
@@ -2344,100 +2295,73 @@
                    }
                   ],
                   "width": 1,
-                  "minHeight": 100,
-                  "maxHeight": 100
+                  "minHeight": 66,
+                  "maxHeight": 66
                  },
                  {
-                  "type": "column",
-                  "children": [
-                   {
-                    "type": "spacer",
-                    "weight": 0.9
-                   },
-                   {
-                    "type": "progress",
-                    "style": "line",
-                    "seek": true,
-                    "thickness": 8,
-                    "track": "#4DA08FA6",
-                    "width": 1
-                   },
-                   {
-                    "type": "spacer",
-                    "weight": 1.7
-                   }
-                  ],
-                  "width": 1,
-                  "minHeight": 100,
-                  "maxHeight": 100
-                 },
-                 {
-                  "type": "column",
-                  "children": [
-                   {
-                    "type": "spacer",
-                    "weight": 1
-                   },
-                   {
-                    "type": "row",
-                    "children": [
-                     {
-                      "type": "text",
-                      "text": "{time}",
-                      "textSize": 14,
-                      "font": "fonts/Nunito-Bold.ttf",
-                      "align": "start",
-                      "weight": 1
-                     },
-                     {
-                      "type": "stack",
-                      "children": [
-                       {
-                        "type": "stack",
-                        "children": [
-                         {
-                          "type": "text",
-                          "text": "{quality}",
-                          "textSize": 12,
-                          "font": "fonts/Nunito-Bold.ttf"
-                         }
-                        ],
-                        "padding": 7,
-                        "color": "#24A08FA6",
-                        "corner": 16
-                       }
-                      ],
-                      "minHeight": 48,
-                      "action": "quality",
-                      "when": "quality"
-                     },
-                     {
-                      "type": "row",
-                      "children": [
-                       {
-                        "type": "text",
-                        "text": "{duration}",
-                        "textSize": 14,
-                        "font": "fonts/Nunito-Bold.ttf"
-                       }
-                      ],
-                      "arrange": "end",
-                      "weight": 1
-                     }
-                    ],
-                    "width": 1,
-                    "align": "center",
-                    "gap": 6
-                   }
-                  ],
-                  "width": 1,
-                  "minHeight": 100,
-                  "maxHeight": 100
+                  "type": "progress",
+                  "style": "line",
+                  "seek": true,
+                  "thickness": 8,
+                  "track": "#4DA08FA6",
+                  "width": 1
                  }
                 ],
                 "width": 1,
-                "minHeight": 100,
-                "maxHeight": 100
+                "minHeight": 66,
+                "maxHeight": 66,
+                "align": "end"
+               },
+               {
+                "type": "row",
+                "children": [
+                 {
+                  "type": "text",
+                  "text": "{time}",
+                  "textSize": 14,
+                  "font": "fonts/Nunito-Bold.ttf",
+                  "align": "start",
+                  "weight": 1
+                 },
+                 {
+                  "type": "stack",
+                  "children": [
+                   {
+                    "type": "stack",
+                    "children": [
+                     {
+                      "type": "text",
+                      "text": "{quality}",
+                      "textSize": 12,
+                      "font": "fonts/Nunito-Bold.ttf"
+                     }
+                    ],
+                    "padding": 7,
+                    "color": "#24A08FA6",
+                    "corner": 16
+                   }
+                  ],
+                  "minHeight": 48,
+                  "action": "quality",
+                  "when": "quality"
+                 },
+                 {
+                  "type": "row",
+                  "children": [
+                   {
+                    "type": "text",
+                    "text": "{duration}",
+                    "textSize": 14,
+                    "font": "fonts/Nunito-Bold.ttf"
+                   }
+                  ],
+                  "arrange": "end",
+                  "weight": 1
+                 }
+                ],
+                "width": 1,
+                "align": "center",
+                "gap": 6
                },
                {
                 "type": "row",
@@ -2941,100 +2865,73 @@
                }
               ],
               "width": 1,
-              "minHeight": 100,
-              "maxHeight": 100
+              "minHeight": 66,
+              "maxHeight": 66
              },
              {
-              "type": "column",
-              "children": [
-               {
-                "type": "spacer",
-                "weight": 0.9
-               },
-               {
-                "type": "progress",
-                "style": "line",
-                "seek": true,
-                "thickness": 8,
-                "track": "#4DA08FA6",
-                "width": 1
-               },
-               {
-                "type": "spacer",
-                "weight": 1.7
-               }
-              ],
-              "width": 1,
-              "minHeight": 100,
-              "maxHeight": 100
-             },
-             {
-              "type": "column",
-              "children": [
-               {
-                "type": "spacer",
-                "weight": 1
-               },
-               {
-                "type": "row",
-                "children": [
-                 {
-                  "type": "text",
-                  "text": "{time}",
-                  "textSize": 14,
-                  "font": "fonts/Nunito-Bold.ttf",
-                  "align": "start",
-                  "weight": 1
-                 },
-                 {
-                  "type": "stack",
-                  "children": [
-                   {
-                    "type": "stack",
-                    "children": [
-                     {
-                      "type": "text",
-                      "text": "{quality}",
-                      "textSize": 12,
-                      "font": "fonts/Nunito-Bold.ttf"
-                     }
-                    ],
-                    "padding": 7,
-                    "color": "#24A08FA6",
-                    "corner": 16
-                   }
-                  ],
-                  "minHeight": 48,
-                  "action": "quality",
-                  "when": "quality"
-                 },
-                 {
-                  "type": "row",
-                  "children": [
-                   {
-                    "type": "text",
-                    "text": "{duration}",
-                    "textSize": 14,
-                    "font": "fonts/Nunito-Bold.ttf"
-                   }
-                  ],
-                  "arrange": "end",
-                  "weight": 1
-                 }
-                ],
-                "width": 1,
-                "align": "center",
-                "gap": 6
-               }
-              ],
-              "width": 1,
-              "minHeight": 100,
-              "maxHeight": 100
+              "type": "progress",
+              "style": "line",
+              "seek": true,
+              "thickness": 8,
+              "track": "#4DA08FA6",
+              "width": 1
              }
             ],
             "width": 1,
-            "minHeight": 100,
-            "maxHeight": 100
+            "minHeight": 66,
+            "maxHeight": 66,
+            "align": "end"
+           },
+           {
+            "type": "row",
+            "children": [
+             {
+              "type": "text",
+              "text": "{time}",
+              "textSize": 14,
+              "font": "fonts/Nunito-Bold.ttf",
+              "align": "start",
+              "weight": 1
+             },
+             {
+              "type": "stack",
+              "children": [
+               {
+                "type": "stack",
+                "children": [
+                 {
+                  "type": "text",
+                  "text": "{quality}",
+                  "textSize": 12,
+                  "font": "fonts/Nunito-Bold.ttf"
+                 }
+                ],
+                "padding": 7,
+                "color": "#24A08FA6",
+                "corner": 16
+               }
+              ],
+              "minHeight": 48,
+              "action": "quality",
+              "when": "quality"
+             },
+             {
+              "type": "row",
+              "children": [
+               {
+                "type": "text",
+                "text": "{duration}",
+                "textSize": 14,
+                "font": "fonts/Nunito-Bold.ttf"
+               }
+              ],
+              "arrange": "end",
+              "weight": 1
+             }
+            ],
+            "width": 1,
+            "align": "center",
+            "gap": 6
            },
            {
             "type": "row",
@@ -3901,100 +3798,73 @@
                 }
                ],
                "width": 1,
-               "minHeight": 100,
-               "maxHeight": 100
+               "minHeight": 66,
+               "maxHeight": 66
               },
               {
-               "type": "column",
-               "children": [
-                {
-                 "type": "spacer",
-                 "weight": 0.9
-                },
-                {
-                 "type": "progress",
-                 "style": "line",
-                 "seek": true,
-                 "thickness": 8,
-                 "track": "#4DA08FA6",
-                 "width": 1
-                },
-                {
-                 "type": "spacer",
-                 "weight": 1.7
-                }
-               ],
-               "width": 1,
-               "minHeight": 100,
-               "maxHeight": 100
-              },
-              {
-               "type": "column",
-               "children": [
-                {
-                 "type": "spacer",
-                 "weight": 1
-                },
-                {
-                 "type": "row",
-                 "children": [
-                  {
-                   "type": "text",
-                   "text": "{time}",
-                   "textSize": 14,
-                   "font": "fonts/Nunito-Bold.ttf",
-                   "align": "start",
-                   "weight": 1
-                  },
-                  {
-                   "type": "stack",
-                   "children": [
-                    {
-                     "type": "stack",
-                     "children": [
-                      {
-                       "type": "text",
-                       "text": "{quality}",
-                       "textSize": 12,
-                       "font": "fonts/Nunito-Bold.ttf"
-                      }
-                     ],
-                     "padding": 7,
-                     "color": "#24A08FA6",
-                     "corner": 16
-                    }
-                   ],
-                   "minHeight": 48,
-                   "action": "quality",
-                   "when": "quality"
-                  },
-                  {
-                   "type": "row",
-                   "children": [
-                    {
-                     "type": "text",
-                     "text": "{duration}",
-                     "textSize": 14,
-                     "font": "fonts/Nunito-Bold.ttf"
-                    }
-                   ],
-                   "arrange": "end",
-                   "weight": 1
-                  }
-                 ],
-                 "width": 1,
-                 "align": "center",
-                 "gap": 6
-                }
-               ],
-               "width": 1,
-               "minHeight": 100,
-               "maxHeight": 100
+               "type": "progress",
+               "style": "line",
+               "seek": true,
+               "thickness": 8,
+               "track": "#4DA08FA6",
+               "width": 1
               }
              ],
              "width": 1,
-             "minHeight": 100,
-             "maxHeight": 100
+             "minHeight": 66,
+             "maxHeight": 66,
+             "align": "end"
+            },
+            {
+             "type": "row",
+             "children": [
+              {
+               "type": "text",
+               "text": "{time}",
+               "textSize": 14,
+               "font": "fonts/Nunito-Bold.ttf",
+               "align": "start",
+               "weight": 1
+              },
+              {
+               "type": "stack",
+               "children": [
+                {
+                 "type": "stack",
+                 "children": [
+                  {
+                   "type": "text",
+                   "text": "{quality}",
+                   "textSize": 12,
+                   "font": "fonts/Nunito-Bold.ttf"
+                  }
+                 ],
+                 "padding": 7,
+                 "color": "#24A08FA6",
+                 "corner": 16
+                }
+               ],
+               "minHeight": 48,
+               "action": "quality",
+               "when": "quality"
+              },
+              {
+               "type": "row",
+               "children": [
+                {
+                 "type": "text",
+                 "text": "{duration}",
+                 "textSize": 14,
+                 "font": "fonts/Nunito-Bold.ttf"
+                }
+               ],
+               "arrange": "end",
+               "weight": 1
+              }
+             ],
+             "width": 1,
+             "align": "center",
+             "gap": 6
             },
             {
              "type": "row",
@@ -4710,100 +4580,73 @@
                    }
                   ],
                   "width": 1,
-                  "minHeight": 100,
-                  "maxHeight": 100
+                  "minHeight": 66,
+                  "maxHeight": 66
                  },
                  {
-                  "type": "column",
-                  "children": [
-                   {
-                    "type": "spacer",
-                    "weight": 0.9
-                   },
-                   {
-                    "type": "progress",
-                    "style": "line",
-                    "seek": true,
-                    "thickness": 8,
-                    "track": "#4DA08FA6",
-                    "width": 1
-                   },
-                   {
-                    "type": "spacer",
-                    "weight": 1.7
-                   }
-                  ],
-                  "width": 1,
-                  "minHeight": 100,
-                  "maxHeight": 100
-                 },
-                 {
-                  "type": "column",
-                  "children": [
-                   {
-                    "type": "spacer",
-                    "weight": 1
-                   },
-                   {
-                    "type": "row",
-                    "children": [
-                     {
-                      "type": "text",
-                      "text": "{time}",
-                      "textSize": 14,
-                      "font": "fonts/Nunito-Bold.ttf",
-                      "align": "start",
-                      "weight": 1
-                     },
-                     {
-                      "type": "stack",
-                      "children": [
-                       {
-                        "type": "stack",
-                        "children": [
-                         {
-                          "type": "text",
-                          "text": "{quality}",
-                          "textSize": 12,
-                          "font": "fonts/Nunito-Bold.ttf"
-                         }
-                        ],
-                        "padding": 7,
-                        "color": "#24A08FA6",
-                        "corner": 16
-                       }
-                      ],
-                      "minHeight": 48,
-                      "action": "quality",
-                      "when": "quality"
-                     },
-                     {
-                      "type": "row",
-                      "children": [
-                       {
-                        "type": "text",
-                        "text": "{duration}",
-                        "textSize": 14,
-                        "font": "fonts/Nunito-Bold.ttf"
-                       }
-                      ],
-                      "arrange": "end",
-                      "weight": 1
-                     }
-                    ],
-                    "width": 1,
-                    "align": "center",
-                    "gap": 6
-                   }
-                  ],
-                  "width": 1,
-                  "minHeight": 100,
-                  "maxHeight": 100
+                  "type": "progress",
+                  "style": "line",
+                  "seek": true,
+                  "thickness": 8,
+                  "track": "#4DA08FA6",
+                  "width": 1
                  }
                 ],
                 "width": 1,
-                "minHeight": 100,
-                "maxHeight": 100
+                "minHeight": 66,
+                "maxHeight": 66,
+                "align": "end"
+               },
+               {
+                "type": "row",
+                "children": [
+                 {
+                  "type": "text",
+                  "text": "{time}",
+                  "textSize": 14,
+                  "font": "fonts/Nunito-Bold.ttf",
+                  "align": "start",
+                  "weight": 1
+                 },
+                 {
+                  "type": "stack",
+                  "children": [
+                   {
+                    "type": "stack",
+                    "children": [
+                     {
+                      "type": "text",
+                      "text": "{quality}",
+                      "textSize": 12,
+                      "font": "fonts/Nunito-Bold.ttf"
+                     }
+                    ],
+                    "padding": 7,
+                    "color": "#24A08FA6",
+                    "corner": 16
+                   }
+                  ],
+                  "minHeight": 48,
+                  "action": "quality",
+                  "when": "quality"
+                 },
+                 {
+                  "type": "row",
+                  "children": [
+                   {
+                    "type": "text",
+                    "text": "{duration}",
+                    "textSize": 14,
+                    "font": "fonts/Nunito-Bold.ttf"
+                   }
+                  ],
+                  "arrange": "end",
+                  "weight": 1
+                 }
+                ],
+                "width": 1,
+                "align": "center",
+                "gap": 6
                },
                {
                 "type": "row",
@@ -5612,100 +5455,73 @@
           }
          ],
          "width": 1,
-         "minHeight": 100,
-         "maxHeight": 100
+         "minHeight": 66,
+         "maxHeight": 66
         },
         {
-         "type": "column",
-         "children": [
-          {
-           "type": "spacer",
-           "weight": 0.9
-          },
-          {
-           "type": "progress",
-           "style": "line",
-           "seek": true,
-           "thickness": 8,
-           "track": "#4DA08FA6",
-           "width": 1
-          },
-          {
-           "type": "spacer",
-           "weight": 1.7
-          }
-         ],
-         "width": 1,
-         "minHeight": 100,
-         "maxHeight": 100
-        },
-        {
-         "type": "column",
-         "children": [
-          {
-           "type": "spacer",
-           "weight": 1
-          },
-          {
-           "type": "row",
-           "children": [
-            {
-             "type": "text",
-             "text": "{time}",
-             "textSize": 14,
-             "font": "fonts/Nunito-Bold.ttf",
-             "align": "start",
-             "weight": 1
-            },
-            {
-             "type": "stack",
-             "children": [
-              {
-               "type": "stack",
-               "children": [
-                {
-                 "type": "text",
-                 "text": "{quality}",
-                 "textSize": 12,
-                 "font": "fonts/Nunito-Bold.ttf"
-                }
-               ],
-               "padding": 7,
-               "color": "#24A08FA6",
-               "corner": 16
-              }
-             ],
-             "minHeight": 48,
-             "action": "quality",
-             "when": "quality"
-            },
-            {
-             "type": "row",
-             "children": [
-              {
-               "type": "text",
-               "text": "{duration}",
-               "textSize": 14,
-               "font": "fonts/Nunito-Bold.ttf"
-              }
-             ],
-             "arrange": "end",
-             "weight": 1
-            }
-           ],
-           "width": 1,
-           "align": "center",
-           "gap": 6
-          }
-         ],
-         "width": 1,
-         "minHeight": 100,
-         "maxHeight": 100
+         "type": "progress",
+         "style": "line",
+         "seek": true,
+         "thickness": 8,
+         "track": "#4DA08FA6",
+         "width": 1
         }
        ],
        "width": 1,
-       "minHeight": 100,
-       "maxHeight": 100
+       "minHeight": 66,
+       "maxHeight": 66,
+       "align": "end"
+      },
+      {
+       "type": "row",
+       "children": [
+        {
+         "type": "text",
+         "text": "{time}",
+         "textSize": 14,
+         "font": "fonts/Nunito-Bold.ttf",
+         "align": "start",
+         "weight": 1
+        },
+        {
+         "type": "stack",
+         "children": [
+          {
+           "type": "stack",
+           "children": [
+            {
+             "type": "text",
+             "text": "{quality}",
+             "textSize": 12,
+             "font": "fonts/Nunito-Bold.ttf"
+            }
+           ],
+           "padding": 7,
+           "color": "#24A08FA6",
+           "corner": 16
+          }
+         ],
+         "minHeight": 48,
+         "action": "quality",
+         "when": "quality"
+        },
+        {
+         "type": "row",
+         "children": [
+          {
+           "type": "text",
+           "text": "{duration}",
+           "textSize": 14,
+           "font": "fonts/Nunito-Bold.ttf"
+          }
+         ],
+         "arrange": "end",
+         "weight": 1
+        }
+       ],
+       "width": 1,
+       "align": "center",
+       "gap": 6
       },
       {
        "type": "row",
@@ -6383,100 +6199,73 @@
              }
             ],
             "width": 1,
-            "minHeight": 100,
-            "maxHeight": 100
+            "minHeight": 66,
+            "maxHeight": 66
            },
            {
-            "type": "column",
-            "children": [
-             {
-              "type": "spacer",
-              "weight": 0.9
-             },
-             {
-              "type": "progress",
-              "style": "line",
-              "seek": true,
-              "thickness": 8,
-              "track": "#4DA08FA6",
-              "width": 1
-             },
-             {
-              "type": "spacer",
-              "weight": 1.7
-             }
-            ],
-            "width": 1,
-            "minHeight": 100,
-            "maxHeight": 100
-           },
-           {
-            "type": "column",
-            "children": [
-             {
-              "type": "spacer",
-              "weight": 1
-             },
-             {
-              "type": "row",
-              "children": [
-               {
-                "type": "text",
-                "text": "{time}",
-                "textSize": 14,
-                "font": "fonts/Nunito-Bold.ttf",
-                "align": "start",
-                "weight": 1
-               },
-               {
-                "type": "stack",
-                "children": [
-                 {
-                  "type": "stack",
-                  "children": [
-                   {
-                    "type": "text",
-                    "text": "{quality}",
-                    "textSize": 12,
-                    "font": "fonts/Nunito-Bold.ttf"
-                   }
-                  ],
-                  "padding": 7,
-                  "color": "#24A08FA6",
-                  "corner": 16
-                 }
-                ],
-                "minHeight": 48,
-                "action": "quality",
-                "when": "quality"
-               },
-               {
-                "type": "row",
-                "children": [
-                 {
-                  "type": "text",
-                  "text": "{duration}",
-                  "textSize": 14,
-                  "font": "fonts/Nunito-Bold.ttf"
-                 }
-                ],
-                "arrange": "end",
-                "weight": 1
-               }
-              ],
-              "width": 1,
-              "align": "center",
-              "gap": 6
-             }
-            ],
-            "width": 1,
-            "minHeight": 100,
-            "maxHeight": 100
+            "type": "progress",
+            "style": "line",
+            "seek": true,
+            "thickness": 8,
+            "track": "#4DA08FA6",
+            "width": 1
            }
           ],
           "width": 1,
-          "minHeight": 100,
-          "maxHeight": 100
+          "minHeight": 66,
+          "maxHeight": 66,
+          "align": "end"
+         },
+         {
+          "type": "row",
+          "children": [
+           {
+            "type": "text",
+            "text": "{time}",
+            "textSize": 14,
+            "font": "fonts/Nunito-Bold.ttf",
+            "align": "start",
+            "weight": 1
+           },
+           {
+            "type": "stack",
+            "children": [
+             {
+              "type": "stack",
+              "children": [
+               {
+                "type": "text",
+                "text": "{quality}",
+                "textSize": 12,
+                "font": "fonts/Nunito-Bold.ttf"
+               }
+              ],
+              "padding": 7,
+              "color": "#24A08FA6",
+              "corner": 16
+             }
+            ],
+            "minHeight": 48,
+            "action": "quality",
+            "when": "quality"
+           },
+           {
+            "type": "row",
+            "children": [
+             {
+              "type": "text",
+              "text": "{duration}",
+              "textSize": 14,
+              "font": "fonts/Nunito-Bold.ttf"
+             }
+            ],
+            "arrange": "end",
+            "weight": 1
+           }
+          ],
+          "width": 1,
+          "align": "center",
+          "gap": 6
          },
          {
           "type": "row",
@@ -7064,100 +6853,73 @@
            }
           ],
           "width": 1,
-          "minHeight": 100,
-          "maxHeight": 100
+          "minHeight": 66,
+          "maxHeight": 66
          },
          {
-          "type": "column",
-          "children": [
-           {
-            "type": "spacer",
-            "weight": 0.9
-           },
-           {
-            "type": "progress",
-            "style": "line",
-            "seek": true,
-            "thickness": 8,
-            "track": "#4DA08FA6",
-            "width": 1
-           },
-           {
-            "type": "spacer",
-            "weight": 1.7
-           }
-          ],
-          "width": 1,
-          "minHeight": 100,
-          "maxHeight": 100
-         },
-         {
-          "type": "column",
-          "children": [
-           {
-            "type": "spacer",
-            "weight": 1
-           },
-           {
-            "type": "row",
-            "children": [
-             {
-              "type": "text",
-              "text": "{time}",
-              "textSize": 14,
-              "font": "fonts/Nunito-Bold.ttf",
-              "align": "start",
-              "weight": 1
-             },
-             {
-              "type": "stack",
-              "children": [
-               {
-                "type": "stack",
-                "children": [
-                 {
-                  "type": "text",
-                  "text": "{quality}",
-                  "textSize": 12,
-                  "font": "fonts/Nunito-Bold.ttf"
-                 }
-                ],
-                "padding": 7,
-                "color": "#24A08FA6",
-                "corner": 16
-               }
-              ],
-              "minHeight": 48,
-              "action": "quality",
-              "when": "quality"
-             },
-             {
-              "type": "row",
-              "children": [
-               {
-                "type": "text",
-                "text": "{duration}",
-                "textSize": 14,
-                "font": "fonts/Nunito-Bold.ttf"
-               }
-              ],
-              "arrange": "end",
-              "weight": 1
-             }
-            ],
-            "width": 1,
-            "align": "center",
-            "gap": 6
-           }
-          ],
-          "width": 1,
-          "minHeight": 100,
-          "maxHeight": 100
+          "type": "progress",
+          "style": "line",
+          "seek": true,
+          "thickness": 8,
+          "track": "#4DA08FA6",
+          "width": 1
          }
         ],
         "width": 1,
-        "minHeight": 100,
-        "maxHeight": 100
+        "minHeight": 66,
+        "maxHeight": 66,
+        "align": "end"
+       },
+       {
+        "type": "row",
+        "children": [
+         {
+          "type": "text",
+          "text": "{time}",
+          "textSize": 14,
+          "font": "fonts/Nunito-Bold.ttf",
+          "align": "start",
+          "weight": 1
+         },
+         {
+          "type": "stack",
+          "children": [
+           {
+            "type": "stack",
+            "children": [
+             {
+              "type": "text",
+              "text": "{quality}",
+              "textSize": 12,
+              "font": "fonts/Nunito-Bold.ttf"
+             }
+            ],
+            "padding": 7,
+            "color": "#24A08FA6",
+            "corner": 16
+           }
+          ],
+          "minHeight": 48,
+          "action": "quality",
+          "when": "quality"
+         },
+         {
+          "type": "row",
+          "children": [
+           {
+            "type": "text",
+            "text": "{duration}",
+            "textSize": 14,
+            "font": "fonts/Nunito-Bold.ttf"
+           }
+          ],
+          "arrange": "end",
+          "weight": 1
+         }
+        ],
+        "width": 1,
+        "align": "center",
+        "gap": 6
        },
        {
         "type": "row",
@@ -7873,100 +7635,73 @@
               }
              ],
              "width": 1,
-             "minHeight": 100,
-             "maxHeight": 100
+             "minHeight": 66,
+             "maxHeight": 66
             },
             {
-             "type": "column",
-             "children": [
-              {
-               "type": "spacer",
-               "weight": 0.9
-              },
-              {
-               "type": "progress",
-               "style": "line",
-               "seek": true,
-               "thickness": 8,
-               "track": "#4DA08FA6",
-               "width": 1
-              },
-              {
-               "type": "spacer",
-               "weight": 1.7
-              }
-             ],
-             "width": 1,
-             "minHeight": 100,
-             "maxHeight": 100
-            },
-            {
-             "type": "column",
-             "children": [
-              {
-               "type": "spacer",
-               "weight": 1
-              },
-              {
-               "type": "row",
-               "children": [
-                {
-                 "type": "text",
-                 "text": "{time}",
-                 "textSize": 14,
-                 "font": "fonts/Nunito-Bold.ttf",
-                 "align": "start",
-                 "weight": 1
-                },
-                {
-                 "type": "stack",
-                 "children": [
-                  {
-                   "type": "stack",
-                   "children": [
-                    {
-                     "type": "text",
-                     "text": "{quality}",
-                     "textSize": 12,
-                     "font": "fonts/Nunito-Bold.ttf"
-                    }
-                   ],
-                   "padding": 7,
-                   "color": "#24A08FA6",
-                   "corner": 16
-                  }
-                 ],
-                 "minHeight": 48,
-                 "action": "quality",
-                 "when": "quality"
-                },
-                {
-                 "type": "row",
-                 "children": [
-                  {
-                   "type": "text",
-                   "text": "{duration}",
-                   "textSize": 14,
-                   "font": "fonts/Nunito-Bold.ttf"
-                  }
-                 ],
-                 "arrange": "end",
-                 "weight": 1
-                }
-               ],
-               "width": 1,
-               "align": "center",
-               "gap": 6
-              }
-             ],
-             "width": 1,
-             "minHeight": 100,
-             "maxHeight": 100
+             "type": "progress",
+             "style": "line",
+             "seek": true,
+             "thickness": 8,
+             "track": "#4DA08FA6",
+             "width": 1
             }
            ],
            "width": 1,
-           "minHeight": 100,
-           "maxHeight": 100
+           "minHeight": 66,
+           "maxHeight": 66,
+           "align": "end"
+          },
+          {
+           "type": "row",
+           "children": [
+            {
+             "type": "text",
+             "text": "{time}",
+             "textSize": 14,
+             "font": "fonts/Nunito-Bold.ttf",
+             "align": "start",
+             "weight": 1
+            },
+            {
+             "type": "stack",
+             "children": [
+              {
+               "type": "stack",
+               "children": [
+                {
+                 "type": "text",
+                 "text": "{quality}",
+                 "textSize": 12,
+                 "font": "fonts/Nunito-Bold.ttf"
+                }
+               ],
+               "padding": 7,
+               "color": "#24A08FA6",
+               "corner": 16
+              }
+             ],
+             "minHeight": 48,
+             "action": "quality",
+             "when": "quality"
+            },
+            {
+             "type": "row",
+             "children": [
+              {
+               "type": "text",
+               "text": "{duration}",
+               "textSize": 14,
+               "font": "fonts/Nunito-Bold.ttf"
+              }
+             ],
+             "arrange": "end",
+             "weight": 1
+            }
+           ],
+           "width": 1,
+           "align": "center",
+           "gap": 6
           },
           {
            "type": "row",
