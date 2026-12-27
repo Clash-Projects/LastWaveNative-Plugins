@@ -346,7 +346,7 @@
         {"type": "text", "text": "Drag around the rim to seek. You can pause the rotation in skin settings.", "size": 13, "when": "$face=platter"},
         {"type": "text", "text": "The reels show how much tape is left. Tap the cassette to open the album.", "size": 13, "when": "$face=spool"},
         {
-          "type": "text", "text": "Bass, midrange and treble drive separate traces. Tap the scope to open the equalizer.",
+          "type": "text", "text": "Bass, midrange and treble drive separate traces. Tap the scope to open audio controls.",
           "size": 13, "when": "$face=scope"
         },
         {"type": "text", "text": "Tap a synced line to seek. Hold the lyrics to open display options.", "size": 13, "when": "$face=script"},
@@ -490,17 +490,10 @@
               "type": "row", "width": 1, "gap": 6,
               "children": [
                 {
-                  "type": "stack", "action": "equalizer", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "type": "stack", "action": "speed", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
                   "borderColor": "#A3{$scheme}", "weight": 1,
                   "children": [
-                    {"type": "text", "text": "EQ", "textSize": 13}
-                  ]
-                },
-                {
-                  "type": "stack", "action": "autoEq", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
-                  "borderColor": "#A3{$scheme}", "weight": 1,
-                  "children": [
-                    {"type": "text", "text": "AutoEQ", "textSize": 13}
+                    {"type": "text", "text": "Sound", "textSize": 13}
                   ]
                 },
                 {
@@ -997,7 +990,7 @@
               },
               {
                 "type": "$scopeblock", "borderWidth": 1, "borderColor": "#A3{$scheme}", "width": 1, "height": 0.36,
-                "maxHeight": 320, "color": "#12{$scheme}", "shrink": true, "align": "end", "action": "equalizer",
+                "maxHeight": 320, "color": "#12{$scheme}", "shrink": true, "align": "end", "action": "speed",
                 "children": [
                   {"type": "shader", "width": 1, "height": 1, "shader": {"file": "shaders/scope.agsl", "animated": true, "beat": true}},
                   {"type": "visualizer", "width": 1, "alpha": 0.76, "height": 0.06, "maxHeight": 62},
@@ -1041,10 +1034,10 @@
                     ]
                   },
                   {
-                    "type": "stack", "action": "equalizer", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                    "type": "stack", "action": "speed", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
                     "borderColor": "#A3{$scheme}",
                     "children": [
-                      {"type": "text", "text": "EQ", "textSize": 14, "color": "$scheme"}
+                      {"type": "text", "text": "Sound", "textSize": 14, "color": "$scheme"}
                     ]
                   }
                 ]
@@ -1290,7 +1283,7 @@
           },
           {
             "type": "$scopeblock", "borderWidth": 1, "borderColor": "#A3{$scheme}", "width": 1, "height": 0.7,
-            "maxHeight": 320, "color": "#12{$scheme}", "shrink": true, "align": "end", "action": "equalizer",
+            "maxHeight": 320, "color": "#12{$scheme}", "shrink": true, "align": "end", "action": "speed",
             "children": [
               {"type": "shader", "width": 1, "height": 1, "shader": {"file": "shaders/scope.agsl", "animated": true, "beat": true}},
               {"type": "visualizer", "width": 1, "alpha": 0.76, "height": 0.115, "maxHeight": 62},
