@@ -27,7 +27,6 @@ half4 main(float2 pixel) {
     float3 paint = accent.rgb;
     float3 glass = mix(float3(0.025, 0.065, 0.17), float3(0.96, 0.98, 1.0), day);
     float aa = unit * 0.82;
-    float head = mix(4.5, w - 4.5, f);
     float station = (q.x - 4.5) / max(1.0, w - 9.0) * 6.0;
     float dx = (fract(station + 0.5) - 0.5) * (w - 9.0) / 6.0;
     float node = length(float2(dx, q.y));

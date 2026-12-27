@@ -352,7 +352,7 @@
         "type": "scroll", "width": 0.92, "height": 0.99, "maxWidth": 568, "maxHeight": 1154,
         "children": [
           {
-            "type": "column", "width": 1, "height": 0.974, "maxHeight": 1140, "minHeight": 550, "gap": 6,
+            "type": "column", "width": 1, "height": 0.98, "maxHeight": 1090, "minHeight": 536, "gap": 6,
             "children": [
               {
                 "type": "row", "width": 1, "gap": 2,
@@ -434,7 +434,7 @@
                     "type": "row", "width": 1, "when": "$zone=tokyo",
                     "children": [
                       {"type": "spacer", "weight": 28},
-                      {"type": "artwork", "weight": 44, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "artwork", "weight": 44, "width": 1, "shrink": true, "enter": {"animation": "arrive", "eachSong": true}},
                       {"type": "spacer", "weight": 28}
                     ]
                   },
@@ -442,7 +442,7 @@
                     "type": "row", "width": 1, "when": "$zone=skyline",
                     "children": [
                       {"type": "spacer", "weight": 30},
-                      {"type": "artwork", "weight": 40, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "artwork", "weight": 40, "width": 1, "shrink": true, "enter": {"animation": "arrive", "eachSong": true}},
                       {"type": "spacer", "weight": 30}
                     ]
                   },
@@ -450,7 +450,7 @@
                     "type": "row", "width": 1, "when": "$zone=metro",
                     "children": [
                       {"type": "spacer", "weight": 29},
-                      {"type": "artwork", "weight": 42, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "artwork", "weight": 42, "width": 1, "shrink": true, "enter": {"animation": "arrive", "eachSong": true}},
                       {"type": "spacer", "weight": 29}
                     ]
                   },
@@ -458,7 +458,7 @@
                     "type": "row", "width": 1, "when": "$zone=garden",
                     "children": [
                       {"type": "spacer", "weight": 30},
-                      {"type": "artwork", "weight": 40, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "artwork", "weight": 40, "width": 1, "shrink": true, "enter": {"animation": "arrive", "eachSong": true}},
                       {"type": "spacer", "weight": 30}
                     ]
                   },
@@ -466,7 +466,7 @@
                     "type": "row", "width": 1, "when": "$zone=storm",
                     "children": [
                       {"type": "spacer", "weight": 31.5},
-                      {"type": "artwork", "weight": 37, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "artwork", "weight": 37, "width": 1, "shrink": true, "enter": {"animation": "arrive", "eachSong": true}},
                       {"type": "spacer", "weight": 31.5}
                     ]
                   }
@@ -509,20 +509,17 @@
                 ]
               },
               {
-                "type": "column", "width": 1, "minHeight": 50, "action": "details", "gap": 1, "when": "$zone=garden",
-                "enter": {"animation": "arrive", "eachSong": true},
+                "type": "row", "width": 1, "when": "$zone=garden", "gap": 10,
                 "children": [
-                  {"type": "text", "text": "{title}", "textSize": 23, "width": 1, "align": "center", "bold": true, "spacing": -0.025},
-                  {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "center", "color": "$lights"}
-                ]
-              },
-              {
-                "type": "row", "width": 1, "borderWidth": 1, "borderColor": "#55{$lights}", "corner": 24,
-                "color": "#12{$lights}", "gap": 10, "padding": 9, "minHeight": 48, "action": "lyrics", "when": "$zone=garden",
-                "children": [
-                  {"type": "vector", "path": "M4 4H20V16H12L7 20V16H4ZM8 8.5H16M8 12H13", "stroke": 2, "color": "$lights"},
-                  {"type": "text", "text": "{line}", "textSize": 16, "align": "start", "weight": 1, "when": "singing"},
-                  {"type": "text", "text": "Open lyrics", "textSize": 15, "align": "start", "weight": 1, "when": "!singing"}
+                  {"type": "vector", "path": "M12 21V14Q12 3 22 3Q22 14 12 14ZM12 19Q2 19 2 9Q12 9 12 19ZM12 14L17 9", "stroke": 2, "color": "$lights"},
+                  {
+                    "type": "column", "width": 1, "minHeight": 50, "action": "details", "gap": 1,
+                    "enter": {"animation": "arrive", "eachSong": true}, "weight": 1,
+                    "children": [
+                      {"type": "text", "text": "{title}", "textSize": 23, "width": 1, "align": "start", "bold": true, "spacing": -0.025},
+                      {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "start", "color": "$lights"}
+                    ]
+                  }
                 ]
               },
               {
@@ -650,7 +647,7 @@
                 ]
               },
               {
-                "type": "row", "width": 1, "gap": 5,
+                "type": "row", "width": 1, "gap": 5, "when": "$zone!=garden",
                 "children": [
                   {
                     "type": "stack", "action": "lyrics", "minWidth": 48, "minHeight": 48,
@@ -662,8 +659,8 @@
                     "type": "column", "width": 1, "align": "start", "weight": 1, "action": "queue", "minHeight": 48, "gap": 1,
                     "children": [
                       {
-                        "type": "text", "text": "NEXT  ·  {index}/{count}", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf",
-                        "align": "start", "width": 1, "color": "$lights", "when": "hasnext"
+                        "type": "text", "text": "UP NEXT", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "align": "start",
+                        "width": 1, "color": "$lights", "when": "hasnext"
                       },
                       {"type": "text", "text": "{nexttitle}", "textSize": 14, "align": "start", "width": 1, "when": "hasnext"},
                       {"type": "text", "text": "End of queue", "textSize": 14, "align": "start", "width": 1, "when": "!hasnext"},
@@ -671,6 +668,28 @@
                         "type": "text", "text": "QUEUE  ·  {count}", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf",
                         "align": "start", "width": 1, "when": "!hasnext", "color": "$lights"
                       }
+                    ]
+                  },
+                  {"type": "button", "action": "best_part", "size": 36, "color": "$lights", "when": "bestpart"},
+                  {"type": "button", "action": "like", "size": 40, "on": {"like": "punch"}}
+                ]
+              },
+              {
+                "type": "row", "width": 1, "gap": 4, "when": "$zone=garden",
+                "children": [
+                  {
+                    "type": "row", "width": 1, "borderWidth": 1, "borderColor": "#55{$lights}", "corner": 24,
+                    "color": "#12{$lights}", "gap": 8, "padding": 8, "minHeight": 48, "action": "lyrics", "weight": 1,
+                    "children": [
+                      {"type": "vector", "path": "M4 4H20V16H12L7 20V16H4ZM8 8.5H16M8 12H13", "stroke": 2, "color": "$lights"},
+                      {"type": "text", "text": "{line}", "textSize": 16, "align": "start", "weight": 1, "when": "singing"},
+                      {"type": "text", "text": "Open lyrics", "textSize": 15, "align": "start", "weight": 1, "when": "!singing"}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "queue", "minWidth": 48, "minHeight": 48,
+                    "children": [
+                      {"type": "vector", "path": "M3 5H20M3 11H12M3 17H10M16 11L21 15L16 19Z", "stroke": 2}
                     ]
                   },
                   {"type": "button", "action": "best_part", "size": 36, "color": "$lights", "when": "bestpart"},
@@ -687,7 +706,7 @@
         "type": "scroll", "width": 0.394, "height": 0.966, "maxWidth": 456, "x": 0.218, "maxHeight": 694,
         "children": [
           {
-            "type": "column", "width": 1, "height": 0.94, "maxHeight": 680, "minHeight": 302, "gap": 7,
+            "type": "column", "width": 1, "height": 0.95, "maxHeight": 680, "minHeight": 262, "gap": 7,
             "children": [
               {
                 "type": "row", "width": 1, "gap": 2,
@@ -738,7 +757,7 @@
                     "type": "row", "width": 1, "when": "$zone=tokyo",
                     "children": [
                       {"type": "spacer", "weight": 28},
-                      {"type": "artwork", "weight": 44, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "artwork", "weight": 44, "width": 1, "shrink": true, "enter": {"animation": "arrive", "eachSong": true}},
                       {"type": "spacer", "weight": 28}
                     ]
                   },
@@ -746,7 +765,7 @@
                     "type": "row", "width": 1, "when": "$zone=skyline",
                     "children": [
                       {"type": "spacer", "weight": 30},
-                      {"type": "artwork", "weight": 40, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "artwork", "weight": 40, "width": 1, "shrink": true, "enter": {"animation": "arrive", "eachSong": true}},
                       {"type": "spacer", "weight": 30}
                     ]
                   },
@@ -754,7 +773,7 @@
                     "type": "row", "width": 1, "when": "$zone=metro",
                     "children": [
                       {"type": "spacer", "weight": 29},
-                      {"type": "artwork", "weight": 42, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "artwork", "weight": 42, "width": 1, "shrink": true, "enter": {"animation": "arrive", "eachSong": true}},
                       {"type": "spacer", "weight": 29}
                     ]
                   },
@@ -762,7 +781,7 @@
                     "type": "row", "width": 1, "when": "$zone=garden",
                     "children": [
                       {"type": "spacer", "weight": 30},
-                      {"type": "artwork", "weight": 40, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "artwork", "weight": 40, "width": 1, "shrink": true, "enter": {"animation": "arrive", "eachSong": true}},
                       {"type": "spacer", "weight": 30}
                     ]
                   },
@@ -770,7 +789,7 @@
                     "type": "row", "width": 1, "when": "$zone=storm",
                     "children": [
                       {"type": "spacer", "weight": 31.5},
-                      {"type": "artwork", "weight": 37, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "artwork", "weight": 37, "width": 1, "shrink": true, "enter": {"animation": "arrive", "eachSong": true}},
                       {"type": "spacer", "weight": 31.5}
                     ]
                   }
@@ -851,20 +870,17 @@
             ]
           },
           {
-            "type": "column", "width": 1, "minHeight": 50, "action": "details", "gap": 1, "when": "$zone=garden",
-            "enter": {"animation": "arrive", "eachSong": true},
+            "type": "row", "width": 1, "when": "$zone=garden", "gap": 10,
             "children": [
-              {"type": "text", "text": "{title}", "textSize": 23, "width": 1, "align": "center", "bold": true, "spacing": -0.025},
-              {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "center", "color": "$lights"}
-            ]
-          },
-          {
-            "type": "row", "width": 1, "borderWidth": 1, "borderColor": "#55{$lights}", "corner": 24,
-            "color": "#12{$lights}", "gap": 10, "padding": 9, "minHeight": 48, "action": "lyrics", "when": "$zone=garden",
-            "children": [
-              {"type": "vector", "path": "M4 4H20V16H12L7 20V16H4ZM8 8.5H16M8 12H13", "stroke": 2, "color": "$lights"},
-              {"type": "text", "text": "{line}", "textSize": 16, "align": "start", "weight": 1, "when": "singing"},
-              {"type": "text", "text": "Open lyrics", "textSize": 15, "align": "start", "weight": 1, "when": "!singing"}
+              {"type": "vector", "path": "M12 21V14Q12 3 22 3Q22 14 12 14ZM12 19Q2 19 2 9Q12 9 12 19ZM12 14L17 9", "stroke": 2, "color": "$lights"},
+              {
+                "type": "column", "width": 1, "minHeight": 50, "action": "details", "gap": 1,
+                "enter": {"animation": "arrive", "eachSong": true}, "weight": 1,
+                "children": [
+                  {"type": "text", "text": "{title}", "textSize": 23, "width": 1, "align": "start", "bold": true, "spacing": -0.025},
+                  {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "start", "color": "$lights"}
+                ]
+              }
             ]
           },
           {
@@ -992,7 +1008,7 @@
             ]
           },
           {
-            "type": "row", "width": 1, "gap": 5,
+            "type": "row", "width": 1, "gap": 5, "when": "$zone!=garden",
             "children": [
               {
                 "type": "stack", "action": "lyrics", "minWidth": 48, "minHeight": 48,
@@ -1004,8 +1020,8 @@
                 "type": "column", "width": 1, "align": "start", "weight": 1, "action": "queue", "minHeight": 48, "gap": 1,
                 "children": [
                   {
-                    "type": "text", "text": "NEXT  ·  {index}/{count}", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf",
-                    "align": "start", "width": 1, "color": "$lights", "when": "hasnext"
+                    "type": "text", "text": "UP NEXT", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "align": "start",
+                    "width": 1, "color": "$lights", "when": "hasnext"
                   },
                   {"type": "text", "text": "{nexttitle}", "textSize": 14, "align": "start", "width": 1, "when": "hasnext"},
                   {"type": "text", "text": "End of queue", "textSize": 14, "align": "start", "width": 1, "when": "!hasnext"},
@@ -1013,6 +1029,28 @@
                     "type": "text", "text": "QUEUE  ·  {count}", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf",
                     "align": "start", "width": 1, "when": "!hasnext", "color": "$lights"
                   }
+                ]
+              },
+              {"type": "button", "action": "best_part", "size": 36, "color": "$lights", "when": "bestpart"},
+              {"type": "button", "action": "like", "size": 40, "on": {"like": "punch"}}
+            ]
+          },
+          {
+            "type": "row", "width": 1, "gap": 4, "when": "$zone=garden",
+            "children": [
+              {
+                "type": "row", "width": 1, "borderWidth": 1, "borderColor": "#55{$lights}", "corner": 24,
+                "color": "#12{$lights}", "gap": 8, "padding": 8, "minHeight": 48, "action": "lyrics", "weight": 1,
+                "children": [
+                  {"type": "vector", "path": "M4 4H20V16H12L7 20V16H4ZM8 8.5H16M8 12H13", "stroke": 2, "color": "$lights"},
+                  {"type": "text", "text": "{line}", "textSize": 16, "align": "start", "weight": 1, "when": "singing"},
+                  {"type": "text", "text": "Open lyrics", "textSize": 15, "align": "start", "weight": 1, "when": "!singing"}
+                ]
+              },
+              {
+                "type": "stack", "action": "queue", "minWidth": 48, "minHeight": 48,
+                "children": [
+                  {"type": "vector", "path": "M3 5H20M3 11H12M3 17H10M16 11L21 15L16 19Z", "stroke": 2}
                 ]
               },
               {"type": "button", "action": "best_part", "size": 36, "color": "$lights", "when": "bestpart"},

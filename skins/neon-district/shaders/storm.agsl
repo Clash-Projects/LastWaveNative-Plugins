@@ -3,7 +3,9 @@
 uniform float2 resolution;
 uniform float2 touch;
 uniform float time;
-uniform float bass, mid, treble;
+uniform float bass;
+uniform float mid;
+uniform float treble;
 uniform float energy;
 layout(color) uniform half4 accent;
 
