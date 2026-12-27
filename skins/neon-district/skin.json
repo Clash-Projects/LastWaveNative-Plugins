@@ -267,6 +267,723 @@
         {"id": "off", "name": "Off", "patch": {"startup": null}}
       ],
       "when": "$motion=true"
-    }
-  ]
+    },
+    {"id": "zone", "type": "text", "name": "District", "default": "tokyo", "when": "$zone=custom"},
+    {"id": "station", "type": "text", "name": "Stop name", "default": "Tokyo Midnight", "when": "$zone=custom"},
+    {"id": "route", "type": "text", "name": "Line", "default": "T1", "when": "$zone=custom"},
+    {"id": "scene", "type": "text", "name": "City scene", "default": "shaders/tokyo.agsl", "when": "$zone=custom"},
+    {"id": "corner", "type": "text", "name": "Corner radius", "default": "14", "when": "$zone=custom"}
+  ],
+  "player": {
+    "name": "Neon District",
+    "variants": [
+      {
+        "id": "tokyo", "name": "Tokyo Midnight",
+        "values": {"zone": "tokyo", "station": "Tokyo Midnight", "route": "T1", "scene": "shaders/tokyo.agsl", "corner": "14"},
+        "patch": {"artwork": {"shape": "square", "corner": 0}}
+      },
+      {
+        "id": "skyline", "name": "Skyline",
+        "values": {"zone": "skyline", "station": "Skyline", "route": "S2", "scene": "shaders/skyline.agsl", "corner": "36"},
+        "patch": {"artwork": {"shape": "circle", "corner": 0}}
+      },
+      {
+        "id": "metro", "name": "Underground",
+        "values": {"zone": "metro", "station": "Underground", "route": "U3", "scene": "shaders/metro.agsl", "corner": "5"},
+        "patch": {"artwork": {"shape": "square", "corner": 0}}
+      },
+      {
+        "id": "garden", "name": "Solarpunk",
+        "values": {"zone": "garden", "station": "Solarpunk", "route": "G4", "scene": "shaders/garden.agsl", "corner": "26"},
+        "patch": {"artwork": {"shape": "rounded", "corner": 16}}
+      },
+      {
+        "id": "storm", "name": "Cyberstorm",
+        "values": {"zone": "storm", "station": "Cyberstorm", "route": "C5", "scene": "shaders/storm.agsl", "corner": "8"},
+        "patch": {"artwork": {"shape": "square", "corner": 0}}
+      }
+    ],
+    "artwork": {"shape": "square"}, "background": {"type": "color", "color": "#080F22"}, "foreground": "#F4F8FF",
+    "accent": "$lights",
+    "animations": {
+      "arrive": {"seconds": 0.32, "keyframes": [{"opacity": 0.38, "scale": 0.95, "y": 4}, {"opacity": 1, "scale": 1, "y": 0}]},
+      "punch": {"seconds": 0.22, "keyframes": [{"scale": 1}, {"scale": 0.92}, {"scale": 1.035}, {"scale": 1}]}
+    },
+    "elements": [
+      {
+        "type": "scroll", "width": 0.92, "height": 0.99, "maxWidth": 568, "maxHeight": 1154,
+        "children": [
+          {
+            "type": "column", "width": 1, "height": 0.974, "maxHeight": 1140, "minHeight": 550, "gap": 6,
+            "children": [
+              {
+                "type": "row", "width": 1, "gap": 2,
+                "children": [
+                  {
+                    "type": "stack", "action": "collapse", "minWidth": 48, "minHeight": 48,
+                    "children": [
+                      {"type": "vector", "path": "M3.5 8L12 16L20.5 8", "stroke": 2.5}
+                    ]
+                  },
+                  {
+                    "type": "column", "width": 1, "action": "page:map", "weight": 1, "minHeight": 48, "gap": 1,
+                    "children": [
+                      {"type": "text", "text": "$station", "textSize": 18, "width": 1, "bold": true},
+                      {
+                        "type": "text", "text": "NEON DISTRICT", "textSize": 10, "font": "fonts/SpaceMono-Bold.ttf",
+                        "when": ["!buffering", "!casting", "playing"], "width": 1, "spacing": 0.1, "color": "$lights"
+                      },
+                      {
+                        "type": "text", "text": "PAUSED", "textSize": 10, "font": "fonts/SpaceMono-Bold.ttf",
+                        "when": ["!buffering", "!casting", "paused"], "width": 1, "color": "$lights"
+                      },
+                      {
+                        "type": "text", "text": "CASTING", "textSize": 10, "font": "fonts/SpaceMono-Bold.ttf",
+                        "when": ["!buffering", "casting"], "width": 1, "color": "$lights"
+                      },
+                      {"type": "text", "text": "BUFFERING", "textSize": 10, "font": "fonts/SpaceMono-Bold.ttf", "when": "buffering", "width": 1, "color": "$lights"}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "menu", "minWidth": 48, "minHeight": 48,
+                    "children": [
+                      {"type": "vector", "path": "M12 4V4.1M12 12V12.1M12 20V20.1", "stroke": 3.8}
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "row", "width": 1, "borderWidth": 1, "borderColor": "#55{$lights}", "corner": 6,
+                "color": "#12{$lights}", "padding": 10, "gap": 10, "action": "details", "when": "$zone=metro", "minHeight": 54,
+                "enter": {"animation": "arrive", "eachSong": true},
+                "children": [
+                  {"type": "text", "text": "U3", "textSize": 16, "font": "fonts/SpaceMono-Bold.ttf", "color": "$lights"},
+                  {
+                    "type": "column", "width": 1, "align": "start", "weight": 1, "gap": 2,
+                    "children": [
+                      {"type": "text", "text": "{title}", "textSize": 17, "font": "fonts/SpaceMono-Bold.ttf", "align": "start", "width": 1},
+                      {"type": "text", "text": "{artist}", "textSize": 15, "align": "start", "width": 1, "color": "$lights"}
+                    ]
+                  },
+                  {"type": "vector", "path": "M6 18L18 6M7 6H18V17", "stroke": 2, "color": "$lights"}
+                ]
+              },
+              {
+                "type": "row", "width": 1, "when": "$zone=storm", "gap": 10,
+                "children": [
+                  {"type": "vector", "path": "M14 1L3 14H10L8 23L21 9H14Z", "color": "$lights"},
+                  {
+                    "type": "column", "width": 1, "minHeight": 50, "action": "details", "gap": 1,
+                    "enter": {"animation": "arrive", "eachSong": true}, "weight": 1,
+                    "children": [
+                      {"type": "text", "text": "{title}", "textSize": 22, "width": 1, "align": "start", "bold": true, "spacing": -0.025},
+                      {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "start", "color": "$lights"}
+                    ]
+                  },
+                  {"type": "text", "text": "{percent}%", "textSize": 13, "font": "fonts/SpaceMono-Bold.ttf", "color": "$lights"}
+                ]
+              },
+              {
+                "type": "stack", "action": "set:poster", "width": 1, "weight": 1, "corner": "$corner",
+                "gradient": ["#35{$lights}", "#0C{$lights}"], "borderWidth": 1, "borderColor": "#55{$lights}",
+                "when": "!$poster",
+                "children": [
+                  {
+                    "type": "shader", "width": 1, "height": 1,
+                    "shader": {"file": "$scene", "animated": "$motion", "beat": "$motion", "uniforms": {"energy": "$energy"}}
+                  },
+                  {
+                    "type": "row", "width": 1, "when": "$zone=tokyo",
+                    "children": [
+                      {"type": "spacer", "weight": 28},
+                      {"type": "artwork", "weight": 44, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "spacer", "weight": 28}
+                    ]
+                  },
+                  {
+                    "type": "row", "width": 1, "when": "$zone=skyline",
+                    "children": [
+                      {"type": "spacer", "weight": 30},
+                      {"type": "artwork", "weight": 40, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "spacer", "weight": 30}
+                    ]
+                  },
+                  {
+                    "type": "row", "width": 1, "when": "$zone=metro",
+                    "children": [
+                      {"type": "spacer", "weight": 29},
+                      {"type": "artwork", "weight": 42, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "spacer", "weight": 29}
+                    ]
+                  },
+                  {
+                    "type": "row", "width": 1, "when": "$zone=garden",
+                    "children": [
+                      {"type": "spacer", "weight": 30},
+                      {"type": "artwork", "weight": 40, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "spacer", "weight": 30}
+                    ]
+                  },
+                  {
+                    "type": "row", "width": 1, "when": "$zone=storm",
+                    "children": [
+                      {"type": "spacer", "weight": 31.5},
+                      {"type": "artwork", "weight": 37, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "spacer", "weight": 31.5}
+                    ]
+                  }
+                ]
+              },
+              {"type": "spacer", "weight": 1, "when": "$poster"},
+              {
+                "type": "stack", "width": 1, "shrink": true, "when": "$poster", "action": "set:poster",
+                "children": [
+                  {"type": "image", "source": "cover", "width": 1, "corner": 14}
+                ]
+              },
+              {"type": "spacer", "weight": 1, "when": "$poster"},
+              {
+                "type": "row", "width": 1, "gap": 9, "when": "$zone=tokyo",
+                "children": [
+                  {
+                    "type": "column", "width": 1, "minHeight": 50, "action": "details", "gap": 1,
+                    "enter": {"animation": "arrive", "eachSong": true}, "weight": 1,
+                    "children": [
+                      {"type": "text", "text": "{title}", "textSize": 25, "width": 1, "align": "start", "bold": true, "spacing": -0.025},
+                      {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "start", "color": "$lights"}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "sheet:lights", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                    "borderColor": "#55{$lights}", "corner": 13, "color": "#12{$lights}",
+                    "children": [
+                      {"type": "vector", "path": "M7 4H17M7 20H17M12 1V4M12 20V23M6 6Q2 12 6 18H18Q22 12 18 6ZM4 12H20M12 6V18", "stroke": 2, "color": "$lights"}
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "column", "width": 1, "minHeight": 50, "action": "details", "gap": 1, "when": "$zone=skyline",
+                "enter": {"animation": "arrive", "eachSong": true},
+                "children": [
+                  {"type": "text", "text": "{title}", "textSize": 25, "width": 1, "align": "center", "bold": true, "spacing": -0.025},
+                  {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "center", "color": "$lights"}
+                ]
+              },
+              {
+                "type": "column", "width": 1, "minHeight": 50, "action": "details", "gap": 1, "when": "$zone=garden",
+                "enter": {"animation": "arrive", "eachSong": true},
+                "children": [
+                  {"type": "text", "text": "{title}", "textSize": 23, "width": 1, "align": "center", "bold": true, "spacing": -0.025},
+                  {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "center", "color": "$lights"}
+                ]
+              },
+              {
+                "type": "row", "width": 1, "borderWidth": 1, "borderColor": "#55{$lights}", "corner": 24,
+                "color": "#12{$lights}", "gap": 10, "padding": 9, "minHeight": 48, "action": "lyrics", "when": "$zone=garden",
+                "children": [
+                  {"type": "vector", "path": "M4 4H20V16H12L7 20V16H4ZM8 8.5H16M8 12H13", "stroke": 2, "color": "$lights"},
+                  {"type": "text", "text": "{line}", "textSize": 16, "align": "start", "weight": 1, "when": "singing"},
+                  {"type": "text", "text": "Open lyrics", "textSize": 15, "align": "start", "weight": 1, "when": "!singing"}
+                ]
+              },
+              {
+                "type": "row", "width": 1, "gap": 9,
+                "children": [
+                  {"type": "text", "text": "{time}", "textSize": 12, "font": "fonts/SpaceMono-Bold.ttf"},
+                  {
+                    "type": "stack", "minHeight": 48, "maxHeight": 48, "weight": 1,
+                    "children": [
+                      {"type": "shader", "width": 1, "height": 1, "shader": {"file": "shaders/express.agsl"}},
+                      {"type": "progress", "style": "knob", "color": "$lights", "track": "#79{$lights}", "thickness": 3, "seek": true, "width": 1}
+                    ]
+                  },
+                  {"type": "text", "text": "{duration}", "textSize": 12, "font": "fonts/SpaceMono-Bold.ttf"}
+                ]
+              },
+              {
+                "type": "row", "width": 1, "gap": 4,
+                "children": [
+                  {
+                    "type": "stack", "action": "shuffle", "minWidth": 48, "minHeight": 48,
+                    "children": [
+                      {
+                        "type": "vector",
+                        "path": "M3 6H6.6L17 18H22M18.7 14.7L22 18L18.7 21.3M3 18H6.5L10 14M14 10L17.3 6H22M18.7 2.7L22 6L18.7 9.3",
+                        "stroke": 2, "when": "!shuffle"
+                      },
+                      {
+                        "type": "vector",
+                        "path": "M3 6H6.6L17 18H22M18.7 14.7L22 18L18.7 21.3M3 18H6.5L10 14M14 10L17.3 6H22M18.7 2.7L22 6L18.7 9.3",
+                        "stroke": 2, "color": "$lights", "when": "shuffle"
+                      },
+                      {"type": "vector", "path": "M10 23H14", "stroke": 2, "when": "shuffle", "color": "$lights"}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "previous", "minWidth": 48, "minHeight": 48, "weight": 1,
+                    "children": [
+                      {"type": "vector", "path": "M21.2 5Q21.2 3.3 19.6 4.1L8.2 11Q7 12 8.2 13L19.6 19.9Q21.2 20.7 21.2 19ZM6 4H2.5V20H6Z"}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "play", "minWidth": 48, "minHeight": 59, "color": "$lights", "corner": "$corner",
+                    "on": {"play": "punch", "pause": "punch"}, "weight": 1.47,
+                    "children": [
+                      {
+                        "type": "vector",
+                        "path": "M6.1 4.3C6.1 2.8 7.6 2 8.9 2.8L21 10.4Q22.8 12 21 13.6L8.9 21.2C7.6 22 6.1 21.2 6.1 19.7Z",
+                        "when": ["paused", "$lights!=9B2E13", "$lights!=004994", "$lights!=00604B", "$lights!=802159"],
+                        "color": "#091327"
+                      },
+                      {
+                        "type": "vector",
+                        "path": "M6.1 4.3C6.1 2.8 7.6 2 8.9 2.8L21 10.4Q22.8 12 21 13.6L8.9 21.2C7.6 22 6.1 21.2 6.1 19.7Z",
+                        "when": ["paused", "$lights!=56F2E2", "$lights!=FF94D3", "$lights!=FFC65A", "$lights!=BDA9FF"],
+                        "color": "#FFFFFF"
+                      },
+                      {
+                        "type": "vector",
+                        "path": "M4 4Q4 3 5 3H9Q10 3 10 4V20Q10 21 9 21H5Q4 21 4 20ZM14 4Q14 3 15 3H19Q20 3 20 4V20Q20 21 19 21H15Q14 21 14 20Z",
+                        "when": ["playing", "$lights!=9B2E13", "$lights!=004994", "$lights!=00604B", "$lights!=802159"],
+                        "color": "#091327"
+                      },
+                      {
+                        "type": "vector",
+                        "path": "M4 4Q4 3 5 3H9Q10 3 10 4V20Q10 21 9 21H5Q4 21 4 20ZM14 4Q14 3 15 3H19Q20 3 20 4V20Q20 21 19 21H15Q14 21 14 20Z",
+                        "when": ["playing", "$lights!=56F2E2", "$lights!=FF94D3", "$lights!=FFC65A", "$lights!=BDA9FF"],
+                        "color": "#FFFFFF"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "next", "minWidth": 48, "minHeight": 48, "weight": 1,
+                    "children": [
+                      {"type": "vector", "path": "M2.8 5Q2.8 3.3 4.4 4.1L15.8 11Q17 12 15.8 13L4.4 19.9Q2.8 20.7 2.8 19ZM18 4H21.5V20H18Z"}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "repeat", "minWidth": 48, "minHeight": 48,
+                    "children": [
+                      {"type": "vector", "path": "M3 11V8L6 5H20M17 2L20 5L17 8M21 13V16L18 19H4M7 16L4 19L7 22", "stroke": 2, "when": "!repeat"},
+                      {"type": "vector", "path": "M3 11V8L6 5H20M17 2L20 5L17 8M21 13V16L18 19H4M7 16L4 19L7 22", "stroke": 2, "color": "$lights", "when": "repeat"},
+                      {"type": "vector", "path": "M10.6 10L12.6 8.7V15.3", "stroke": 1.7, "when": "repeatone", "color": "$lights"},
+                      {"type": "vector", "path": "M10 23H14", "stroke": 2, "when": "repeat", "color": "$lights"}
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "row", "width": 1, "gap": 4,
+                "children": [
+                  {
+                    "type": "row", "width": 1, "borderWidth": 1, "borderColor": "#55{$lights}", "corner": "$corner",
+                    "color": "#12{$lights}", "action": "quality", "when": "quality", "weight": 1, "minHeight": 48, "padding": 5,
+                    "children": [
+                      {"type": "text", "text": "{qualityname}", "textSize": 13, "color": "$lights", "weight": 1}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "speed", "minWidth": 48, "minHeight": 48, "padding": 6,
+                    "children": [
+                      {
+                        "type": "row", "gap": 5,
+                        "children": [
+                          {"type": "vector", "path": "M3 10V14M7.5 6V18M12 3V21M16.5 8V16M21 10V14", "stroke": 2},
+                          {"type": "text", "text": "{speed}×", "textSize": 14}
+                        ]
+                      }
+                    ]
+                  },
+                  {"type": "button", "action": "sleepTimer", "size": 35, "when": "!sleeptimer"},
+                  {
+                    "type": "stack", "action": "sleepTimer", "minWidth": 48, "minHeight": 48, "when": "sleeptimer",
+                    "children": [
+                      {"type": "text", "text": "{sleep}", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "$lights"}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "sheet:ride", "minWidth": 48, "minHeight": 48, "borderColor": "$lights",
+                    "borderWidth": 1.5, "corner": 24,
+                    "children": [
+                      {"type": "text", "text": "$route", "textSize": 15, "font": "fonts/SpaceMono-Bold.ttf", "color": "$lights"}
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "row", "width": 1, "gap": 5,
+                "children": [
+                  {
+                    "type": "stack", "action": "lyrics", "minWidth": 48, "minHeight": 48,
+                    "children": [
+                      {"type": "vector", "path": "M4 4H20V16H12L7 20V16H4ZM8 8.5H16M8 12H13", "stroke": 2}
+                    ]
+                  },
+                  {
+                    "type": "column", "width": 1, "align": "start", "weight": 1, "action": "queue", "minHeight": 48, "gap": 1,
+                    "children": [
+                      {
+                        "type": "text", "text": "NEXT  ·  {index}/{count}", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf",
+                        "align": "start", "width": 1, "color": "$lights", "when": "hasnext"
+                      },
+                      {"type": "text", "text": "{nexttitle}", "textSize": 14, "align": "start", "width": 1, "when": "hasnext"},
+                      {"type": "text", "text": "End of queue", "textSize": 14, "align": "start", "width": 1, "when": "!hasnext"},
+                      {
+                        "type": "text", "text": "QUEUE  ·  {count}", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf",
+                        "align": "start", "width": 1, "when": "!hasnext", "color": "$lights"
+                      }
+                    ]
+                  },
+                  {"type": "button", "action": "best_part", "size": 36, "color": "$lights", "when": "bestpart"},
+                  {"type": "button", "action": "like", "size": 40, "on": {"like": "punch"}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "landscape": [
+      {
+        "type": "scroll", "width": 0.394, "height": 0.966, "maxWidth": 456, "x": 0.218, "maxHeight": 694,
+        "children": [
+          {
+            "type": "column", "width": 1, "height": 0.94, "maxHeight": 680, "minHeight": 302, "gap": 7,
+            "children": [
+              {
+                "type": "row", "width": 1, "gap": 2,
+                "children": [
+                  {
+                    "type": "stack", "action": "collapse", "minWidth": 48, "minHeight": 48,
+                    "children": [
+                      {"type": "vector", "path": "M3.5 8L12 16L20.5 8", "stroke": 2.5}
+                    ]
+                  },
+                  {
+                    "type": "column", "width": 1, "action": "page:map", "weight": 1, "minHeight": 48, "gap": 1,
+                    "children": [
+                      {"type": "text", "text": "$station", "textSize": 15, "width": 1, "bold": true},
+                      {
+                        "type": "text", "text": "NEON DISTRICT", "textSize": 10, "font": "fonts/SpaceMono-Bold.ttf",
+                        "when": ["!buffering", "!casting", "playing"], "width": 1, "spacing": 0.1, "color": "$lights"
+                      },
+                      {
+                        "type": "text", "text": "PAUSED", "textSize": 10, "font": "fonts/SpaceMono-Bold.ttf",
+                        "when": ["!buffering", "!casting", "paused"], "width": 1, "color": "$lights"
+                      },
+                      {
+                        "type": "text", "text": "CASTING", "textSize": 10, "font": "fonts/SpaceMono-Bold.ttf",
+                        "when": ["!buffering", "casting"], "width": 1, "color": "$lights"
+                      },
+                      {"type": "text", "text": "BUFFERING", "textSize": 10, "font": "fonts/SpaceMono-Bold.ttf", "when": "buffering", "width": 1, "color": "$lights"}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "menu", "minWidth": 48, "minHeight": 48,
+                    "children": [
+                      {"type": "vector", "path": "M12 4V4.1M12 12V12.1M12 20V20.1", "stroke": 3.8}
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "stack", "action": "set:poster", "width": 1, "weight": 1, "corner": "$corner",
+                "gradient": ["#35{$lights}", "#0C{$lights}"], "borderWidth": 1, "borderColor": "#55{$lights}",
+                "when": "!$poster",
+                "children": [
+                  {
+                    "type": "shader", "width": 1, "height": 1,
+                    "shader": {"file": "$scene", "animated": "$motion", "beat": "$motion", "uniforms": {"energy": "$energy"}}
+                  },
+                  {
+                    "type": "row", "width": 1, "when": "$zone=tokyo",
+                    "children": [
+                      {"type": "spacer", "weight": 28},
+                      {"type": "artwork", "weight": 44, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "spacer", "weight": 28}
+                    ]
+                  },
+                  {
+                    "type": "row", "width": 1, "when": "$zone=skyline",
+                    "children": [
+                      {"type": "spacer", "weight": 30},
+                      {"type": "artwork", "weight": 40, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "spacer", "weight": 30}
+                    ]
+                  },
+                  {
+                    "type": "row", "width": 1, "when": "$zone=metro",
+                    "children": [
+                      {"type": "spacer", "weight": 29},
+                      {"type": "artwork", "weight": 42, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "spacer", "weight": 29}
+                    ]
+                  },
+                  {
+                    "type": "row", "width": 1, "when": "$zone=garden",
+                    "children": [
+                      {"type": "spacer", "weight": 30},
+                      {"type": "artwork", "weight": 40, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "spacer", "weight": 30}
+                    ]
+                  },
+                  {
+                    "type": "row", "width": 1, "when": "$zone=storm",
+                    "children": [
+                      {"type": "spacer", "weight": 31.5},
+                      {"type": "artwork", "weight": 37, "width": 1, "enter": {"animation": "arrive", "eachSong": true}},
+                      {"type": "spacer", "weight": 31.5}
+                    ]
+                  }
+                ]
+              },
+              {"type": "spacer", "weight": 1, "when": "$poster"},
+              {
+                "type": "stack", "width": 1, "shrink": true, "when": "$poster", "action": "set:poster",
+                "children": [
+                  {"type": "image", "source": "cover", "width": 1, "corner": 14}
+                ]
+              },
+              {"type": "spacer", "weight": 1, "when": "$poster"}
+            ]
+          }
+        ]
+      },
+      {
+        "type": "scroll", "width": 0.536, "height": 0.955, "maxWidth": 585, "x": 0.708, "gap": 7,
+        "children": [
+          {
+            "type": "row", "width": 1, "borderWidth": 1, "borderColor": "#55{$lights}", "corner": 6,
+            "color": "#12{$lights}", "padding": 10, "gap": 10, "action": "details", "when": "$zone=metro", "minHeight": 54,
+            "enter": {"animation": "arrive", "eachSong": true},
+            "children": [
+              {"type": "text", "text": "U3", "textSize": 16, "font": "fonts/SpaceMono-Bold.ttf", "color": "$lights"},
+              {
+                "type": "column", "width": 1, "align": "start", "weight": 1, "gap": 2,
+                "children": [
+                  {"type": "text", "text": "{title}", "textSize": 17, "font": "fonts/SpaceMono-Bold.ttf", "align": "start", "width": 1},
+                  {"type": "text", "text": "{artist}", "textSize": 15, "align": "start", "width": 1, "color": "$lights"}
+                ]
+              },
+              {"type": "vector", "path": "M6 18L18 6M7 6H18V17", "stroke": 2, "color": "$lights"}
+            ]
+          },
+          {
+            "type": "row", "width": 1, "when": "$zone=storm", "gap": 10,
+            "children": [
+              {"type": "vector", "path": "M14 1L3 14H10L8 23L21 9H14Z", "color": "$lights"},
+              {
+                "type": "column", "width": 1, "minHeight": 50, "action": "details", "gap": 1,
+                "enter": {"animation": "arrive", "eachSong": true}, "weight": 1,
+                "children": [
+                  {"type": "text", "text": "{title}", "textSize": 22, "width": 1, "align": "start", "bold": true, "spacing": -0.025},
+                  {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "start", "color": "$lights"}
+                ]
+              },
+              {"type": "text", "text": "{percent}%", "textSize": 13, "font": "fonts/SpaceMono-Bold.ttf", "color": "$lights"}
+            ]
+          },
+          {
+            "type": "row", "width": 1, "gap": 9, "when": "$zone=tokyo",
+            "children": [
+              {
+                "type": "column", "width": 1, "minHeight": 50, "action": "details", "gap": 1,
+                "enter": {"animation": "arrive", "eachSong": true}, "weight": 1,
+                "children": [
+                  {"type": "text", "text": "{title}", "textSize": 25, "width": 1, "align": "start", "bold": true, "spacing": -0.025},
+                  {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "start", "color": "$lights"}
+                ]
+              },
+              {
+                "type": "stack", "action": "sheet:lights", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                "borderColor": "#55{$lights}", "corner": 13, "color": "#12{$lights}",
+                "children": [
+                  {"type": "vector", "path": "M7 4H17M7 20H17M12 1V4M12 20V23M6 6Q2 12 6 18H18Q22 12 18 6ZM4 12H20M12 6V18", "stroke": 2, "color": "$lights"}
+                ]
+              }
+            ]
+          },
+          {
+            "type": "column", "width": 1, "minHeight": 50, "action": "details", "gap": 1, "when": "$zone=skyline",
+            "enter": {"animation": "arrive", "eachSong": true},
+            "children": [
+              {"type": "text", "text": "{title}", "textSize": 25, "width": 1, "align": "center", "bold": true, "spacing": -0.025},
+              {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "center", "color": "$lights"}
+            ]
+          },
+          {
+            "type": "column", "width": 1, "minHeight": 50, "action": "details", "gap": 1, "when": "$zone=garden",
+            "enter": {"animation": "arrive", "eachSong": true},
+            "children": [
+              {"type": "text", "text": "{title}", "textSize": 23, "width": 1, "align": "center", "bold": true, "spacing": -0.025},
+              {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "center", "color": "$lights"}
+            ]
+          },
+          {
+            "type": "row", "width": 1, "borderWidth": 1, "borderColor": "#55{$lights}", "corner": 24,
+            "color": "#12{$lights}", "gap": 10, "padding": 9, "minHeight": 48, "action": "lyrics", "when": "$zone=garden",
+            "children": [
+              {"type": "vector", "path": "M4 4H20V16H12L7 20V16H4ZM8 8.5H16M8 12H13", "stroke": 2, "color": "$lights"},
+              {"type": "text", "text": "{line}", "textSize": 16, "align": "start", "weight": 1, "when": "singing"},
+              {"type": "text", "text": "Open lyrics", "textSize": 15, "align": "start", "weight": 1, "when": "!singing"}
+            ]
+          },
+          {
+            "type": "row", "width": 1, "gap": 9,
+            "children": [
+              {"type": "text", "text": "{time}", "textSize": 12, "font": "fonts/SpaceMono-Bold.ttf"},
+              {
+                "type": "stack", "minHeight": 48, "maxHeight": 48, "weight": 1,
+                "children": [
+                  {"type": "shader", "width": 1, "height": 1, "shader": {"file": "shaders/express.agsl"}},
+                  {"type": "progress", "style": "knob", "color": "$lights", "track": "#79{$lights}", "thickness": 3, "seek": true, "width": 1}
+                ]
+              },
+              {"type": "text", "text": "{duration}", "textSize": 12, "font": "fonts/SpaceMono-Bold.ttf"}
+            ]
+          },
+          {
+            "type": "row", "width": 1, "gap": 4,
+            "children": [
+              {
+                "type": "stack", "action": "shuffle", "minWidth": 48, "minHeight": 48,
+                "children": [
+                  {
+                    "type": "vector",
+                    "path": "M3 6H6.6L17 18H22M18.7 14.7L22 18L18.7 21.3M3 18H6.5L10 14M14 10L17.3 6H22M18.7 2.7L22 6L18.7 9.3",
+                    "stroke": 2, "when": "!shuffle"
+                  },
+                  {
+                    "type": "vector",
+                    "path": "M3 6H6.6L17 18H22M18.7 14.7L22 18L18.7 21.3M3 18H6.5L10 14M14 10L17.3 6H22M18.7 2.7L22 6L18.7 9.3",
+                    "stroke": 2, "color": "$lights", "when": "shuffle"
+                  },
+                  {"type": "vector", "path": "M10 23H14", "stroke": 2, "when": "shuffle", "color": "$lights"}
+                ]
+              },
+              {
+                "type": "stack", "action": "previous", "minWidth": 48, "minHeight": 48, "weight": 1,
+                "children": [
+                  {"type": "vector", "path": "M21.2 5Q21.2 3.3 19.6 4.1L8.2 11Q7 12 8.2 13L19.6 19.9Q21.2 20.7 21.2 19ZM6 4H2.5V20H6Z"}
+                ]
+              },
+              {
+                "type": "stack", "action": "play", "minWidth": 48, "minHeight": 59, "color": "$lights", "corner": "$corner",
+                "on": {"play": "punch", "pause": "punch"}, "weight": 1.47,
+                "children": [
+                  {
+                    "type": "vector",
+                    "path": "M6.1 4.3C6.1 2.8 7.6 2 8.9 2.8L21 10.4Q22.8 12 21 13.6L8.9 21.2C7.6 22 6.1 21.2 6.1 19.7Z",
+                    "when": ["paused", "$lights!=9B2E13", "$lights!=004994", "$lights!=00604B", "$lights!=802159"],
+                    "color": "#091327"
+                  },
+                  {
+                    "type": "vector",
+                    "path": "M6.1 4.3C6.1 2.8 7.6 2 8.9 2.8L21 10.4Q22.8 12 21 13.6L8.9 21.2C7.6 22 6.1 21.2 6.1 19.7Z",
+                    "when": ["paused", "$lights!=56F2E2", "$lights!=FF94D3", "$lights!=FFC65A", "$lights!=BDA9FF"],
+                    "color": "#FFFFFF"
+                  },
+                  {
+                    "type": "vector",
+                    "path": "M4 4Q4 3 5 3H9Q10 3 10 4V20Q10 21 9 21H5Q4 21 4 20ZM14 4Q14 3 15 3H19Q20 3 20 4V20Q20 21 19 21H15Q14 21 14 20Z",
+                    "when": ["playing", "$lights!=9B2E13", "$lights!=004994", "$lights!=00604B", "$lights!=802159"],
+                    "color": "#091327"
+                  },
+                  {
+                    "type": "vector",
+                    "path": "M4 4Q4 3 5 3H9Q10 3 10 4V20Q10 21 9 21H5Q4 21 4 20ZM14 4Q14 3 15 3H19Q20 3 20 4V20Q20 21 19 21H15Q14 21 14 20Z",
+                    "when": ["playing", "$lights!=56F2E2", "$lights!=FF94D3", "$lights!=FFC65A", "$lights!=BDA9FF"],
+                    "color": "#FFFFFF"
+                  }
+                ]
+              },
+              {
+                "type": "stack", "action": "next", "minWidth": 48, "minHeight": 48, "weight": 1,
+                "children": [
+                  {"type": "vector", "path": "M2.8 5Q2.8 3.3 4.4 4.1L15.8 11Q17 12 15.8 13L4.4 19.9Q2.8 20.7 2.8 19ZM18 4H21.5V20H18Z"}
+                ]
+              },
+              {
+                "type": "stack", "action": "repeat", "minWidth": 48, "minHeight": 48,
+                "children": [
+                  {"type": "vector", "path": "M3 11V8L6 5H20M17 2L20 5L17 8M21 13V16L18 19H4M7 16L4 19L7 22", "stroke": 2, "when": "!repeat"},
+                  {"type": "vector", "path": "M3 11V8L6 5H20M17 2L20 5L17 8M21 13V16L18 19H4M7 16L4 19L7 22", "stroke": 2, "color": "$lights", "when": "repeat"},
+                  {"type": "vector", "path": "M10.6 10L12.6 8.7V15.3", "stroke": 1.7, "when": "repeatone", "color": "$lights"},
+                  {"type": "vector", "path": "M10 23H14", "stroke": 2, "when": "repeat", "color": "$lights"}
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row", "width": 1, "gap": 4,
+            "children": [
+              {
+                "type": "row", "width": 1, "borderWidth": 1, "borderColor": "#55{$lights}", "corner": "$corner",
+                "color": "#12{$lights}", "action": "quality", "when": "quality", "weight": 1, "minHeight": 48, "padding": 5,
+                "children": [
+                  {"type": "text", "text": "{qualityname}", "textSize": 13, "color": "$lights", "weight": 1}
+                ]
+              },
+              {
+                "type": "stack", "action": "speed", "minWidth": 48, "minHeight": 48, "padding": 6,
+                "children": [
+                  {
+                    "type": "row", "gap": 5,
+                    "children": [
+                      {"type": "vector", "path": "M3 10V14M7.5 6V18M12 3V21M16.5 8V16M21 10V14", "stroke": 2},
+                      {"type": "text", "text": "{speed}×", "textSize": 14}
+                    ]
+                  }
+                ]
+              },
+              {"type": "button", "action": "sleepTimer", "size": 35, "when": "!sleeptimer"},
+              {
+                "type": "stack", "action": "sleepTimer", "minWidth": 48, "minHeight": 48, "when": "sleeptimer",
+                "children": [
+                  {"type": "text", "text": "{sleep}", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf", "color": "$lights"}
+                ]
+              },
+              {
+                "type": "stack", "action": "sheet:ride", "minWidth": 48, "minHeight": 48, "borderColor": "$lights",
+                "borderWidth": 1.5, "corner": 24,
+                "children": [
+                  {"type": "text", "text": "$route", "textSize": 15, "font": "fonts/SpaceMono-Bold.ttf", "color": "$lights"}
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row", "width": 1, "gap": 5,
+            "children": [
+              {
+                "type": "stack", "action": "lyrics", "minWidth": 48, "minHeight": 48,
+                "children": [
+                  {"type": "vector", "path": "M4 4H20V16H12L7 20V16H4ZM8 8.5H16M8 12H13", "stroke": 2}
+                ]
+              },
+              {
+                "type": "column", "width": 1, "align": "start", "weight": 1, "action": "queue", "minHeight": 48, "gap": 1,
+                "children": [
+                  {
+                    "type": "text", "text": "NEXT  ·  {index}/{count}", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf",
+                    "align": "start", "width": 1, "color": "$lights", "when": "hasnext"
+                  },
+                  {"type": "text", "text": "{nexttitle}", "textSize": 14, "align": "start", "width": 1, "when": "hasnext"},
+                  {"type": "text", "text": "End of queue", "textSize": 14, "align": "start", "width": 1, "when": "!hasnext"},
+                  {
+                    "type": "text", "text": "QUEUE  ·  {count}", "textSize": 11, "font": "fonts/SpaceMono-Bold.ttf",
+                    "align": "start", "width": 1, "when": "!hasnext", "color": "$lights"
+                  }
+                ]
+              },
+              {"type": "button", "action": "best_part", "size": 36, "color": "$lights", "when": "bestpart"},
+              {"type": "button", "action": "like", "size": 40, "on": {"like": "punch"}}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "players": []
 }
