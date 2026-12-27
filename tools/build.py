@@ -175,21 +175,25 @@ def shared_font_files(folder: Path, manifest: dict) -> dict:
         return {}
     # Only known pairs can be shared. A manifest never selects a path outside its skin.
     if font == "dm-mono":
-        names = ("DMMono-Medium.ttf", "OFL-DMMono.txt")
+        pairs = [("misprint", "DMMono-Medium.ttf", "OFL-DMMono.txt")]
     elif font == "familjen-grotesk":
-        names = ("FamiljenGrotesk-SemiBold.ttf", "OFL-FamiljenGrotesk.txt")
+        pairs = [("misprint", "FamiljenGrotesk-SemiBold.ttf", "OFL-FamiljenGrotesk.txt")]
+    elif font == "gabarito-space-mono":
+        pairs = [("papercut", "Gabarito-SemiBold.ttf", "OFL-Gabarito.txt"),
+                 ("pop-cast", "SpaceMono-Bold.ttf", "OFL-SpaceMono.txt")]
     else:
         raise PluginError("unknown sharedFont")
-    source = folder.parent / "misprint" / "fonts"
     files = {}
-    for name in names:
-        path = source / name
-        dest = f"fonts/{name}"
-        if source.parent.is_symlink() or source.is_symlink() or path.is_symlink() or not path.is_file():
-            raise PluginError(f"missing shared font file: {name}")
-        if (folder / dest).exists():
-            raise PluginError(f"shared font would overwrite {dest}")
-        files[dest] = path
+    for owner, face, licence in pairs:
+        source = folder.parent / owner / "fonts"
+        for name in (face, licence):
+            path = source / name
+            dest = f"fonts/{name}"
+            if source.parent.is_symlink() or source.is_symlink() or path.is_symlink() or not path.is_file():
+                raise PluginError(f"missing shared font file: {name}")
+            if (folder / dest).exists():
+                raise PluginError(f"shared font would overwrite {dest}")
+            files[dest] = path
     return files
 
 
