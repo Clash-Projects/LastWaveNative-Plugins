@@ -1,0 +1,51 @@
+// The native seek bar sits above this rail. Both see the same playhead
+// while running, and the same pointer fraction during a drag.
+uniform float2 resolution;
+uniform float2 touch;
+uniform float time;
+uniform float departure;
+uniform float progress;
+layout(color) uniform half4 accent;
+
+float carBody(float2 p, float extent) {
+    float nose = max(0.0, p.y * -0.74 + 4.0);
+    float2 b = abs(p) - float2(extent - 1.7, 6.1) + 2.3;
+    return length(max(b, float2(0.0))) + min(max(b.x, b.y), 0.0) - 2.3 + max(0.0, p.x + nose - extent + 2.0);
+}
+
+half4 main(float2 pixel) {
+    float2 sizePx = max(resolution, float2(1.0));
+    float unit = mix(48.0 / sizePx.y, 165.0 / sizePx.x, departure);
+    float2 q = float2(pixel.x, pixel.y - sizePx.y * 0.5) * unit;
+    float w = sizePx.x * unit;
+    float f = progress;
+    if (touch.x >= 0.0 && touch.x <= sizePx.x && touch.y >= 0.0 && touch.y <= sizePx.y) {
+        f = touch.x / sizePx.x;
+    }
+    if (departure > 0.5) f = clamp(time / 0.90, 0.0, 1.0);
+    float day = 1.0 - step(0.5, dot(accent.rgb, float3(0.23, 0.63, 0.14)));
+    float3 paint = accent.rgb;
+    float3 glass = mix(float3(0.025, 0.065, 0.17), float3(0.96, 0.98, 1.0), day);
+    float aa = unit * 0.82;
+    float head = mix(4.5, w - 4.5, f);
+    float station = (q.x - 4.5) / max(1.0, w - 9.0) * 6.0;
+    float dx = (fract(station + 0.5) - 0.5) * (w - 9.0) / 6.0;
+    float node = length(float2(dx, q.y));
+    float alpha = 0.66 * (1.0 - smoothstep(3.3 - aa, 3.3 + aa, node));
+    alpha = max(alpha, 0.36 * (1.0 - smoothstep(0.1, aa + 0.3, abs(q.y - 4.6))));
+    if (departure > 0.5) alpha = max(alpha, 1.0 - smoothstep(0.72, 1.24, abs(q.y)));
+    float extent = min(w * 0.19, 25.0);
+    float pos = mix(extent, w - extent, f);
+    float2 p = q - float2(pos, -10.0);
+    float d = carBody(p, extent);
+    float3 car = paint;
+    float window = step(0.29, fract((p.x + extent) / 5.7));
+    if (abs(p.y + 1.1) < 2.15 && abs(p.x) < extent - 4.1) car = mix(car, glass, window);
+    if (abs(p.x - extent + 7.0) < 3.2 && p.y < 0.65) car = glass;
+    if (abs(p.y - 3.12) < 0.76) car = mix(glass, paint, 0.22);
+    float mask = 1.0 - smoothstep(-aa, aa, d);
+    float glow = 0.19 * exp(-abs(d) * 0.36);
+    float3 c = mix(paint, car, mask);
+    alpha = max(alpha, max(glow, mask));
+    return half4(c * alpha, alpha);
+}
