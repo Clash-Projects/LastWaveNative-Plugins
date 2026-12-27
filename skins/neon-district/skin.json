@@ -17,8 +17,8 @@
     "detailLayout": "compact", "dropdown": "outlined", "motion": "fade", "motionFps": 24,
     "lyrics": {
       "style": "custom", "font": "fonts/Gabarito-SemiBold.ttf", "textSize": 27, "weight": 600, "align": "center",
-      "anchor": 0.4, "transition": 335, "gap": 22, "fade": 0.1, "lines": 0, "seek": true, "past": {"opacity": 0.71},
-      "current": {"color": "$lights"}, "next": {"opacity": 0.82}, "subLineSize": 16, "words": true,
+      "anchor": 0.4, "transition": 335, "gap": 22, "fade": 0.1, "lines": 0, "seek": true, "past": {"opacity": 0.83},
+      "current": {"color": "$lights"}, "next": {"opacity": 0.91}, "subLineSize": 16, "words": true,
       "word": {"animation": {"keyframes": [{"y": 0}, {"at": 0.55, "y": -1.8}, {"y": 0}]}},
       "textShader": "shaders/projector.agsl",
       "shader": {"file": "shaders/roofs.agsl", "behind": true, "animated": "$motion"}
@@ -37,7 +37,8 @@
     "animations": {
       "select": {"seconds": 0.3, "keyframes": [{"y": 3}, {"y": -2}, {"y": 0}]},
       "press": {"seconds": 0.16, "keyframes": [{"scale": 1}, {"scale": 0.92}, {"scale": 1}]}
-    }
+    },
+    "shader": {"file": "shaders/interchange.agsl", "uniforms": {"district": "$stop", "strip": 1}}
   },
   "menu": {"corner": 14, "borderWidth": 1, "borderColor": "#55{$lights}"},
   "sheet": {"corner": 22, "borderWidth": 1, "borderColor": "#55{$lights}", "handleColor": "$lights", "dim": 0.58},
@@ -69,7 +70,10 @@
             "appBackground": {"type": "gradient", "colors": ["#0F1A32", "#080F22", "#080F22"], "angle": 30},
             "navBar": {"colors": ["#1B2941", "#0F1A32", "#0F1A32"], "active": "#56F2E2", "ink": "#BBCDE6"},
             "miniPlayer": {"background": "#0F1A32", "foreground": "#F4F8FF"},
-            "startup": {"background": "#080F22", "color": "#56F2E2"}
+            "startup": {"background": "#080F22", "color": "#56F2E2"},
+            "sheet": {"surface": "#0F1A32", "ink": "#F4F8FF", "accent": "#56F2E2"},
+            "menu": {"surface": "#0F1A32", "ink": "#F4F8FF", "accent": "#56F2E2"},
+            "dialog": {"surface": "#0F1A32", "ink": "#F4F8FF", "accent": "#56F2E2"}
           }
         },
         {
@@ -90,7 +94,10 @@
             "appBackground": {"type": "gradient", "colors": ["#FFFCF3", "#FFF4DF", "#FFF4DF"], "angle": 30},
             "navBar": {"colors": ["#F1E5CE", "#FFFCF3", "#FFFCF3"], "active": "#9B2E13", "ink": "#514753"},
             "miniPlayer": {"background": "#FFFCF3", "foreground": "#232135"},
-            "startup": {"background": "#FFF4DF", "color": "#9B2E13"}
+            "startup": {"background": "#FFF4DF", "color": "#9B2E13"},
+            "sheet": {"surface": "#FFFCF3", "ink": "#232135", "accent": "#9B2E13"},
+            "menu": {"surface": "#FFFCF3", "ink": "#232135", "accent": "#9B2E13"},
+            "dialog": {"surface": "#FFFCF3", "ink": "#232135", "accent": "#9B2E13"}
           }
         },
         {
@@ -111,7 +118,10 @@
             "appBackground": {"type": "gradient", "colors": ["#211431", "#170E24", "#170E24"], "angle": 30},
             "navBar": {"colors": ["#322141", "#211431", "#211431"], "active": "#FF94D3", "ink": "#DAC0E6"},
             "miniPlayer": {"background": "#211431", "foreground": "#FFF4FF"},
-            "startup": {"background": "#170E24", "color": "#FF94D3"}
+            "startup": {"background": "#170E24", "color": "#FF94D3"},
+            "sheet": {"surface": "#211431", "ink": "#FFF4FF", "accent": "#FF94D3"},
+            "menu": {"surface": "#211431", "ink": "#FFF4FF", "accent": "#FF94D3"},
+            "dialog": {"surface": "#211431", "ink": "#FFF4FF", "accent": "#FF94D3"}
           }
         },
         {
@@ -132,7 +142,10 @@
             "appBackground": {"type": "gradient", "colors": ["#F7FCFF", "#E6F5FD", "#E6F5FD"], "angle": 30},
             "navBar": {"colors": ["#D5E7F5", "#F7FCFF", "#F7FCFF"], "active": "#004994", "ink": "#364D69"},
             "miniPlayer": {"background": "#F7FCFF", "foreground": "#081F3F"},
-            "startup": {"background": "#E6F5FD", "color": "#004994"}
+            "startup": {"background": "#E6F5FD", "color": "#004994"},
+            "sheet": {"surface": "#F7FCFF", "ink": "#081F3F", "accent": "#004994"},
+            "menu": {"surface": "#F7FCFF", "ink": "#081F3F", "accent": "#004994"},
+            "dialog": {"surface": "#F7FCFF", "ink": "#081F3F", "accent": "#004994"}
           }
         },
         {
@@ -153,7 +166,10 @@
             "appBackground": {"type": "gradient", "colors": ["#251914", "#18100E", "#18100E"], "angle": 30},
             "navBar": {"colors": ["#35251C", "#251914", "#251914"], "active": "#FFC65A", "ink": "#E2C6AE"},
             "miniPlayer": {"background": "#251914", "foreground": "#FFF7EA"},
-            "startup": {"background": "#18100E", "color": "#FFC65A"}
+            "startup": {"background": "#18100E", "color": "#FFC65A"},
+            "sheet": {"surface": "#251914", "ink": "#FFF7EA", "accent": "#FFC65A"},
+            "menu": {"surface": "#251914", "ink": "#FFF7EA", "accent": "#FFC65A"},
+            "dialog": {"surface": "#251914", "ink": "#FFF7EA", "accent": "#FFC65A"}
           }
         },
         {
@@ -174,7 +190,10 @@
             "appBackground": {"type": "gradient", "colors": ["#FAFFF7", "#EBF7EA", "#EBF7EA"], "angle": 30},
             "navBar": {"colors": ["#DCEBDB", "#FAFFF7", "#FAFFF7"], "active": "#00604B", "ink": "#365248"},
             "miniPlayer": {"background": "#FAFFF7", "foreground": "#102A25"},
-            "startup": {"background": "#EBF7EA", "color": "#00604B"}
+            "startup": {"background": "#EBF7EA", "color": "#00604B"},
+            "sheet": {"surface": "#FAFFF7", "ink": "#102A25", "accent": "#00604B"},
+            "menu": {"surface": "#FAFFF7", "ink": "#102A25", "accent": "#00604B"},
+            "dialog": {"surface": "#FAFFF7", "ink": "#102A25", "accent": "#00604B"}
           }
         },
         {
@@ -195,7 +214,10 @@
             "appBackground": {"type": "gradient", "colors": ["#191834", "#0C0B23", "#0C0B23"], "angle": 30},
             "navBar": {"colors": ["#292448", "#191834", "#191834"], "active": "#BDA9FF", "ink": "#CFC9F1"},
             "miniPlayer": {"background": "#191834", "foreground": "#F7F6FF"},
-            "startup": {"background": "#0C0B23", "color": "#BDA9FF"}
+            "startup": {"background": "#0C0B23", "color": "#BDA9FF"},
+            "sheet": {"surface": "#191834", "ink": "#F7F6FF", "accent": "#BDA9FF"},
+            "menu": {"surface": "#191834", "ink": "#F7F6FF", "accent": "#BDA9FF"},
+            "dialog": {"surface": "#191834", "ink": "#F7F6FF", "accent": "#BDA9FF"}
           }
         },
         {
@@ -216,7 +238,10 @@
             "appBackground": {"type": "gradient", "colors": ["#FFFAFC", "#FFF1F5", "#FFF1F5"], "angle": 30},
             "navBar": {"colors": ["#F4DEE8", "#FFFAFC", "#FFFAFC"], "active": "#802159", "ink": "#5F435F"},
             "miniPlayer": {"background": "#FFFAFC", "foreground": "#311931"},
-            "startup": {"background": "#FFF1F5", "color": "#802159"}
+            "startup": {"background": "#FFF1F5", "color": "#802159"},
+            "sheet": {"surface": "#FFFAFC", "ink": "#311931", "accent": "#802159"},
+            "menu": {"surface": "#FFFAFC", "ink": "#311931", "accent": "#802159"},
+            "dialog": {"surface": "#FFFAFC", "ink": "#311931", "accent": "#802159"}
           }
         }
       ],
@@ -273,6 +298,7 @@
     {"id": "route", "type": "text", "name": "Line", "default": "T1", "when": "$zone=custom"},
     {"id": "scene", "type": "text", "name": "City scene", "default": "shaders/tokyo.agsl", "when": "$zone=custom"},
     {"id": "corner", "type": "text", "name": "Corner radius", "default": "14", "when": "$zone=custom"},
+    {"id": "stop", "type": "text", "name": "Map position", "default": "0", "when": "$zone=custom"},
     {
       "id": "home", "type": "choice", "name": "Home section", "group": "Navigation", "default": "now",
       "choices": [
@@ -317,27 +343,27 @@
     "variants": [
       {
         "id": "tokyo", "name": "Tokyo Midnight",
-        "values": {"zone": "tokyo", "station": "Tokyo Midnight", "route": "T1", "scene": "shaders/tokyo.agsl", "corner": "14"},
+        "values": {"zone": "tokyo", "station": "Tokyo Midnight", "route": "T1", "scene": "shaders/tokyo.agsl", "corner": "14", "stop": "0"},
         "patch": {"artwork": {"shape": "square", "corner": 0}}
       },
       {
         "id": "skyline", "name": "Skyline",
-        "values": {"zone": "skyline", "station": "Skyline", "route": "S2", "scene": "shaders/skyline.agsl", "corner": "36"},
+        "values": {"zone": "skyline", "station": "Skyline", "route": "S2", "scene": "shaders/skyline.agsl", "corner": "36", "stop": "1"},
         "patch": {"artwork": {"shape": "circle", "corner": 0}}
       },
       {
         "id": "metro", "name": "Underground",
-        "values": {"zone": "metro", "station": "Underground", "route": "U3", "scene": "shaders/metro.agsl", "corner": "5"},
+        "values": {"zone": "metro", "station": "Underground", "route": "U3", "scene": "shaders/metro.agsl", "corner": "5", "stop": "2"},
         "patch": {"artwork": {"shape": "square", "corner": 0}}
       },
       {
         "id": "garden", "name": "Solarpunk",
-        "values": {"zone": "garden", "station": "Solarpunk", "route": "G4", "scene": "shaders/garden.agsl", "corner": "26"},
+        "values": {"zone": "garden", "station": "Solarpunk", "route": "G4", "scene": "shaders/garden.agsl", "corner": "26", "stop": "3"},
         "patch": {"artwork": {"shape": "rounded", "corner": 16}}
       },
       {
         "id": "storm", "name": "Cyberstorm",
-        "values": {"zone": "storm", "station": "Cyberstorm", "route": "C5", "scene": "shaders/storm.agsl", "corner": "8"},
+        "values": {"zone": "storm", "station": "Cyberstorm", "route": "C5", "scene": "shaders/storm.agsl", "corner": "8", "stop": "4"},
         "patch": {"artwork": {"shape": "square", "corner": 0}}
       }
     ],
@@ -1245,8 +1271,11 @@
     {
       "id": "map", "title": "City Map", "inSettings": true,
       "blocks": [
-        {"type": "shader", "height": 94, "corner": 13, "shader": {"file": "shaders/panorama.agsl", "animated": "$motion"}},
-        {"type": "heading", "text": "Choose a line", "size": 21},
+        {
+          "type": "shader", "height": 100, "corner": 14,
+          "shader": {"file": "shaders/interchange.agsl", "animated": "$motion", "uniforms": {"district": "$stop"}}
+        },
+        {"type": "heading", "text": "{$route}  /  {$station}", "size": 21},
         {"type": "styles"},
         {"type": "text", "text": "T1   Swipe across the signs to shift the rain-soaked street.", "size": 14, "when": "$zone=tokyo", "color": "$lights"},
         {
