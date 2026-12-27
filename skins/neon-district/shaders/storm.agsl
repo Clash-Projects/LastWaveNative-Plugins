@@ -1,0 +1,87 @@
+// C5 · Electric weather. A continuous discharge between two antennae,
+// with small secondary branches. Only the path brightens, never the sky.
+uniform float2 resolution;
+uniform float2 touch;
+uniform float time;
+uniform float bass, mid, treble;
+uniform float energy;
+layout(color) uniform half4 accent;
+
+float noiseAt(float2 v) {
+    float3 h = fract(v.xyx * float3(0.1031, 0.1030, 0.0973));
+    h += dot(h, h.yzx + 33.33);
+    return fract((h.x + h.y) * h.z);
+}
+
+float rect(float2 p, float2 halfSize) {
+    float2 d = abs(p) - halfSize;
+    return max(d.x, d.y);
+}
+
+float edgeAt(float d, float aa) {
+    return 1.0 - smoothstep(-aa, aa, d);
+}
+
+float jag(float v) {
+    float n = floor(v);
+    return mix(noiseAt(float2(n, 4.0)), noiseAt(float2(n + 1.0, 4.0)), fract(v)) - 0.5;
+}
+
+float bolt(float2 p, float t, float aa) {
+    float h = p.y;
+    float sway = 0.049 * sin(3.0 * h + t) + 0.037 * sin(14.0 * h - t);
+    float bend = 0.113 * jag(h * 16.0 + t) + 0.042 * jag(h * 44.0 - t) + 0.015 * jag(h * 133.0 + t);
+    float x = p.x - sway - bend;
+    float branch = abs(x - 0.17 * fract(h * 3.0 + t * 0.16) - 0.021 * jag(h * 85.0));
+    float d = min(abs(x), branch + 0.003);
+    return 0.82 * exp(-d * 79.0) + 0.99 * edgeAt(d - 0.0016, aa);
+}
+
+half4 main(float2 pixel) {
+    float2 sizePx = max(resolution, float2(1.0));
+    float2 uv = pixel / sizePx;
+    float2 q = (pixel - sizePx * 0.5) / sizePx.x;
+    float aa = 1.1 / sizePx.x;
+    float day = 1.0 - step(0.50, dot(accent.rgb, float3(0.23, 0.63, 0.14)));
+    float2 finger = float2(0.0);
+    if (touch.x >= 0.0 && touch.y >= 0.0 && touch.x <= sizePx.x && touch.y <= sizePx.y) {
+        finger = touch / sizePx - 0.5;
+    }
+    float t = 0.81 * time;
+    float3 violet = mix(float3(0.33, 0.058, 0.69), float3(0.42, 0.43, 0.81), day);
+    float3 dark = mix(float3(0.036, 0.021, 0.116), float3(0.31, 0.19, 0.49), day);
+    float3 light = mix(accent.rgb, float3(0.78, 0.84, 1.0), 0.42 + 0.45 * day);
+    float3 arc = float3(0.50, 0.24, 1.0);
+    float2 p = q + 0.09 * finger;
+    float2 a = abs(p);
+    float3 c = mix(dark, violet, 0.34 + 0.35 * sin(uv.y * 3.0));
+    c += 0.53 * float3(0.97, 0.17, 0.66) * exp(-abs(uv.y - 0.61) * 6.5);
+    c += day * float3(0.46, 0.56, 0.52) * (1.0 - uv.y);
+    float id = floor(p.x * 21.0);
+    float roof = 0.36 + 0.30 * noiseAt(float2(id, 3.0));
+    float col = fract(p.x * 21.0);
+    if (uv.y > roof + 0.031 * col) {
+        c *= 0.42 + 0.13 * col;
+        c += light * step(0.89, col) * step(0.24, fract(p.y * 65.0)) * (0.38 + mid * energy);
+    }
+    if (uv.y > 0.70) {
+        float depth = 1.0 / (uv.y - 0.60);
+        float grid = min(abs(fract(p.x * depth * 3.0) - 0.5), abs(fract(depth * 1.45 + t) - 0.5));
+        c = dark * 0.62 + violet * exp(-grid * 23.0) * (0.68 + bass * energy);
+    }
+    float2 path = float2(a.x - 0.351 + 0.16 * finger.x, p.y + step(0.0, p.x) * 7.3);
+    float electricity = bolt(path, t, aa) * (0.67 + treble * energy * 0.46);
+    c += (0.44 * light + 0.81 * arc) * electricity;
+    float diamond = abs(q.x) + abs(q.y);
+    float channel = abs(diamond - 0.403);
+    c += light * (edgeAt(channel - 0.002, aa) + 0.31 * exp(-channel * 94.0));
+    float marks = step(0.58, fract((q.x + t * 0.023) * 72.0));
+    c += light * marks * edgeAt(abs(diamond - 0.429) - 0.008, aa) * 0.54;
+    float frame = rect(q, float2(0.185));
+    c = mix(c, dark * 0.61, edgeAt(frame - 0.021, aa));
+    float corner = smoothstep(0.118, 0.121, min(abs(q.x), abs(q.y)));
+    c += light * edgeAt(abs(frame - 0.014) - 0.0045, aa) * (0.13 + 0.99 * corner);
+    c += violet * exp(-abs(frame - 0.002) * 110.0);
+    c *= 0.95 + 0.05 * cos(uv.y * 710.0 + 4.0 * t);
+    return half4(min(c, float3(1.0)), 1.0);
+}
