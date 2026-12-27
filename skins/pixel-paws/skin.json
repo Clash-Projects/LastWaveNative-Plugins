@@ -557,22 +557,33 @@
             "type": "stack",
             "children": [
              {
-              "type": "shader",
-              "shader": {
-               "file": "shaders/seek.agsl",
-               "animated": true
-              },
-              "minHeight": 36,
-              "maxHeight": 36,
-              "width": 1
+              "type": "column",
+              "children": [
+               {
+                "type": "shader",
+                "shader": {
+                 "file": "shaders/seek.agsl",
+                 "animated": true
+                },
+                "minHeight": 36,
+                "maxHeight": 36,
+                "width": 1
+               },
+               {
+                "type": "spacer",
+                "weight": 1
+               }
+              ],
+              "width": 1,
+              "minHeight": 100,
+              "maxHeight": 100
              },
              {
               "type": "column",
               "children": [
                {
                 "type": "spacer",
-                "minHeight": 18,
-                "maxHeight": 18
+                "weight": 0.9
                },
                {
                 "type": "progress",
@@ -581,17 +592,22 @@
                 "thickness": 8,
                 "track": "#4DA08FA6",
                 "width": 1
+               },
+               {
+                "type": "spacer",
+                "weight": 1.7
                }
               ],
-              "width": 1
+              "width": 1,
+              "minHeight": 100,
+              "maxHeight": 100
              },
              {
               "type": "column",
               "children": [
                {
                 "type": "spacer",
-                "minHeight": 52,
-                "maxHeight": 52
+                "weight": 1
                },
                {
                 "type": "row",
@@ -645,13 +661,14 @@
                 "gap": 6
                }
               ],
-              "width": 1
+              "width": 1,
+              "minHeight": 100,
+              "maxHeight": 100
              }
             ],
             "width": 1,
             "minHeight": 100,
-            "maxHeight": 100,
-            "align": "start"
+            "maxHeight": 100
            },
            {
             "type": "row",
@@ -1500,22 +1517,33 @@
              "type": "stack",
              "children": [
               {
-               "type": "shader",
-               "shader": {
-                "file": "shaders/seek.agsl",
-                "animated": true
-               },
-               "minHeight": 36,
-               "maxHeight": 36,
-               "width": 1
+               "type": "column",
+               "children": [
+                {
+                 "type": "shader",
+                 "shader": {
+                  "file": "shaders/seek.agsl",
+                  "animated": true
+                 },
+                 "minHeight": 36,
+                 "maxHeight": 36,
+                 "width": 1
+                },
+                {
+                 "type": "spacer",
+                 "weight": 1
+                }
+               ],
+               "width": 1,
+               "minHeight": 100,
+               "maxHeight": 100
               },
               {
                "type": "column",
                "children": [
                 {
                  "type": "spacer",
-                 "minHeight": 18,
-                 "maxHeight": 18
+                 "weight": 0.9
                 },
                 {
                  "type": "progress",
@@ -1524,17 +1552,22 @@
                  "thickness": 8,
                  "track": "#4DA08FA6",
                  "width": 1
+                },
+                {
+                 "type": "spacer",
+                 "weight": 1.7
                 }
                ],
-               "width": 1
+               "width": 1,
+               "minHeight": 100,
+               "maxHeight": 100
               },
               {
                "type": "column",
                "children": [
                 {
                  "type": "spacer",
-                 "minHeight": 52,
-                 "maxHeight": 52
+                 "weight": 1
                 },
                 {
                  "type": "row",
@@ -1588,13 +1621,14 @@
                  "gap": 6
                 }
                ],
-               "width": 1
+               "width": 1,
+               "minHeight": 100,
+               "maxHeight": 100
               }
              ],
              "width": 1,
              "minHeight": 100,
-             "maxHeight": 100,
-             "align": "start"
+             "maxHeight": 100
             },
             {
              "type": "row",
@@ -2292,22 +2326,33 @@
                 "type": "stack",
                 "children": [
                  {
-                  "type": "shader",
-                  "shader": {
-                   "file": "shaders/seek.agsl",
-                   "animated": true
-                  },
-                  "minHeight": 36,
-                  "maxHeight": 36,
-                  "width": 1
+                  "type": "column",
+                  "children": [
+                   {
+                    "type": "shader",
+                    "shader": {
+                     "file": "shaders/seek.agsl",
+                     "animated": true
+                    },
+                    "minHeight": 36,
+                    "maxHeight": 36,
+                    "width": 1
+                   },
+                   {
+                    "type": "spacer",
+                    "weight": 1
+                   }
+                  ],
+                  "width": 1,
+                  "minHeight": 100,
+                  "maxHeight": 100
                  },
                  {
                   "type": "column",
                   "children": [
                    {
                     "type": "spacer",
-                    "minHeight": 18,
-                    "maxHeight": 18
+                    "weight": 0.9
                    },
                    {
                     "type": "progress",
@@ -2316,17 +2361,22 @@
                     "thickness": 8,
                     "track": "#4DA08FA6",
                     "width": 1
+                   },
+                   {
+                    "type": "spacer",
+                    "weight": 1.7
                    }
                   ],
-                  "width": 1
+                  "width": 1,
+                  "minHeight": 100,
+                  "maxHeight": 100
                  },
                  {
                   "type": "column",
                   "children": [
                    {
                     "type": "spacer",
-                    "minHeight": 52,
-                    "maxHeight": 52
+                    "weight": 1
                    },
                    {
                     "type": "row",
@@ -2380,13 +2430,14 @@
                     "gap": 6
                    }
                   ],
-                  "width": 1
+                  "width": 1,
+                  "minHeight": 100,
+                  "maxHeight": 100
                  }
                 ],
                 "width": 1,
                 "minHeight": 100,
-                "maxHeight": 100,
-                "align": "start"
+                "maxHeight": 100
                },
                {
                 "type": "row",
@@ -2872,22 +2923,33 @@
             "type": "stack",
             "children": [
              {
-              "type": "shader",
-              "shader": {
-               "file": "shaders/seek.agsl",
-               "animated": true
-              },
-              "minHeight": 36,
-              "maxHeight": 36,
-              "width": 1
+              "type": "column",
+              "children": [
+               {
+                "type": "shader",
+                "shader": {
+                 "file": "shaders/seek.agsl",
+                 "animated": true
+                },
+                "minHeight": 36,
+                "maxHeight": 36,
+                "width": 1
+               },
+               {
+                "type": "spacer",
+                "weight": 1
+               }
+              ],
+              "width": 1,
+              "minHeight": 100,
+              "maxHeight": 100
              },
              {
               "type": "column",
               "children": [
                {
                 "type": "spacer",
-                "minHeight": 18,
-                "maxHeight": 18
+                "weight": 0.9
                },
                {
                 "type": "progress",
@@ -2896,17 +2958,22 @@
                 "thickness": 8,
                 "track": "#4DA08FA6",
                 "width": 1
+               },
+               {
+                "type": "spacer",
+                "weight": 1.7
                }
               ],
-              "width": 1
+              "width": 1,
+              "minHeight": 100,
+              "maxHeight": 100
              },
              {
               "type": "column",
               "children": [
                {
                 "type": "spacer",
-                "minHeight": 52,
-                "maxHeight": 52
+                "weight": 1
                },
                {
                 "type": "row",
@@ -2960,13 +3027,14 @@
                 "gap": 6
                }
               ],
-              "width": 1
+              "width": 1,
+              "minHeight": 100,
+              "maxHeight": 100
              }
             ],
             "width": 1,
             "minHeight": 100,
-            "maxHeight": 100,
-            "align": "start"
+            "maxHeight": 100
            },
            {
             "type": "row",
@@ -3815,22 +3883,33 @@
              "type": "stack",
              "children": [
               {
-               "type": "shader",
-               "shader": {
-                "file": "shaders/seek.agsl",
-                "animated": true
-               },
-               "minHeight": 36,
-               "maxHeight": 36,
-               "width": 1
+               "type": "column",
+               "children": [
+                {
+                 "type": "shader",
+                 "shader": {
+                  "file": "shaders/seek.agsl",
+                  "animated": true
+                 },
+                 "minHeight": 36,
+                 "maxHeight": 36,
+                 "width": 1
+                },
+                {
+                 "type": "spacer",
+                 "weight": 1
+                }
+               ],
+               "width": 1,
+               "minHeight": 100,
+               "maxHeight": 100
               },
               {
                "type": "column",
                "children": [
                 {
                  "type": "spacer",
-                 "minHeight": 18,
-                 "maxHeight": 18
+                 "weight": 0.9
                 },
                 {
                  "type": "progress",
@@ -3839,17 +3918,22 @@
                  "thickness": 8,
                  "track": "#4DA08FA6",
                  "width": 1
+                },
+                {
+                 "type": "spacer",
+                 "weight": 1.7
                 }
                ],
-               "width": 1
+               "width": 1,
+               "minHeight": 100,
+               "maxHeight": 100
               },
               {
                "type": "column",
                "children": [
                 {
                  "type": "spacer",
-                 "minHeight": 52,
-                 "maxHeight": 52
+                 "weight": 1
                 },
                 {
                  "type": "row",
@@ -3903,13 +3987,14 @@
                  "gap": 6
                 }
                ],
-               "width": 1
+               "width": 1,
+               "minHeight": 100,
+               "maxHeight": 100
               }
              ],
              "width": 1,
              "minHeight": 100,
-             "maxHeight": 100,
-             "align": "start"
+             "maxHeight": 100
             },
             {
              "type": "row",
@@ -4607,22 +4692,33 @@
                 "type": "stack",
                 "children": [
                  {
-                  "type": "shader",
-                  "shader": {
-                   "file": "shaders/seek.agsl",
-                   "animated": true
-                  },
-                  "minHeight": 36,
-                  "maxHeight": 36,
-                  "width": 1
+                  "type": "column",
+                  "children": [
+                   {
+                    "type": "shader",
+                    "shader": {
+                     "file": "shaders/seek.agsl",
+                     "animated": true
+                    },
+                    "minHeight": 36,
+                    "maxHeight": 36,
+                    "width": 1
+                   },
+                   {
+                    "type": "spacer",
+                    "weight": 1
+                   }
+                  ],
+                  "width": 1,
+                  "minHeight": 100,
+                  "maxHeight": 100
                  },
                  {
                   "type": "column",
                   "children": [
                    {
                     "type": "spacer",
-                    "minHeight": 18,
-                    "maxHeight": 18
+                    "weight": 0.9
                    },
                    {
                     "type": "progress",
@@ -4631,17 +4727,22 @@
                     "thickness": 8,
                     "track": "#4DA08FA6",
                     "width": 1
+                   },
+                   {
+                    "type": "spacer",
+                    "weight": 1.7
                    }
                   ],
-                  "width": 1
+                  "width": 1,
+                  "minHeight": 100,
+                  "maxHeight": 100
                  },
                  {
                   "type": "column",
                   "children": [
                    {
                     "type": "spacer",
-                    "minHeight": 52,
-                    "maxHeight": 52
+                    "weight": 1
                    },
                    {
                     "type": "row",
@@ -4695,13 +4796,14 @@
                     "gap": 6
                    }
                   ],
-                  "width": 1
+                  "width": 1,
+                  "minHeight": 100,
+                  "maxHeight": 100
                  }
                 ],
                 "width": 1,
                 "minHeight": 100,
-                "maxHeight": 100,
-                "align": "start"
+                "maxHeight": 100
                },
                {
                 "type": "row",
@@ -5492,22 +5594,33 @@
        "type": "stack",
        "children": [
         {
-         "type": "shader",
-         "shader": {
-          "file": "shaders/seek.agsl",
-          "animated": true
-         },
-         "minHeight": 36,
-         "maxHeight": 36,
-         "width": 1
+         "type": "column",
+         "children": [
+          {
+           "type": "shader",
+           "shader": {
+            "file": "shaders/seek.agsl",
+            "animated": true
+           },
+           "minHeight": 36,
+           "maxHeight": 36,
+           "width": 1
+          },
+          {
+           "type": "spacer",
+           "weight": 1
+          }
+         ],
+         "width": 1,
+         "minHeight": 100,
+         "maxHeight": 100
         },
         {
          "type": "column",
          "children": [
           {
            "type": "spacer",
-           "minHeight": 18,
-           "maxHeight": 18
+           "weight": 0.9
           },
           {
            "type": "progress",
@@ -5516,17 +5629,22 @@
            "thickness": 8,
            "track": "#4DA08FA6",
            "width": 1
+          },
+          {
+           "type": "spacer",
+           "weight": 1.7
           }
          ],
-         "width": 1
+         "width": 1,
+         "minHeight": 100,
+         "maxHeight": 100
         },
         {
          "type": "column",
          "children": [
           {
            "type": "spacer",
-           "minHeight": 52,
-           "maxHeight": 52
+           "weight": 1
           },
           {
            "type": "row",
@@ -5580,13 +5698,14 @@
            "gap": 6
           }
          ],
-         "width": 1
+         "width": 1,
+         "minHeight": 100,
+         "maxHeight": 100
         }
        ],
        "width": 1,
        "minHeight": 100,
-       "maxHeight": 100,
-       "align": "start"
+       "maxHeight": 100
       },
       {
        "type": "row",
@@ -6246,22 +6365,33 @@
           "type": "stack",
           "children": [
            {
-            "type": "shader",
-            "shader": {
-             "file": "shaders/seek.agsl",
-             "animated": true
-            },
-            "minHeight": 36,
-            "maxHeight": 36,
-            "width": 1
+            "type": "column",
+            "children": [
+             {
+              "type": "shader",
+              "shader": {
+               "file": "shaders/seek.agsl",
+               "animated": true
+              },
+              "minHeight": 36,
+              "maxHeight": 36,
+              "width": 1
+             },
+             {
+              "type": "spacer",
+              "weight": 1
+             }
+            ],
+            "width": 1,
+            "minHeight": 100,
+            "maxHeight": 100
            },
            {
             "type": "column",
             "children": [
              {
               "type": "spacer",
-              "minHeight": 18,
-              "maxHeight": 18
+              "weight": 0.9
              },
              {
               "type": "progress",
@@ -6270,17 +6400,22 @@
               "thickness": 8,
               "track": "#4DA08FA6",
               "width": 1
+             },
+             {
+              "type": "spacer",
+              "weight": 1.7
              }
             ],
-            "width": 1
+            "width": 1,
+            "minHeight": 100,
+            "maxHeight": 100
            },
            {
             "type": "column",
             "children": [
              {
               "type": "spacer",
-              "minHeight": 52,
-              "maxHeight": 52
+              "weight": 1
              },
              {
               "type": "row",
@@ -6334,13 +6469,14 @@
               "gap": 6
              }
             ],
-            "width": 1
+            "width": 1,
+            "minHeight": 100,
+            "maxHeight": 100
            }
           ],
           "width": 1,
           "minHeight": 100,
-          "maxHeight": 100,
-          "align": "start"
+          "maxHeight": 100
          },
          {
           "type": "row",
@@ -6910,22 +7046,33 @@
         "type": "stack",
         "children": [
          {
-          "type": "shader",
-          "shader": {
-           "file": "shaders/seek.agsl",
-           "animated": true
-          },
-          "minHeight": 36,
-          "maxHeight": 36,
-          "width": 1
+          "type": "column",
+          "children": [
+           {
+            "type": "shader",
+            "shader": {
+             "file": "shaders/seek.agsl",
+             "animated": true
+            },
+            "minHeight": 36,
+            "maxHeight": 36,
+            "width": 1
+           },
+           {
+            "type": "spacer",
+            "weight": 1
+           }
+          ],
+          "width": 1,
+          "minHeight": 100,
+          "maxHeight": 100
          },
          {
           "type": "column",
           "children": [
            {
             "type": "spacer",
-            "minHeight": 18,
-            "maxHeight": 18
+            "weight": 0.9
            },
            {
             "type": "progress",
@@ -6934,17 +7081,22 @@
             "thickness": 8,
             "track": "#4DA08FA6",
             "width": 1
+           },
+           {
+            "type": "spacer",
+            "weight": 1.7
            }
           ],
-          "width": 1
+          "width": 1,
+          "minHeight": 100,
+          "maxHeight": 100
          },
          {
           "type": "column",
           "children": [
            {
             "type": "spacer",
-            "minHeight": 52,
-            "maxHeight": 52
+            "weight": 1
            },
            {
             "type": "row",
@@ -6998,13 +7150,14 @@
             "gap": 6
            }
           ],
-          "width": 1
+          "width": 1,
+          "minHeight": 100,
+          "maxHeight": 100
          }
         ],
         "width": 1,
         "minHeight": 100,
-        "maxHeight": 100,
-        "align": "start"
+        "maxHeight": 100
        },
        {
         "type": "row",
@@ -7702,22 +7855,33 @@
            "type": "stack",
            "children": [
             {
-             "type": "shader",
-             "shader": {
-              "file": "shaders/seek.agsl",
-              "animated": true
-             },
-             "minHeight": 36,
-             "maxHeight": 36,
-             "width": 1
+             "type": "column",
+             "children": [
+              {
+               "type": "shader",
+               "shader": {
+                "file": "shaders/seek.agsl",
+                "animated": true
+               },
+               "minHeight": 36,
+               "maxHeight": 36,
+               "width": 1
+              },
+              {
+               "type": "spacer",
+               "weight": 1
+              }
+             ],
+             "width": 1,
+             "minHeight": 100,
+             "maxHeight": 100
             },
             {
              "type": "column",
              "children": [
               {
                "type": "spacer",
-               "minHeight": 18,
-               "maxHeight": 18
+               "weight": 0.9
               },
               {
                "type": "progress",
@@ -7726,17 +7890,22 @@
                "thickness": 8,
                "track": "#4DA08FA6",
                "width": 1
+              },
+              {
+               "type": "spacer",
+               "weight": 1.7
               }
              ],
-             "width": 1
+             "width": 1,
+             "minHeight": 100,
+             "maxHeight": 100
             },
             {
              "type": "column",
              "children": [
               {
                "type": "spacer",
-               "minHeight": 52,
-               "maxHeight": 52
+               "weight": 1
               },
               {
                "type": "row",
@@ -7790,13 +7959,14 @@
                "gap": 6
               }
              ],
-             "width": 1
+             "width": 1,
+             "minHeight": 100,
+             "maxHeight": 100
             }
            ],
            "width": 1,
            "minHeight": 100,
-           "maxHeight": 100,
-           "align": "start"
+           "maxHeight": 100
           },
           {
            "type": "row",
