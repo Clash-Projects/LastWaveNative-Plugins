@@ -272,7 +272,45 @@
     {"id": "station", "type": "text", "name": "Stop name", "default": "Tokyo Midnight", "when": "$zone=custom"},
     {"id": "route", "type": "text", "name": "Line", "default": "T1", "when": "$zone=custom"},
     {"id": "scene", "type": "text", "name": "City scene", "default": "shaders/tokyo.agsl", "when": "$zone=custom"},
-    {"id": "corner", "type": "text", "name": "Corner radius", "default": "14", "when": "$zone=custom"}
+    {"id": "corner", "type": "text", "name": "Corner radius", "default": "14", "when": "$zone=custom"},
+    {
+      "id": "home", "type": "choice", "name": "Home section", "group": "Navigation", "default": "now",
+      "choices": [
+        {"id": "now", "name": "Central"},
+        {"id": "air", "name": "On repeat"},
+        {"id": "out", "name": "Explore"}
+      ]
+    },
+    {
+      "id": "library", "type": "choice", "name": "Library section", "group": "Navigation", "default": "lists",
+      "choices": [
+        {"id": "lists", "name": "Playlists"},
+        {"id": "stars", "name": "Liked"},
+        {"id": "files", "name": "Local"},
+        {"id": "offline", "name": "Downloads"}
+      ]
+    },
+    {
+      "id": "pages", "type": "choice", "name": "Home, Library and artists", "group": "Navigation", "default": "city",
+      "choices": [
+        {"id": "city", "name": "District"},
+        {"id": "app", "name": "LastWave"}
+      ]
+    },
+    {
+      "id": "search", "type": "choice", "name": "Search", "group": "Navigation", "default": "city",
+      "choices": [
+        {"id": "city", "name": "District"},
+        {"id": "app", "name": "LastWave"}
+      ]
+    },
+    {
+      "id": "details", "type": "choice", "name": "Albums and playlists", "group": "Navigation", "default": "compact",
+      "choices": [
+        {"id": "compact", "name": "Compact"},
+        {"id": "poster", "name": "Billboard"}
+      ]
+    }
   ],
   "player": {
     "name": "Neon District",
@@ -985,5 +1023,237 @@
       }
     ]
   },
-  "players": []
+  "players": [],
+  "pages": [
+    {
+      "id": "central", "replace": "home", "title": "Central", "when": "$pages=city", "header": false,
+      "blocks": [
+        {
+          "type": "row", "gap": 9,
+          "blocks": [
+            {"type": "heading", "text": "Neon District", "size": 24, "weight": 1.6},
+            {"type": "card", "corner": 13, "padding": 14, "gap": 6, "go": "page:map", "blocks": [{"type": "heading", "text": "City Map", "size": 16}]}
+          ]
+        },
+        {"type": "shader", "height": 113, "corner": 13, "shader": {"file": "shaders/panorama.agsl", "animated": "$motion"}},
+        {"type": "search", "text": "Find a song, artist or playlist", "corner": 12},
+        {"type": "tabs", "setting": "home"},
+        {"type": "speeddial", "when": "$home=now"},
+        {
+          "type": "card", "corner": 16, "padding": 12, "gap": 5, "when": "$home=now",
+          "blocks": [
+            {
+              "type": "row", "gap": 9,
+              "blocks": [
+                {"type": "heading", "text": "Billboards", "size": 20, "weight": 1.6},
+                {"type": "button", "text": "Releases", "go": "releases", "corner": 12, "align": "center"}
+              ]
+            },
+            {"type": "shader", "corner": 0, "height": 22, "shader": "shaders/canopy.agsl"},
+            {"type": "albums", "source": "feed", "corner": 4, "layout": "row", "height": 148, "gap": 12, "limit": 20},
+            {"type": "divider", "color": "#55{$lights}"}
+          ]
+        },
+        {"type": "feed", "when": "$home=now"},
+        {
+          "type": "card", "corner": 16, "padding": 12, "gap": 5, "when": "$home=air",
+          "blocks": [
+            {
+              "type": "row", "gap": 9,
+              "blocks": [
+                {"type": "heading", "text": "Billboards", "size": 20, "weight": 1.6},
+                {"type": "button", "text": "Releases", "go": "releases", "corner": 12, "align": "center"}
+              ]
+            },
+            {"type": "shader", "corner": 0, "height": 22, "shader": "shaders/canopy.agsl"},
+            {"type": "albums", "source": "top", "corner": 4, "layout": "row", "height": 148, "gap": 12, "limit": 20},
+            {"type": "divider", "color": "#55{$lights}"}
+          ]
+        },
+        {
+          "type": "artists", "source": "top", "text": "Your headliners", "corner": 96, "layout": "row", "height": 138,
+          "gap": 12, "limit": 20, "when": "$home=air"
+        },
+        {"type": "songs", "source": "recent", "text": "Recently played", "corner": 7, "when": "$home=air", "limit": 60},
+        {"type": "explore", "when": "$home=out"},
+        {
+          "type": "playlists", "source": "feed", "text": "Guest playlists", "corner": 7, "layout": "row", "height": 138,
+          "gap": 12, "limit": 20, "when": "$home=out"
+        },
+        {"type": "links", "when": "$home=out", "links": ["discover", "genres", "moods", "podcasts", "releases"]},
+        {"type": "divider", "color": "#55{$lights}"},
+        {
+          "type": "row", "gap": 9,
+          "blocks": [
+            {"type": "card", "corner": 13, "padding": 14, "gap": 6, "go": "settings", "blocks": [{"type": "heading", "text": "Settings", "size": 16}]},
+            {"type": "card", "corner": 13, "padding": 14, "gap": 6, "go": "downloads", "blocks": [{"type": "heading", "text": "Downloads", "size": 16}]}
+          ]
+        },
+        {"type": "space", "height": 26}
+      ]
+    },
+    {
+      "id": "districts", "replace": "library", "title": "Library", "when": "$pages=city", "header": false,
+      "blocks": [
+        {
+          "type": "row", "gap": 9,
+          "blocks": [
+            {"type": "heading", "text": "Library", "size": 24, "weight": 1.6},
+            {"type": "card", "corner": 13, "padding": 14, "gap": 6, "go": "page:map", "blocks": [{"type": "heading", "text": "City Map", "size": 16}]}
+          ]
+        },
+        {
+          "type": "row", "gap": 9,
+          "blocks": [
+            {
+              "type": "card", "corner": 13, "padding": 14, "gap": 6, "go": "liked",
+              "blocks": [
+                {"type": "heading", "text": "01", "size": 11, "color": "$lights"},
+                {"type": "heading", "text": "Liked", "size": 16}
+              ]
+            },
+            {
+              "type": "card", "corner": 13, "padding": 14, "gap": 6, "go": "downloads",
+              "blocks": [
+                {"type": "heading", "text": "02", "size": 11, "color": "$lights"},
+                {"type": "heading", "text": "Offline", "size": 16}
+              ]
+            },
+            {
+              "type": "card", "corner": 13, "padding": 14, "gap": 6, "go": "local",
+              "blocks": [
+                {"type": "heading", "text": "03", "size": 11, "color": "$lights"},
+                {"type": "heading", "text": "Local", "size": 16}
+              ]
+            }
+          ]
+        },
+        {"type": "tabs", "setting": "library"},
+        {"type": "heading", "text": "Playlist districts", "size": 21, "when": "$library=lists"},
+        {"type": "text", "text": "Use the palette button to create or edit playlists.", "size": 14, "when": "$library=lists"},
+        {"type": "playlists", "source": "library", "corner": 12, "layout": "grid", "columns": 2, "limit": 500, "gap": 14, "when": "$library=lists"},
+        {"type": "songs", "source": "liked", "text": "Liked songs", "corner": 7, "when": "$library=stars", "limit": 500},
+        {"type": "songs", "source": "local", "text": "Local tracks", "corner": 7, "when": "$library=files", "limit": 500},
+        {"type": "songs", "source": "downloads", "text": "Downloads", "corner": 7, "when": "$library=offline", "limit": 500},
+        {"type": "space", "height": 26}
+      ]
+    },
+    {
+      "id": "finder", "replace": "search", "title": "Search", "when": "$search=city",
+      "blocks": [
+        {"type": "search", "text": "Search the city", "corner": 12},
+        {"type": "songs", "source": "results", "corner": 7},
+        {"type": "albums", "source": "results", "corner": 7},
+        {"type": "artists", "source": "results", "corner": 96},
+        {"type": "playlists", "source": "results", "corner": 7},
+        {"type": "text", "text": "Use the palette button for all LastWave search tools.", "size": 14},
+        {"type": "divider", "color": "#55{$lights}"},
+        {
+          "type": "row", "gap": 9,
+          "blocks": [
+            {"type": "card", "corner": 13, "padding": 14, "gap": 6, "go": "discover", "blocks": [{"type": "heading", "text": "Discover", "size": 16}]},
+            {"type": "card", "corner": 13, "padding": 14, "gap": 6, "go": "genres", "blocks": [{"type": "heading", "text": "Genres", "size": 16}]},
+            {"type": "card", "corner": 13, "padding": 14, "gap": 6, "go": "moods", "blocks": [{"type": "heading", "text": "Moods", "size": 16}]}
+          ]
+        },
+        {"type": "space", "height": 26}
+      ]
+    },
+    {
+      "id": "artist", "replace": "artist", "title": "Artist", "when": "$pages=city",
+      "blocks": [
+        {"type": "header", "align": "center", "height": 170, "corner": 87},
+        {"type": "bio"},
+        {"type": "divider", "color": "#55{$lights}"},
+        {"type": "albums", "source": "this", "text": "Albums", "corner": 7, "layout": "row", "height": 138, "gap": 12, "limit": 20},
+        {"type": "albums", "source": "singles", "text": "Singles", "corner": 7, "layout": "row", "height": 138, "gap": 12, "limit": 20},
+        {"type": "songs", "source": "this", "text": "Tracks", "corner": 7},
+        {"type": "artists", "source": "this", "text": "Related artists", "corner": 96, "layout": "row", "height": 138, "gap": 12, "limit": 20},
+        {"type": "space", "height": 26}
+      ]
+    },
+    {
+      "id": "album", "replace": "album", "title": "Album", "when": "$details=poster",
+      "blocks": [
+        {"type": "shader", "height": 22, "corner": 0, "shader": "shaders/canopy.agsl"},
+        {"type": "header", "height": 201, "corner": 9, "align": "center"},
+        {"type": "divider", "color": "#55{$lights}"},
+        {"type": "songs", "source": "this", "text": "Tracks", "corner": 7, "covers": false},
+        {"type": "albums", "source": "this", "text": "Other versions", "corner": 7, "layout": "row", "height": 138, "gap": 12, "limit": 20},
+        {"type": "space", "height": 26}
+      ]
+    },
+    {
+      "id": "playlist", "replace": "playlist", "title": "Playlist", "when": "$details=poster",
+      "blocks": [
+        {"type": "shader", "height": 22, "corner": 0, "shader": "shaders/canopy.agsl"},
+        {"type": "header", "height": 201, "corner": 9, "align": "center"},
+        {"type": "text", "text": "Use the palette button to edit this playlist.", "size": 14},
+        {"type": "divider", "color": "#55{$lights}"},
+        {"type": "songs", "source": "this", "text": "Tracks", "corner": 7, "covers": true},
+        {"type": "space", "height": 26}
+      ]
+    },
+    {
+      "id": "map", "title": "City Map", "inSettings": true,
+      "blocks": [
+        {"type": "shader", "height": 94, "corner": 13, "shader": {"file": "shaders/panorama.agsl", "animated": "$motion"}},
+        {"type": "heading", "text": "Choose a line", "size": 21},
+        {"type": "styles"},
+        {"type": "text", "text": "T1   Swipe across the signs to shift the rain-soaked street.", "size": 14, "when": "$zone=tokyo", "color": "$lights"},
+        {
+          "type": "text", "text": "S2   The beacon tracks the song. Tower windows follow the music.", "size": 14,
+          "when": "$zone=skyline", "color": "$lights"
+        },
+        {"type": "text", "text": "U3   Watch the train pass behind the platform poster.", "size": 14, "when": "$zone=metro", "color": "$lights"},
+        {
+          "type": "text", "text": "G4   Turbines turn above the gardens. Follow lyrics below the sleeve.", "size": 14,
+          "when": "$zone=garden", "color": "$lights"
+        },
+        {"type": "text", "text": "C5   Touch to bend the electric arcs around the hologram.", "size": 14, "when": "$zone=storm", "color": "$lights"},
+        {"type": "text", "text": "Tap the city in Now Playing for the original cover. Drag the train to seek.", "size": 14},
+        {"type": "divider", "color": "#55{$lights}"},
+        {"type": "heading", "text": "City lights", "size": 20},
+        {"type": "tabs", "setting": "lights"},
+        {"type": "text", "text": "Daybreak, Harbor, Jade and Sakura bring daylight. All other palettes light up the night.", "size": 14},
+        {"type": "heading", "text": "Motion", "size": 20},
+        {"type": "tabs", "setting": "motion"},
+        {"type": "text", "text": "Adjust music response in Skins.", "size": 14, "when": "$motion=true"},
+        {"type": "text", "text": "Launch animation", "size": 14, "when": "$motion=true"},
+        {"type": "tabs", "setting": "intro", "when": "$motion=true"},
+        {"type": "divider", "color": "#55{$lights}"},
+        {"type": "heading", "text": "Playback", "size": 20},
+        {"type": "text", "text": "Lyrics", "size": 14},
+        {"type": "tabs", "setting": "words"},
+        {"type": "text", "text": "Queue", "size": 14},
+        {"type": "tabs", "setting": "stops"},
+        {"type": "divider", "color": "#55{$lights}"},
+        {"type": "heading", "text": "Navigation", "size": 20},
+        {"type": "text", "text": "Home, Library and artists", "size": 14},
+        {"type": "tabs", "setting": "pages"},
+        {"type": "text", "text": "Search", "size": 14},
+        {"type": "tabs", "setting": "search"},
+        {"type": "text", "text": "Albums and playlists", "size": 14},
+        {"type": "tabs", "setting": "details"},
+        {"type": "divider", "color": "#55{$lights}"},
+        {
+          "type": "row", "gap": 9,
+          "blocks": [
+            {"type": "card", "corner": 13, "padding": 14, "gap": 6, "go": "skins", "blocks": [{"type": "heading", "text": "Skins", "size": 16}]},
+            {"type": "card", "corner": 13, "padding": 14, "gap": 6, "go": "settings", "blocks": [{"type": "heading", "text": "Settings", "size": 16}]}
+          ]
+        },
+        {
+          "type": "row", "gap": 9,
+          "blocks": [
+            {"type": "card", "corner": 13, "padding": 14, "gap": 6, "go": "stats", "blocks": [{"type": "heading", "text": "Listening stats", "size": 16}]},
+            {"type": "card", "corner": 13, "padding": 14, "gap": 6, "go": "discover", "blocks": [{"type": "heading", "text": "Discover", "size": 16}]}
+          ]
+        },
+        {"type": "settings.search", "text": "Find a setting", "corner": 12},
+        {"type": "settings.categories"},
+        {"type": "space", "height": 26}
+      ]
+    }
+  ]
 }

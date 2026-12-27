@@ -1,0 +1,46 @@
+// The city seen from the elevated line, shared by Home and City Map.
+uniform float2 resolution;
+uniform float time;
+layout(color) uniform half4 accent;
+float noiseAt(float2 v) {
+    float3 h = fract(v.xyx * float3(0.1031, 0.1030, 0.0973));
+    h += dot(h, h.yzx + 33.33);
+    return fract((h.x + h.y) * h.z);
+}
+
+float3 layer(float3 c, float2 p, float scale, float offset, float3 paper, float3 light) {
+    float u = p.x * scale + offset;
+    float roof = 0.22 + 0.50 * noiseAt(float2(floor(u), scale));
+    float x = fract(u);
+    if (p.y < roof || x < 0.066) return c;
+    float2 win = float2(x * 6.0, p.y * 21.0);
+    float led = step(0.58, fract(win.x)) * step(0.64, fract(win.y));
+    led *= step(0.62, noiseAt(floor(win) + floor(u)));
+    return paper * (0.70 + step(0.77, x) * 0.28) + light * (0.72 * led + 0.30 * step(0.95, x));
+}
+
+half4 main(float2 pixel) {
+    float2 uv = pixel / max(resolution, float2(1.0));
+    float2 p = float2((pixel.x - 0.5 * resolution.x) / max(resolution.y, 1.0), uv.y);
+    float day = 1.0 - step(0.50, dot(accent.rgb, float3(0.23, 0.63, 0.14)));
+    float3 light = mix(accent.rgb, float3(1.0, 0.85, 0.46), 0.85 * day);
+    float3 ink = mix(float3(0.028, 0.034, 0.15), accent.rgb * 0.62, day);
+    float3 sky = mix(float3(0.23, 0.12, 0.50), float3(0.36, 0.71, 0.97), day);
+    float3 sunset = mix(float3(0.98, 0.25, 0.51), float3(1.0, 0.76, 0.51), day);
+    float3 c = mix(sky, sunset, smoothstep(0.0, 0.75, p.y));
+    float disk = length(p - float2(0.56, 0.446));
+    float stripe = step(0.39 * smoothstep(0.3, 0.76, p.y), fract(p.y * 24.0));
+    c += (0.46 * light + 0.30) * (stripe * (1.0 - smoothstep(0.353, 0.364, disk)) + 0.33 * exp(-disk * 3.0));
+    c = layer(c, p, 7.8, time * 0.053, mix(ink, sunset, 0.48), 0.45 * light);
+    c = layer(c, p - float2(0.0, 0.15), 4.1, time * 0.095, ink, light);
+    float y = p.y - 0.835 + p.x * 0.032;
+    float tower = fract((p.x + 0.3) * 1.9);
+    if (abs(y) < 0.033 || (tower < 0.095 && y > 0.0)) c = ink * 0.60;
+    c += light * exp(-abs(y + 0.031) * 96.0);
+    float train = fract(uv.x * 0.54 - time * 0.15 + 0.12) - 0.5;
+    if (abs(train) < 0.157 && abs(y + 0.103) < 0.054) {
+        c = mix(light, ink, 0.20 + 0.73 * step(0.73, fract(83.0 * train)));
+        if (abs(y + 0.103) > 0.033) c = float3(0.95, 0.89, 0.92);
+    }
+    return half4(min(c, float3(1.0)), 1.0);
+}
