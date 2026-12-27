@@ -1,0 +1,272 @@
+{
+  "format": 1, "id": "neon-district", "name": "NEON DISTRICT", "author": "Pyrexus", "version": "1.0",
+  "description": "Ride five lines through a city lit by your music. Open City Map on Home to choose a scene and a daylight or night palette. Drag the train to seek. Tap a scene to see the original sleeve.",
+  "sharedFont": "gabarito-space-mono",
+  "theme": {
+    "colors": {
+      "dark": {
+        "background": "#080F22", "surface": "#0F1A32", "container": "#1B2941", "ink": "#F4F8FF", "muted": "#BBCDE6",
+        "accent": "#56F2E2", "onAccent": "#032830", "line": "#798EAF", "error": "#FF9CA5"
+      },
+      "light": {
+        "background": "#FFF4DF", "surface": "#FFFCF3", "container": "#F1E5CE", "ink": "#232135", "muted": "#514753",
+        "accent": "#9B2E13", "onAccent": "#FFFFFF", "line": "#886F64", "error": "#991A32"
+      }
+    },
+    "font": "fonts/Gabarito-SemiBold.ttf", "cornerScale": 0.84, "coverTint": false, "glass": true,
+    "detailLayout": "compact", "dropdown": "outlined", "motion": "fade", "motionFps": 24,
+    "lyrics": {
+      "style": "custom", "font": "fonts/Gabarito-SemiBold.ttf", "textSize": 27, "weight": 600, "align": "center",
+      "anchor": 0.4, "transition": 335, "gap": 22, "fade": 0.1, "lines": 0, "seek": true, "past": {"opacity": 0.71},
+      "current": {"color": "$lights"}, "next": {"opacity": 0.82}, "subLineSize": 16, "words": true,
+      "word": {"animation": {"keyframes": [{"y": 0}, {"at": 0.55, "y": -1.8}, {"y": 0}]}},
+      "textShader": "shaders/projector.agsl",
+      "shader": {"file": "shaders/roofs.agsl", "behind": true, "animated": "$motion"}
+    },
+    "queue": {
+      "style": "custom", "title": "Next stops", "font": "fonts/Gabarito-SemiBold.ttf", "covers": true,
+      "coverSize": 49, "coverCorner": 6, "current": "$lights", "currentBackground": "#12{$lights}", "textSize": 16,
+      "weight": 600, "gap": 5, "corner": 10, "times": true, "tap": true, "reorder": true, "remove": true
+    }
+  },
+  "topBar": "compact",
+  "navBar": {
+    "tabs": ["feed", "stats", "playlists"], "height": 64, "margin": 10, "corner": 20, "labels": "always",
+    "indicator": "line", "indicatorColor": "$lights", "iconSize": 24, "borderWidth": 1,
+    "borderColor": "#55{$lights}", "angle": 10,
+    "animations": {
+      "select": {"seconds": 0.3, "keyframes": [{"y": 3}, {"y": -2}, {"y": 0}]},
+      "press": {"seconds": 0.16, "keyframes": [{"scale": 1}, {"scale": 0.92}, {"scale": 1}]}
+    }
+  },
+  "menu": {"corner": 14, "borderWidth": 1, "borderColor": "#55{$lights}"},
+  "sheet": {"corner": 22, "borderWidth": 1, "borderColor": "#55{$lights}", "handleColor": "$lights", "dim": 0.58},
+  "dialog": {"corner": 18, "borderWidth": 1, "borderColor": "#55{$lights}"},
+  "startup": {
+    "lines": ["NEON DISTRICT"], "size": 21, "font": "fonts/SpaceMono-Bold.ttf", "seconds": 1.55, "cursor": false,
+    "letterMs": 24, "shader": {"file": "shaders/express.agsl", "animated": true, "uniforms": {"departure": 1}},
+    "shaderSeconds": 0.9
+  },
+  "settings": [
+    {
+      "id": "lights", "type": "choice", "name": "City lights", "group": "District", "default": "56F2E2",
+      "choices": [
+        {
+          "id": "56F2E2", "name": "Night Express",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#080F22", "surface": "#0F1A32", "container": "#1B2941",
+                "ink": "#F4F8FF", "muted": "#BBCDE6", "accent": "#56F2E2", "onAccent": "#032830", "line": "#798EAF",
+                "error": "#FF9CA5"
+              },
+              "lyrics": {"unsung": "#BBCDE6", "subLineColor": "#BBCDE6"}, "queue": {"muted": "#BBCDE6"}
+            },
+            "player": {
+              "background": {"type": "gradient", "color": "#080F22", "colors": ["#0F1A32", "#080F22", "#080F22"], "angle": 9},
+              "foreground": "#F4F8FF", "accent": "#56F2E2"
+            },
+            "appBackground": {"type": "gradient", "colors": ["#0F1A32", "#080F22", "#080F22"], "angle": 30},
+            "navBar": {"colors": ["#1B2941", "#0F1A32", "#0F1A32"], "active": "#56F2E2", "ink": "#BBCDE6"},
+            "miniPlayer": {"background": "#0F1A32", "foreground": "#F4F8FF"},
+            "startup": {"background": "#080F22", "color": "#56F2E2"}
+          }
+        },
+        {
+          "id": "9B2E13", "name": "Daybreak",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#FFF4DF", "surface": "#FFFCF3", "container": "#F1E5CE",
+                "ink": "#232135", "muted": "#514753", "accent": "#9B2E13", "onAccent": "#FFFFFF", "line": "#886F64",
+                "error": "#991A32"
+              },
+              "lyrics": {"unsung": "#514753", "subLineColor": "#514753"}, "queue": {"muted": "#514753"}
+            },
+            "player": {
+              "background": {"type": "gradient", "color": "#FFF4DF", "colors": ["#FFFCF3", "#FFF4DF", "#FFF4DF"], "angle": 9},
+              "foreground": "#232135", "accent": "#9B2E13"
+            },
+            "appBackground": {"type": "gradient", "colors": ["#FFFCF3", "#FFF4DF", "#FFF4DF"], "angle": 30},
+            "navBar": {"colors": ["#F1E5CE", "#FFFCF3", "#FFFCF3"], "active": "#9B2E13", "ink": "#514753"},
+            "miniPlayer": {"background": "#FFFCF3", "foreground": "#232135"},
+            "startup": {"background": "#FFF4DF", "color": "#9B2E13"}
+          }
+        },
+        {
+          "id": "FF94D3", "name": "Orchid",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#170E24", "surface": "#211431", "container": "#322141",
+                "ink": "#FFF4FF", "muted": "#DAC0E6", "accent": "#FF94D3", "onAccent": "#390C2A", "line": "#A980BC",
+                "error": "#FFA592"
+              },
+              "lyrics": {"unsung": "#DAC0E6", "subLineColor": "#DAC0E6"}, "queue": {"muted": "#DAC0E6"}
+            },
+            "player": {
+              "background": {"type": "gradient", "color": "#170E24", "colors": ["#211431", "#170E24", "#170E24"], "angle": 9},
+              "foreground": "#FFF4FF", "accent": "#FF94D3"
+            },
+            "appBackground": {"type": "gradient", "colors": ["#211431", "#170E24", "#170E24"], "angle": 30},
+            "navBar": {"colors": ["#322141", "#211431", "#211431"], "active": "#FF94D3", "ink": "#DAC0E6"},
+            "miniPlayer": {"background": "#211431", "foreground": "#FFF4FF"},
+            "startup": {"background": "#170E24", "color": "#FF94D3"}
+          }
+        },
+        {
+          "id": "004994", "name": "Harbor",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#E6F5FD", "surface": "#F7FCFF", "container": "#D5E7F5",
+                "ink": "#081F3F", "muted": "#364D69", "accent": "#004994", "onAccent": "#FFFFFF", "line": "#526E89",
+                "error": "#A71E3D"
+              },
+              "lyrics": {"unsung": "#364D69", "subLineColor": "#364D69"}, "queue": {"muted": "#364D69"}
+            },
+            "player": {
+              "background": {"type": "gradient", "color": "#E6F5FD", "colors": ["#F7FCFF", "#E6F5FD", "#E6F5FD"], "angle": 9},
+              "foreground": "#081F3F", "accent": "#004994"
+            },
+            "appBackground": {"type": "gradient", "colors": ["#F7FCFF", "#E6F5FD", "#E6F5FD"], "angle": 30},
+            "navBar": {"colors": ["#D5E7F5", "#F7FCFF", "#F7FCFF"], "active": "#004994", "ink": "#364D69"},
+            "miniPlayer": {"background": "#F7FCFF", "foreground": "#081F3F"},
+            "startup": {"background": "#E6F5FD", "color": "#004994"}
+          }
+        },
+        {
+          "id": "FFC65A", "name": "Sodium",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#18100E", "surface": "#251914", "container": "#35251C",
+                "ink": "#FFF7EA", "muted": "#E2C6AE", "accent": "#FFC65A", "onAccent": "#371E00", "line": "#BA8B64",
+                "error": "#FF9C95"
+              },
+              "lyrics": {"unsung": "#E2C6AE", "subLineColor": "#E2C6AE"}, "queue": {"muted": "#E2C6AE"}
+            },
+            "player": {
+              "background": {"type": "gradient", "color": "#18100E", "colors": ["#251914", "#18100E", "#18100E"], "angle": 9},
+              "foreground": "#FFF7EA", "accent": "#FFC65A"
+            },
+            "appBackground": {"type": "gradient", "colors": ["#251914", "#18100E", "#18100E"], "angle": 30},
+            "navBar": {"colors": ["#35251C", "#251914", "#251914"], "active": "#FFC65A", "ink": "#E2C6AE"},
+            "miniPlayer": {"background": "#251914", "foreground": "#FFF7EA"},
+            "startup": {"background": "#18100E", "color": "#FFC65A"}
+          }
+        },
+        {
+          "id": "00604B", "name": "Jade",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#EBF7EA", "surface": "#FAFFF7", "container": "#DCEBDB",
+                "ink": "#102A25", "muted": "#365248", "accent": "#00604B", "onAccent": "#FFFFFF", "line": "#527568",
+                "error": "#9A2146"
+              },
+              "lyrics": {"unsung": "#365248", "subLineColor": "#365248"}, "queue": {"muted": "#365248"}
+            },
+            "player": {
+              "background": {"type": "gradient", "color": "#EBF7EA", "colors": ["#FAFFF7", "#EBF7EA", "#EBF7EA"], "angle": 9},
+              "foreground": "#102A25", "accent": "#00604B"
+            },
+            "appBackground": {"type": "gradient", "colors": ["#FAFFF7", "#EBF7EA", "#EBF7EA"], "angle": 30},
+            "navBar": {"colors": ["#DCEBDB", "#FAFFF7", "#FAFFF7"], "active": "#00604B", "ink": "#365248"},
+            "miniPlayer": {"background": "#FAFFF7", "foreground": "#102A25"},
+            "startup": {"background": "#EBF7EA", "color": "#00604B"}
+          }
+        },
+        {
+          "id": "BDA9FF", "name": "Ultraviolet",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#0C0B23", "surface": "#191834", "container": "#292448",
+                "ink": "#F7F6FF", "muted": "#CFC9F1", "accent": "#BDA9FF", "onAccent": "#201249", "line": "#938CBA",
+                "error": "#FF9DA9"
+              },
+              "lyrics": {"unsung": "#CFC9F1", "subLineColor": "#CFC9F1"}, "queue": {"muted": "#CFC9F1"}
+            },
+            "player": {
+              "background": {"type": "gradient", "color": "#0C0B23", "colors": ["#191834", "#0C0B23", "#0C0B23"], "angle": 9},
+              "foreground": "#F7F6FF", "accent": "#BDA9FF"
+            },
+            "appBackground": {"type": "gradient", "colors": ["#191834", "#0C0B23", "#0C0B23"], "angle": 30},
+            "navBar": {"colors": ["#292448", "#191834", "#191834"], "active": "#BDA9FF", "ink": "#CFC9F1"},
+            "miniPlayer": {"background": "#191834", "foreground": "#F7F6FF"},
+            "startup": {"background": "#0C0B23", "color": "#BDA9FF"}
+          }
+        },
+        {
+          "id": "802159", "name": "Sakura",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#FFF1F5", "surface": "#FFFAFC", "container": "#F4DEE8",
+                "ink": "#311931", "muted": "#5F435F", "accent": "#802159", "onAccent": "#FFFFFF", "line": "#8A6377",
+                "error": "#971332"
+              },
+              "lyrics": {"unsung": "#5F435F", "subLineColor": "#5F435F"}, "queue": {"muted": "#5F435F"}
+            },
+            "player": {
+              "background": {"type": "gradient", "color": "#FFF1F5", "colors": ["#FFFAFC", "#FFF1F5", "#FFF1F5"], "angle": 9},
+              "foreground": "#311931", "accent": "#802159"
+            },
+            "appBackground": {"type": "gradient", "colors": ["#FFFAFC", "#FFF1F5", "#FFF1F5"], "angle": 30},
+            "navBar": {"colors": ["#F4DEE8", "#FFFAFC", "#FFFAFC"], "active": "#802159", "ink": "#5F435F"},
+            "miniPlayer": {"background": "#FFFAFC", "foreground": "#311931"},
+            "startup": {"background": "#FFF1F5", "color": "#802159"}
+          }
+        }
+      ],
+      "description": "Each line sets the light across the city. Daybreak, Harbor, Jade and Sakura are daylight palettes."
+    },
+    {
+      "id": "motion", "type": "choice", "name": "City motion", "group": "District", "default": "true",
+      "choices": [
+        {"id": "true", "name": "Live"},
+        {
+          "id": "false", "name": "Still",
+          "patch": {
+            "startup": null, "theme": {"motion": "cut", "lyrics": {"textShader": null, "transition": 0, "word": null}},
+            "navBar": {"animations": null}, "player": {"animations": null}
+          }
+        }
+      ],
+      "description": "Still keeps seeking and timed lyrics, and stops ambient and audio-driven animation."
+    },
+    {
+      "id": "energy", "name": "Music response", "group": "District", "type": "slider", "min": 0, "max": 1.2,
+      "step": 0.1, "default": 0.8, "when": "$motion=true"
+    },
+    {
+      "id": "poster", "name": "Show original sleeve", "type": "switch", "default": false, "group": "District",
+      "description": "Tap the big scene in Now Playing to switch between the city and the album cover."
+    },
+    {
+      "id": "words", "type": "choice", "name": "Lyrics", "group": "Playback", "default": "sky",
+      "choices": [
+        {"id": "sky", "name": "Rooftop"},
+        {"id": "left", "name": "Left aligned", "patch": {"theme": {"lyrics": {"align": "start"}}}},
+        {"id": "host", "name": "LastWave", "patch": {"theme": {"lyrics": null}}}
+      ]
+    },
+    {
+      "id": "stops", "type": "choice", "name": "Queue", "group": "Playback", "default": "album",
+      "choices": [
+        {"id": "album", "name": "Sleeves"},
+        {"id": "line", "name": "Station numbers", "patch": {"theme": {"queue": {"covers": false, "numbers": true, "gap": 2}}}},
+        {"id": "host", "name": "LastWave", "patch": {"theme": {"queue": null}}}
+      ]
+    },
+    {
+      "id": "intro", "type": "choice", "name": "Launch animation", "group": "District", "default": "train",
+      "choices": [
+        {"id": "train", "name": "Departures"},
+        {"id": "off", "name": "Off", "patch": {"startup": null}}
+      ],
+      "when": "$motion=true"
+    }
+  ]
+}
