@@ -10,9 +10,8 @@ A skin restyles the whole app and, if it wants, replaces the Now Playing page.
 It is a `.lwp` (a zip) with a `skin.json` at its root (or inside one top folder) plus any
 pictures, fonts and shaders it names. Import it from **Settings → Skins**.
 
-You can also make one in the app: the brush on the Skins page starts a new skin, and the
-pencil edits any installed one. Changes show at once, and the editor's export button saves the zip.
-The editor covers the common settings; shaders, sounds, options, menus and groups are written by hand.
+The app has no skin editor: skins are written by hand. To let people adjust yours, give it
+[settings](skins/settings.md).
 
 For the online list, `description` says what the skin is, `"logo": "logo.png"` is a square picture shown beside its name, and
 `"screenshots": ["shots/player.png", "shots/lyrics.png"]` are up to 8 pictures (2 MB each) people can look through before

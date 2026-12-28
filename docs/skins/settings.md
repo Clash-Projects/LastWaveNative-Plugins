@@ -53,7 +53,4 @@ as the setting's type asks, and the usual limits still apply. Inside a longer te
 
 ## Where values live
 
-Values stay on the phone: they survive an update of the skin, go when it is deleted, and are not in an
-exported zip. A value that no longer fits the setting goes back to the default.
-
-Changing a bound value in the in-app editor replaces the `"$id"` in `skin.json`; undo puts it back.
+Values stay on the phone: they survive an update of the skin and go when it is deleted. A value that no longer fits the setting goes back to the default.

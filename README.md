@@ -43,7 +43,7 @@ never changes, so the app's size and hash checks always match.
 
 ## Adding a skin
 
-1. Make the skin (the app's editor exports one, or write `skin.json` by hand; see [docs/skins.md](docs/skins.md)).
+1. Make the skin (write its `skin.json` by hand; see [docs/skins.md](docs/skins.md)).
 2. Put it in `skins/<id>/`, where `<id>` is its `id`: lower-case letters, digits, `.`, `-`, `_`.
    Give it a `version` and a `preview` picture (a 9:16 screenshot works well).
 3. If it has code, put the `.java` sources under `skins/<id>/code/src/` and set `code.file` and `code.class`

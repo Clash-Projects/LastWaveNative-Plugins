@@ -70,7 +70,7 @@ tools/lint.py            # Static viewport/overlap, contrast, shader, slider & N
 |---|---|
 | Core model & actions | `Skin.kt` (`SkinAction` enum), `SkinBlocks.kt`, `SkinMoreBlocks.kt`, `SkinPages.kt`, `SkinPlayers.kt`, `SkinChrome.kt`, `SkinSettings.kt`, `SkinAnimation.kt`, `SkinCondition.kt`, `SkinSurface.kt` |
 | Parsing | `SkinParser.kt`, `SkinMotionParser.kt`, `SkinJson.kt` — normalizes action strings ignoring case, `_`, and `-` |
-| Storage & catalog | `SkinStore.kt`, `OnlineSkins.kt`, `PluginCatalog.kt`, `GithubLink.kt`, `SkinGallery.kt`, `SkinHistory.kt`, `SkinSet.kt`, `SkinMedia.kt` |
+| Storage & catalog | `SkinStore.kt`, `OnlineSkins.kt`, `PluginCatalog.kt`, `GithubLink.kt`, `SkinGallery.kt`, `SkinSet.kt`, `SkinMedia.kt` |
 | Theme / look sync | `SkinLooks.kt`, `SkinLookSync.kt`, `SkinLookRestore.kt`, `SkinListLooks.kt` |
 | Code metadata | `SkinCode.kt` |
 
@@ -78,14 +78,14 @@ tools/lint.py            # Static viewport/overlap, contrast, shader, slider & N
 | Area | Files |
 |---|---|
 | Global theming & chrome | `SkinTheming.kt`, `SkinChromeLooks.kt`, `SkinAppBackground.kt`, `SkinGlass.kt`, `SkinShapes.kt`, `SkinPress.kt`, `SkinMotion.kt`, `SkinSounds.kt`, `SkinIntro.kt` |
-| Now Playing & mini bar | `SkinPlayerScreen.kt`, `SkinPlayerPicker.kt`, `SkinFreePage.kt`, `SkinArranger.kt`, `SkinBlockViews.kt`, `SkinMoreBlockViews.kt`, `SkinMiniPlayer.kt`, `SkinMiniBlocks.kt`, `SkinPanels.kt` |
+| Now Playing & mini bar | `SkinPlayerScreen.kt`, `SkinPlayerPicker.kt`, `SkinFreePage.kt`, `SkinBlockViews.kt`, `SkinMoreBlockViews.kt`, `SkinMiniPlayer.kt`, `SkinMiniBlocks.kt`, `SkinPanels.kt` |
 | State & conditions | `SkinState.kt` (`shows()`, `state()`, `stateToken()`) |
 | Actions & native sheets | `SkinActions.kt` (`perform()`, `SkinActionHost()`) |
 | Lyrics & queue renderers | `SkinLyricsView.kt`, `SkinLyricRows.kt`, `SkinLyricsTools.kt`, `SkinTerminalLyrics.kt`, `SkinQueueView.kt`, `SkinQueueReorder.kt`, `SkinTreeQueue.kt` |
 | Custom sheets & app pages | `SkinSheets.kt`, `SkinAppPages.kt`, `SkinPageBlocks.kt`, `SkinPageAppBlocks.kt`, `SkinPagesViewModel.kt`, `SkinSettingsLink.kt`, `SkinSettingsSheet.kt` |
 | Shaders, media & motion | `SkinShader.kt`, `SkinShaderSource.kt`, `SkinGlView.kt`, `SkinMovingBackground.kt`, `SkinMovingCover.kt`, `SkinBeat.kt`, `SkinElementMotion.kt`, `SkinSubject.kt` |
 | Sandboxed code runtime | `SkinCodeSurface.kt`, `SkinCodePad.kt`, `SkinCodeRow.kt` |
-| Editor & marketplace | `SkinsScreen.kt`, `SkinsViewModel.kt`, `SkinEditorScreen.kt`, `SkinEditorViewModel.kt`, `SkinEditorControls.kt`, `MarketplaceScreen.kt`, `PluginMarket.kt`, `PluginMarketViews.kt`, `SkinGalleryList.kt`, `SkinGalleryViewModel.kt`, `SkinDetail.kt`, `SkinPartsSection.kt`, `SkinLocked.kt`, `SkinCard.kt`, `SkinBubbleMenu.kt` |
+| Marketplace | `SkinsScreen.kt`, `SkinsViewModel.kt`, `SkinColorPicker.kt`, `MarketplaceScreen.kt`, `PluginMarket.kt`, `PluginMarketViews.kt`, `SkinGalleryList.kt`, `SkinGalleryViewModel.kt`, `SkinDetail.kt`, `SkinPartsSection.kt`, `SkinLocked.kt`, `SkinCard.kt`, `SkinBubbleMenu.kt` |
 
 ---
 
