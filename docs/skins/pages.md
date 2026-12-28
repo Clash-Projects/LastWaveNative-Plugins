@@ -37,9 +37,8 @@ artist or playlist.
 
 At most 12 pages are read. Settings, sign-in and the Skins page can never be replaced, so a skin can always be
 switched off. A page that stands in for another has a small round button in the bottom corner that
-shows LastWave's own page, and back again. Under the skin in the list, **Home and other pages** lets people keep
-both, only the skin's pages (no button) or only LastWave's. If the skin's `navBar` leaves out the `stats` tab, the
-button stays, because LastWave's Home can then be the only way to Settings. When nothing on a page has anything to show (every block is hidden,
+shows LastWave's own page, and back again. The switch **Theme's Home and pages** under the skin in
+the list turns the skin's pages off, which leaves only LastWave's. When nothing on a page has anything to show (every block is hidden,
 or only spaces and dividers are left), or an album, artist or playlist could not be loaded, LastWave's page
 shows instead. A playlist page does not stand in for the Local songs hub.
 
