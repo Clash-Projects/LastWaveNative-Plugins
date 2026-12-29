@@ -84,8 +84,8 @@ and hold up to 12 blocks; a list inside one shows at most 12 items.
 | List | Sources (the first is the default) |
 |---|---|
 | `songs` | `this` on album, artist and playlist pages, `results` on Search; then `recent`, `liked`, `downloads`, `local`, `top`, `queue`, `feed` |
-| `albums` | `this` and `singles` on artist pages, `this` on album pages (other versions), `results` on Search; then `top`, `feed` |
-| `artists` | `this` on artist pages (similar artists), `results` on Search; then `top`, `feed` |
+| `albums` | `this` and `singles` on artist pages, `this` on album pages (other versions), `results` on Search; then `top`, `library`, `feed` |
+| `artists` | `this` on artist pages (similar artists), `results` on Search; then `top`, `library`, `feed` |
 | `playlists` | `results` on Search; then `library`, `feed` |
 
 `top` albums and artists come from your plays. `feed` is what Home shows; on pages other than Home it is the

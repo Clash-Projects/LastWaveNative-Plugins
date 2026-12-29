@@ -305,6 +305,8 @@
         {"type": "text", "text": "Use the palette button to manage playlists.", "size": 12, "when": "$folder=playlists"},
         {"type": "tabs", "setting": "folder"},
         {"type": "playlists", "source": "library", "corner": 0, "text": "~/playlists", "limit": 500, "when": "$folder=playlists"},
+        {"type": "albums", "source": "library", "corner": 0, "text": "~/albums", "layout": "row", "height": 116, "gap": 12, "when": "$folder=playlists"},
+        {"type": "artists", "source": "library", "corner": 0, "text": "~/artists", "layout": "row", "height": 116, "gap": 12, "when": "$folder=playlists"},
         {"type": "songs", "source": "liked", "corner": 0, "text": "~/liked", "limit": 500, "covers": false, "when": "$folder=liked"},
         {"type": "songs", "source": "local", "corner": 0, "text": "~/local", "limit": 500, "covers": false, "when": "$folder=local"},
         {"type": "songs", "source": "downloads", "corner": 0, "text": "~/downloads", "limit": 500, "covers": false, "when": "$folder=saved"}

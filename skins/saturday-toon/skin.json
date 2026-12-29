@@ -12514,6 +12514,8 @@
     {"type": "row", "gap": 12, "blocks": [{"type": "picture", "image": "img/{$stock}/cel-liked.png", "corner": 0, "go": "liked", "text": "Liked songs"}, {"type": "picture", "image": "img/{$stock}/cel-downloads.png", "corner": 0, "go": "downloads", "text": "Downloads"}]},
     {"type": "row", "gap": 12, "blocks": [{"type": "picture", "image": "img/{$stock}/cel-local.png", "corner": 0, "go": "local", "text": "Local songs"}, {"type": "picture", "image": "img/{$stock}/cel-stats.png", "corner": 0, "go": "stats", "text": "Stats"}]},
     {"type": "playlists", "text": "Playlists", "source": "library", "layout": "grid", "columns": 2, "gap": 14, "corner": 12, "limit": 60},
+    {"type": "albums", "text": "Saved albums", "source": "library", "layout": "row", "height": 138, "gap": 14, "corner": 12},
+    {"type": "artists", "text": "Followed artists", "source": "library", "layout": "row", "height": 104, "gap": 14},
     {"type": "albums", "text": "Albums on repeat", "source": "top", "layout": "row", "height": 138, "gap": 14, "corner": 12},
     {"type": "artists", "text": "Stars of the show", "source": "top", "layout": "row", "height": 104, "gap": 14}
   ]},

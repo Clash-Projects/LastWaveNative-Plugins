@@ -2892,6 +2892,8 @@
      ]
     },
     {"type": "playlists", "text": "Playlists", "source": "library", "layout": "grid", "columns": 2, "gap": 14, "corner": 0, "limit": 60},
+    {"type": "albums", "text": "Saved albums", "source": "library", "layout": "row", "height": 138, "gap": 14, "corner": 0},
+    {"type": "artists", "text": "Followed artists", "source": "library", "layout": "row", "height": 104, "gap": 14},
     {"type": "albums", "text": "Albums on repeat", "source": "top", "layout": "row", "height": 138, "gap": 14, "corner": 0},
     {"type": "artists", "text": "Artists on repeat", "source": "top", "layout": "row", "height": 104, "gap": 14}
    ]

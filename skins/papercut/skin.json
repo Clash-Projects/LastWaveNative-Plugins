@@ -2987,6 +2987,8 @@
      ]
     },
     {"type": "playlists", "text": "Playlists", "source": "library", "layout": "grid", "columns": 2, "gap": 14, "corner": 24, "limit": 60},
+    {"type": "artists", "text": "Followed artists", "source": "library", "layout": "row", "height": 104, "gap": 14},
+    {"type": "albums", "text": "Saved albums", "source": "library", "layout": "row", "height": 138, "gap": 14, "corner": 24},
     {"type": "artists", "text": "Artists you play most", "source": "top", "layout": "row", "height": 104, "gap": 14},
     {"type": "albums", "text": "Albums you play most", "source": "top", "layout": "row", "height": 138, "gap": 14, "corner": 24}
    ]
