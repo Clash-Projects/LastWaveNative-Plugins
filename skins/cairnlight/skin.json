@@ -4,7 +4,12 @@
   "name": "Cairnlight",
   "author": "Pyrexus",
   "version": "1.0.0",
-  "description": "Follow Wick, a little lantern courier, across suspended basalt islands. Choose the Ridge Run panorama or listen beneath the glass of Night Observatory.",
+  "description": "Wick hops to the beat on Ridge Run. Enable skin code under Settings > Skins, then tap the crossing to run. Jump the ember posts and tap to retry. Choose Night Observatory for a cover-focused player.",
+  "preview": "ridge.png",
+  "code": {
+    "file": "code/crossing.dex",
+    "class": "io.cairnlight.BeaconRun"
+  },
   "theme": {
     "colors": {
       "background": "#10262B",
@@ -157,8 +162,21 @@
             "type": "spacer"
           },
           {
-            "type": "image",
-            "image": "ridge.png",
+            "type": "stack",
+            "align": "center",
+            "arrange": "center",
+            "corner": 9,
+            "children": [
+              {"type": "image", "image": "ridge.png", "width": 1, "height": 0.38},
+              {
+                "type": "surface",
+                "width": 1,
+                "resolution": [240, 104],
+                "fit": "pixel",
+                "text": "Beacon Run. Tap to start, then jump the ember posts.",
+                "controls": {"layout": "buttons", "buttons": ["a"], "opacity": 0.45}
+              }
+            ],
             "width": 1,
             "height": 0.38,
             "shrink": true,
