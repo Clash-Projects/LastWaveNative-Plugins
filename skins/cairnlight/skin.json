@@ -258,5 +258,210 @@
         ]
       }
     ]
-  }
+  },
+  "players": [
+    {
+      "id": "observatory",
+      "name": "Night Observatory",
+      "foreground": "#FAF0D9",
+      "accent": "#A7E9DA",
+      "background": {
+        "type": "gradient",
+        "colors": [
+          "#29304C",
+          "#111D2F"
+        ],
+        "angle": 0
+      },
+      "artwork": {
+        "shape": "circle",
+        "borderWidth": 2,
+        "borderColor": "#A7E9DA"
+      },
+      "animations": {
+        "arrive": {
+          "seconds": 0.34,
+          "keyframes": [
+            {
+              "y": 6,
+              "opacity": 0.65
+            },
+            {
+              "y": 0,
+              "opacity": 1
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "column",
+          "x": 0.5,
+          "y": 0.5,
+          "width": 0.91,
+          "height": 0.96,
+          "gap": 4,
+          "children": [
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "action": "collapse"
+                },
+                {
+                  "type": "text",
+                  "text": "NIGHT OBSERVATORY",
+                  "textSize": 13,
+                  "weight": 1,
+                  "spacing": 0.15,
+                  "color": "#A7E9DA"
+                },
+                {
+                  "type": "button",
+                  "action": "menu"
+                }
+              ],
+              "width": 1,
+              "align": "center"
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "artwork",
+              "width": 0.7,
+              "shrink": true,
+              "enter": {
+                "animation": "arrive",
+                "eachSong": true
+              }
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "column",
+                  "weight": 1,
+                  "align": "start",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "{title}",
+                      "textSize": 24,
+                      "bold": true,
+                      "align": "start"
+                    },
+                    {
+                      "type": "text",
+                      "text": "{artist}",
+                      "textSize": 15,
+                      "color": "#C3CCC1",
+                      "align": "start"
+                    }
+                  ]
+                },
+                {
+                  "type": "button",
+                  "action": "like"
+                }
+              ],
+              "width": 1,
+              "align": "center",
+              "gap": 8
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "{time}",
+                  "textSize": 12
+                },
+                {
+                  "type": "progress",
+                  "weight": 1,
+                  "style": "dots",
+                  "steps": 32,
+                  "thickness": 5,
+                  "seek": true,
+                  "color": "#A7E9DA",
+                  "track": "#4B6461"
+                },
+                {
+                  "type": "text",
+                  "text": "{duration}",
+                  "textSize": 12
+                }
+              ],
+              "width": 1,
+              "align": "center",
+              "gap": 8
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "action": "shuffle"
+                },
+                {
+                  "type": "button",
+                  "action": "previous"
+                },
+                {
+                  "type": "stack",
+                  "color": "#A7E9DA",
+                  "corner": 28,
+                  "children": [
+                    {
+                      "type": "button",
+                      "action": "play",
+                      "size": 56,
+                      "color": "#10262B"
+                    }
+                  ]
+                },
+                {
+                  "type": "button",
+                  "action": "next"
+                },
+                {
+                  "type": "button",
+                  "action": "repeat"
+                }
+              ],
+              "width": 1,
+              "align": "center",
+              "arrange": "between"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "action": "lyrics"
+                },
+                {
+                  "type": "button",
+                  "action": "best_part",
+                  "when": "bestpart"
+                },
+                {
+                  "type": "button",
+                  "action": "queue"
+                }
+              ],
+              "width": 1,
+              "align": "center",
+              "arrange": "between"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
