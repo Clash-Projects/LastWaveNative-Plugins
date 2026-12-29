@@ -1,5 +1,31 @@
 [
   {
+    "id": "dusk-gallery",
+    "name": "Dusk Gallery",
+    "author": "Vipul Bansal",
+    "version": "2.6",
+    "description": "Your cover framed on a warm charcoal wall under a copper spotlight",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/dusk-gallery/preview.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/dusk-gallery-2.6-ee302df9a463.lwp",
+    "sha256": "ee302df9a463bd4e99786bb059b4bf5fe1ca53145abfecb4312cf26d7bbf73da",
+    "size": 751915,
+    "format": 1,
+    "code": false
+  },
+  {
+    "id": "glasswave",
+    "name": "Glasswave",
+    "author": "Vipul Bansal",
+    "version": "4.5",
+    "description": "iOS 26.4 Apple Music Liquid Glass skin with native GPU Liquid Glass bars, circular smoked-glass mini-player option, 6-zone Liquid Mesh player backdrop, shining quality pill with native Signal path, full-width tappable inline lyrics, dynamic liked star states, and full-bleed artist pages.",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/glasswave/preview.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/glasswave-4.5-af41b730d489.lwp",
+    "sha256": "af41b730d4899946807a65f9f130ca811b3623b9826d73a3cfa0b94f50c1c0d2",
+    "size": 1697186,
+    "format": 1,
+    "code": false
+  },
+  {
     "id": "misprint",
     "name": "Misprint",
     "author": "LastWave",
@@ -48,6 +74,18 @@
         "format": 1
       }
     ]
+  },
+  {
+    "id": "neon-district",
+    "name": "NEON DISTRICT",
+    "author": "Pyrexus",
+    "version": "1.0",
+    "description": "Ride five lines through a city lit by your music. Open City Map on Home to choose a scene and a daylight or night palette. Drag the train to seek. Tap a scene to see the original sleeve.",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/neon-district-1.0-a3fbaf9007f6.lwp",
+    "sha256": "a3fbaf9007f61985903d3505e4b343c2eaaf651b199bb373888bec991787c3fa",
+    "size": 126164,
+    "format": 1,
+    "code": false
   },
   {
     "id": "newspaper",
