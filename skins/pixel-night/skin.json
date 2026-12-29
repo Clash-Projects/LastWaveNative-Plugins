@@ -9327,6 +9327,8 @@
     {"type": "row", "gap": 12, "blocks": [{"type": "picture", "image": "img/slot-liked.png", "corner": 0, "go": "liked", "text": "Liked songs"}, {"type": "picture", "image": "img/slot-downloads.png", "corner": 0, "go": "downloads", "text": "Downloads"}]},
     {"type": "row", "gap": 12, "blocks": [{"type": "picture", "image": "img/slot-local.png", "corner": 0, "go": "local", "text": "Local songs"}, {"type": "picture", "image": "img/slot-stats.png", "corner": 0, "go": "stats", "text": "Stats"}]},
     {"type": "playlists", "text": "Playlists", "source": "library", "layout": "grid", "columns": 2, "gap": 14, "corner": 0, "limit": 60},
+    {"type": "albums", "text": "Saved albums", "source": "library", "layout": "row", "height": 138, "gap": 14, "corner": 0},
+    {"type": "artists", "text": "Followed artists", "source": "library", "layout": "row", "height": 104, "gap": 14},
     {"type": "albums", "text": "Albums on repeat", "source": "top", "layout": "row", "height": 138, "gap": 14, "corner": 0},
     {"type": "artists", "text": "Top players", "source": "top", "layout": "row", "height": 104, "gap": 14}
   ]},
