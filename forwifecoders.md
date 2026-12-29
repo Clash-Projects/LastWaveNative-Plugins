@@ -2,9 +2,11 @@
 
 Everything an AI agent or creator needs to make ambitious, polished, zero-bug **themes (skins)** and **sound modules** in `LastWaveNative-Plugins` — **without breaking a single app feature**.
 
-> **NON-NEGOTIABLE RULE — NEVER REMOVE ANY NOW PLAYING COMPONENT**
+> **NON-NEGOTIABLE RULES — SAFE-PROOF EVERY THEME**
 >
-> You can completely reimagine the layout, art direction, shaders, animations, fonts, sounds, pages, and custom sheets. You must **never** strip away any built-in Now Playing control or dialog. Every player's first page (portrait **and** landscape, across all `players[]`, `variants[]`, and `settings[].choices[].patch`) must keep every core control reachable and working.
+> 1. **Never remove any Now Playing component.** You can completely reimagine the layout, art direction, shaders, animations, fonts, sounds, and custom sheets, but every player's first page (portrait **and** landscape, across all `players[]`, `variants[]`, and `settings[].choices[].patch`) must keep every core control reachable and working.
+> 2. **Customize Now Playing and styling — do NOT replace app data pages.** Do not replace `library`, `album`, `artist`, `playlist`, or `search` unless a theme genuinely requires a custom layout. Themes that only style `theme`, chrome, mini player, sounds, shaders, and Now Playing (plus optional `home`, like `kurogane` / `sanguine` / `pixel-paws`) automatically inherit every future app feature without breaking.
+> 3. **Always keep actions host-owned & sources backward-compatible.** If a page does replace `album`/`artist`, always render `header`/`artist` blocks so follow/unfollow and save/unsave come from the app automatically. When adding newer optional sources (such as `source: "library"` on `albums`/`artists`), keep `source: "top"` alongside them because older app builds silently drop unknown `source` values.
 
 ---
 
@@ -114,7 +116,7 @@ Up to 32 named animations in `player.animations`:
 ### E. Multiple players, custom sheets, app pages & settings
 - **Multiple Now Playing designs:** `players[]` (up to 8) and `variants[]` (up to 12 per player, JSON Merge Patch + `values`).
 - **Custom bottom sheets:** `sheets[]` (up to 12) opened with `"action": "sheet:<id>"` — great for song info, quick controls, or theme controls. Remember: keep `"action": "speed"` inside any custom sound sheet instead of separate `equalizer`/`auto_eq` tiles!
-- **Custom app pages:** `pages[]` (up to 12) can replace `home`, `library`, `album`, `artist`, `playlist`, `search` (never Settings/Skins/sign-in) or add standalone screens (`"action": "page:<id>"`, `"inSettings": true`). Use live blocks like `feed`, `speeddial`, `explore`, `livesearch`, `songs`, `albums`, `artists`, `playlists`, `lyrics`, `shader`, `blur`, `tabs`, `styles`, `settings.item`.
+- **Custom app pages (keep minimal for future-proofing):** `pages[]` (up to 12) can add standalone screens (`"action": "page:<id>"`, `"inSettings": true`) or replace `home` (never Settings/Skins/sign-in). **Avoid replacing `library`, `album`, `artist`, `playlist`, or `search`** — when a skin replaces those pages with hardcoded block lists, every new app feature (saved albums, followed artists, filters) misses that theme until edited. If you must replace `album`/`artist`, use the host-owned `header`/`artist` blocks so follow/unfollow and save/unsave buttons stay automatic. On `library` pages, keep `source: "top"` alongside newer optional sources like `source: "library"` on `albums`/`artists` so older app builds don't drop the shelf.
 - **Do NOT put `nowplaying` on app pages** — the mini player already sits at the bottom (`lint.py` warns).
 - **Rich user settings:** up to 40 `settings[]` (`slider`, `color`, `choice`, `switch`, `text`, `picture`), bound anywhere with `"$id"` or `"{$id}"`. Choice entries can carry a `"patch"` (JSON Merge Patch) to swap entire palettes, shaders, or player layouts live!
 - **Slider trap:** sliders clamp at ±`1000000` — never pack `0xRRGGBB` into a slider. Use `type: "color"`.
@@ -147,7 +149,7 @@ Up to 32 named animations in `player.animations`:
 4. Add original/licensed assets only (include font license `.txt` files). Allowed extensions: `png`, `jpg`, `jpeg`, `webp`, `gif`, `json`, `ttf`, `otf`, `agsl`, `ogg`, `wav`, `mp3`, `mp4`, `dex`, `txt`.
    - Limits: ≤ 300 files, ≤ 24 MB/file, ≤ 8 MB `.dex`, ≤ 32 MB `.lwp`.
    - Optional store `screenshots` (up to 8, ≤ 2 MB each) stay out of the `.lwp`.
-5. Verify every player, variant, landscape layout, and setting patch satisfies the **Now Playing checklist** above (especially `quality` and `speed`, zero `equalizer` / `auto_eq` / `autoEq`).
+5. Verify every player, variant, landscape layout, and setting patch satisfies the **Now Playing checklist** above (especially `quality` and `speed`, zero `equalizer` / `auto_eq` / `autoEq`), and confirm you did **not** unnecessarily replace `library`, `album`, `artist`, `playlist`, or `search`.
 6. **Never edit `index.json` or `sounds.json` by hand** — CI generates and commits them.
 7. Open a PR or push to let **CI (`.github/workflows/build.yml`)** run:
    - `test_build` + `tools/build.py` (validates schema, compiles Java to dex, packs `.lwp`)

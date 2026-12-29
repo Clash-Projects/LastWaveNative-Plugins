@@ -9,9 +9,11 @@ section lists everything in this repository), or download a `.lwp` from the
 
 A sound module is a `.lwp` with `sound.json` and its logo inside, installed from **Settings → Sound modules**.
 
-> **Important — Do not remove any Now Playing component**
+> **Important — Theme safety rules**
 >
-> Themes may restyle or rearrange Now Playing, but must keep every core control and dialog reachable (including the `"quality"` badge → Signal Path pane and `"action": "speed"` → unified audio controls tray instead of direct `"equalizer"` / `"auto_eq"`).
+> 1. **Never remove any Now Playing component.** Themes may restyle or rearrange Now Playing, but must keep every core control and dialog reachable (including the `"quality"` badge → Signal Path pane and `"action": "speed"` → unified audio controls tray instead of direct `"equalizer"` / `"auto_eq"`).
+> 2. **Keep themes future-proof — change Now Playing and styling, not app data pages.** Prefer theming `theme` colors/fonts/shapes, chrome, sounds, shaders, mini player, and Now Playing (plus optional `home`) instead of replacing `library`, `album`, `artist`, `playlist`, or `search`. Pages owned by the app automatically inherit every new feature (filters, saved albums, followed artists).
+> 3. **Keep actions and new sources host-owned & backward-compatible.** If a skin must replace `album`/`artist`, always use `header`/`artist` blocks (so save/follow buttons come from the app). When using newer sources like `source: "library"` on `albums`/`artists`, keep `source: "top"` alongside them so older app builds never drop the shelf.
 >
 > - **AI agents / theme builders:** read [forwifecoders.md](forwifecoders.md) before creating or editing a theme.
 > - **Engineers / architecture:** read [forpirocoders.md](forpirocoders.md).

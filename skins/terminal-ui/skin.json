@@ -1,5 +1,5 @@
 {
-  "format": 1, "id": "terminal-ui", "name": "Terminal UI", "author": "Pyrexus", "version": "1.0.0",
+  "format": 1, "id": "terminal-ui", "name": "Terminal UI", "author": "Pyrexus", "version": "1.0.1",
   "description": "DM Mono, square controls and eight color schemes for LastWave. Switch between Glyph, Platter, Spool, Scope and Script under Player style. Open Terminal on Home for colors and shortcuts. Glyph shows the original cover below Android 13.",
   "sharedFont": "dm-mono",
   "theme": {
@@ -172,28 +172,12 @@
       ]
     },
     {
-      "id": "folder", "type": "choice", "name": "Library tab", "group": "Navigation", "default": "playlists",
-      "choices": [
-        {"id": "playlists", "name": "01 lists"},
-        {"id": "liked", "name": "02 liked"},
-        {"id": "local", "name": "03 local"},
-        {"id": "saved", "name": "04 offline"}
-      ]
-    },
-    {
       "id": "pages", "type": "choice", "name": "Page layout", "group": "Navigation", "default": "console",
       "choices": [
         {"id": "console", "name": "Terminal"},
         {"id": "native", "name": "LastWave"}
       ],
       "description": "The palette button on a Terminal page opens LastWave’s full view, including playlist editing and filters."
-    },
-    {
-      "id": "searchview", "type": "choice", "name": "Search results", "group": "Navigation", "default": "list",
-      "choices": [
-        {"id": "full", "name": "LastWave"},
-        {"id": "list", "name": "Terminal lists"}
-      ]
     },
     {
       "id": "queue", "name": "Queue layout", "group": "Playback", "type": "choice", "default": "list",
@@ -277,62 +261,6 @@
             {"type": "card", "go": "skins", "corner": 0, "padding": 14, "blocks": [{"type": "heading", "text": "Skins", "size": 14, "align": "center"}]}
           ]
         }
-      ]
-    },
-    {
-      "id": "collection", "replace": "library", "when": "$pages=console", "title": "Library", "header": false,
-      "blocks": [
-        {
-          "type": "row", "gap": 8,
-          "blocks": [
-            {"type": "heading", "text": "~/library", "size": 21, "weight": 1.45, "color": "$scheme"},
-            {
-              "type": "card", "go": "page:terminal", "corner": 0, "padding": 14,
-              "blocks": [
-                {"type": "heading", "text": "Terminal", "size": 14, "align": "center"}
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row", "gap": 8,
-          "blocks": [
-            {"type": "card", "go": "liked", "corner": 0, "padding": 12, "blocks": [{"type": "heading", "text": "Liked", "size": 14, "align": "center"}]},
-            {"type": "card", "go": "local", "corner": 0, "padding": 12, "blocks": [{"type": "heading", "text": "Local", "size": 14, "align": "center"}]},
-            {"type": "card", "go": "downloads", "corner": 0, "padding": 12, "blocks": [{"type": "heading", "text": "Saved", "size": 14, "align": "center"}]}
-          ]
-        },
-        {"type": "text", "text": "Use the palette button to manage playlists.", "size": 12, "when": "$folder=playlists"},
-        {"type": "tabs", "setting": "folder"},
-        {"type": "playlists", "source": "library", "corner": 0, "text": "~/playlists", "limit": 500, "when": "$folder=playlists"},
-        {"type": "albums", "source": "library", "corner": 0, "text": "~/albums", "layout": "row", "height": 116, "gap": 12, "when": "$folder=playlists"},
-        {"type": "artists", "source": "library", "corner": 0, "text": "~/artists", "layout": "row", "height": 116, "gap": 12, "when": "$folder=playlists"},
-        {"type": "songs", "source": "liked", "corner": 0, "text": "~/liked", "limit": 500, "covers": false, "when": "$folder=liked"},
-        {"type": "songs", "source": "local", "corner": 0, "text": "~/local", "limit": 500, "covers": false, "when": "$folder=local"},
-        {"type": "songs", "source": "downloads", "corner": 0, "text": "~/downloads", "limit": 500, "covers": false, "when": "$folder=saved"}
-      ]
-    },
-    {
-      "id": "query", "replace": "search", "title": "~/search", "when": "$searchview=list",
-      "blocks": [
-        {"type": "search", "text": "/ find music", "corner": 0},
-        {"type": "songs", "source": "results", "corner": 0, "covers": false},
-        {"type": "albums", "source": "results", "corner": 0, "covers": true},
-        {"type": "artists", "source": "results", "corner": 0, "covers": true},
-        {"type": "playlists", "source": "results", "corner": 0, "covers": true},
-        {"type": "text", "size": 12, "text": "Use the palette button for full search and filters."}
-      ]
-    },
-    {
-      "id": "artist", "replace": "artist", "title": "~/artist", "when": "$pages=console",
-      "blocks": [
-        {"type": "header", "corner": 0, "height": 156, "align": "start"},
-        {"type": "divider", "color": "#66{$scheme}"},
-        {"type": "bio"},
-        {"type": "songs", "source": "this", "corner": 0, "text": "~/tracks", "covers": false},
-        {"type": "albums", "source": "this", "corner": 0, "text": "~/albums", "layout": "row", "height": 116, "gap": 12},
-        {"type": "albums", "source": "singles", "corner": 0, "text": "~/singles", "layout": "row", "height": 116, "gap": 12},
-        {"type": "artists", "source": "this", "corner": 0, "text": "~/related", "layout": "row", "height": 116, "gap": 12}
       ]
     },
     {
