@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "1.0.0",
+ "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "1.0.1",
  "description": "A two-ink print shop. Covers and Canvas are screen-printed live, the second ink slips on every bass hit, and eight ink pairs recolour the whole app. Three players: The Press, Big Wheel and Billboard",
  "preview": "preview.png",
  "theme": {
@@ -2881,39 +2881,6 @@
    ]
   },
   {
-   "id": "library", "replace": "library", "title": "Library", "header": false, "when": "$pagesset=all",
-   "blocks": [
-    {"type": "shader", "shader": {"file": "shaders/masthead.agsl", "animated": true, "uniforms": {"paper": "$papern", "ink": "$inkn", "spot": "$spotn"}}, "image": "img/{$edition}/library.png", "height": 190, "corner": 0},
-    {
-     "type": "row", "gap": 12,
-     "blocks": [
-      {"type": "picture", "image": "img/{$edition}/liked.png", "corner": 0, "go": "liked", "text": "Liked songs"},
-      {"type": "picture", "image": "img/{$edition}/downloads.png", "corner": 0, "go": "downloads", "text": "Downloads"}
-     ]
-    },
-    {"type": "playlists", "text": "Playlists", "source": "library", "layout": "grid", "columns": 2, "gap": 14, "corner": 0, "limit": 60},
-    {"type": "albums", "text": "Saved albums", "source": "library", "layout": "row", "height": 138, "gap": 14, "corner": 0},
-    {"type": "artists", "text": "Followed artists", "source": "library", "layout": "row", "height": 104, "gap": 14},
-    {"type": "albums", "text": "Albums on repeat", "source": "top", "layout": "row", "height": 138, "gap": 14, "corner": 0},
-    {"type": "artists", "text": "Artists on repeat", "source": "top", "layout": "row", "height": 104, "gap": 14}
-   ]
-  },
-  {
-   "id": "album", "replace": "album", "title": "", "when": "$pagesset=all", "background": {"type": "color", "color": "$paper"},
-   "blocks": [
-    {"type": "header", "height": 250, "corner": 0}, {"type": "divider", "color": "$ink", "height": 3},
-    {"type": "songs", "source": "this", "layout": "list", "covers": false}
-   ]
-  },
-  {
-   "id": "artist", "replace": "artist", "title": "", "when": "$pagesset=all", "background": {"type": "color", "color": "$paper"},
-   "blocks": [
-    {"type": "artist", "height": 300, "corner": 0}, {"type": "songs", "text": "Top prints", "source": "this", "layout": "list", "limit": 8, "corner": 0},
-    {"type": "albums", "text": "Albums", "source": "this", "layout": "row", "height": 150, "gap": 14, "corner": 0},
-    {"type": "albums", "text": "Singles", "source": "singles", "layout": "row", "height": 130, "gap": 14, "corner": 0}, {"type": "bio"}
-   ]
-  },
-  {
    "id": "inkroom", "title": "Ink room", "inSettings": true, "background": {"type": "color", "color": "$paper"},
    "blocks": [
     {"type": "shader", "shader": {"file": "shaders/masthead.agsl", "animated": true, "uniforms": {"paper": "$papern", "ink": "$inkn", "spot": "$spotn"}}, "image": "img/{$edition}/home.png", "height": 200, "corner": 0},
@@ -2951,7 +2918,7 @@
   },
   {
    "id": "pagesset", "type": "choice", "name": "Poster pages", "group": "Whole app", "default": "home",
-   "choices": [{"id": "home", "name": "Home"}, {"id": "all", "name": "Home, library, albums and artists"}, {"id": "none", "name": "Off"}],
+   "choices": [{"id": "home", "name": "Home"}, {"id": "none", "name": "Off"}],
    "description": "The palette button on each page always brings the normal page back"
   },
   {

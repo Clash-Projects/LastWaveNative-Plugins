@@ -3,7 +3,7 @@
   "id": "pop-cast",
   "name": "Pop Cast",
   "author": "LastWave",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Neo-brutalist pop-art audio studio: thick ink borders, hard shadows, pastel Mint, Buttercup & Lavender cards, custom home deck and 3 player styles.",
   "preview": "preview.png",
   "theme": {
@@ -846,35 +846,6 @@
     {"type": "styles"},
     {"type": "links", "links": ["discover", "genres", "podcasts", "releases"]}
   ]},
-  {"id": "library", "replace": "library", "title": "Library", "header": false, "when": "$pagesset=all", "blocks": [
-    {"type": "picture", "image": "img/{$palette}/banner-library.png", "corner": 0, "text": "Your stack"},
-    {"type": "row", "gap": 12, "blocks": [{"type": "picture", "image": "img/tile-liked.png", "corner": 0, "go": "liked", "text": "Liked songs"}, {"type": "picture", "image": "img/tile-downloads.png", "corner": 0, "go": "downloads", "text": "Downloads"}]},
-    {"type": "row", "gap": 12, "blocks": [{"type": "picture", "image": "img/tile-local.png", "corner": 0, "go": "local", "text": "Local songs"}, {"type": "picture", "image": "img/tile-stats.png", "corner": 0, "go": "stats", "text": "Stats"}]},
-    {"type": "playlists", "text": "Playlists", "source": "library", "layout": "grid", "columns": 2, "gap": 14, "corner": 18, "limit": 60},
-    {"type": "albums", "text": "Saved albums", "source": "library", "layout": "row", "height": 138, "gap": 14, "corner": 18},
-    {"type": "artists", "text": "Followed artists", "source": "library", "layout": "row", "height": 104, "gap": 14},
-    {"type": "albums", "text": "Fresh picks", "source": "top", "layout": "row", "height": 138, "gap": 14, "corner": 18},
-    {"type": "artists", "text": "Your favourites", "source": "top", "layout": "row", "height": 104, "gap": 14}
-  ]},
-  {"id": "album", "replace": "album", "title": "", "when": "$pagesset=all", "blocks": [
-    {"type": "header", "height": 250, "corner": 18},
-    {"type": "divider", "height": 3},
-    {"type": "songs", "source": "this", "layout": "list", "covers": false},
-    {"type": "albums", "text": "Other versions", "source": "this", "layout": "row", "height": 138, "gap": 14, "corner": 18}
-  ]},
-  {"id": "playlist", "replace": "playlist", "title": "", "when": "$pagesset=all", "blocks": [
-    {"type": "header", "height": 220, "corner": 18},
-    {"type": "divider", "height": 3},
-    {"type": "songs", "source": "this", "layout": "list", "corner": 18, "limit": 500}
-  ]},
-  {"id": "artist", "replace": "artist", "title": "", "when": "$pagesset=all", "blocks": [
-    {"type": "artist", "height": 280, "corner": 18},
-    {"type": "songs", "text": "Loudest songs", "source": "this", "layout": "list", "limit": 8, "corner": 18},
-    {"type": "albums", "text": "Albums", "source": "this", "layout": "row", "height": 150, "gap": 14, "corner": 18},
-    {"type": "albums", "text": "Singles", "source": "singles", "layout": "row", "height": 130, "gap": 14, "corner": 18},
-    {"type": "artists", "text": "More like this", "source": "this", "layout": "row", "height": 104, "gap": 14},
-    {"type": "bio"}
-  ]},
   {"id": "studio", "title": "Pop Cast Studio", "inSettings": true, "background": {"type": "color", "color": "#F7F5EE"}, "blocks": [
     {"type": "card", "background": "#9BF0C7", "color": "#121212", "corner": 22, "padding": 16, "gap": 6, "blocks": [{"type": "heading", "text": "Pop Cast", "size": 24, "bold": true, "color": "#121212"}, {"type": "text", "text": "Neo-brutalist pastel cards, crisp ink borders, and tactile podcast-inspired controls.", "color": "#121212"}]},
     {"type": "heading", "text": "Palette", "size": 16, "bold": true},
@@ -885,7 +856,7 @@
   ]}
  ],
   "settings": [
-  {"id": "pagesset", "type": "choice", "name": "Pop pages", "group": "Whole app", "default": "all", "choices": [{"id": "all", "name": "Home, library, albums and artists"}, {"id": "home", "name": "Home"}, {"id": "none", "name": "Off"}], "description": "The palette button on each page always brings the normal page back"},
+  {"id": "pagesset", "type": "choice", "name": "Pop pages", "group": "Whole app", "default": "home", "choices": [{"id": "home", "name": "Home"}, {"id": "none", "name": "Off"}], "description": "The palette button on each page always brings the normal page back"},
     {
       "id": "palette",
       "type": "choice",

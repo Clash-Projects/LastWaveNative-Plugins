@@ -4,9 +4,13 @@ Deep technical guide to the LastWave Native **skin/theme** and **sound module** 
 - **Plugins / themes repo:** `Clash-Projects/LastWaveNative-Plugins`
 - **Android host app:** `Clash-Projects/LastWave-Native`
 
-> **Core architectural invariant — Now Playing feature parity**
+> **Core architectural invariants — theme safety & feature parity**
 >
-> Skins own **presentation, layout, motion, shaders, and app chrome** — never **feature availability**. Every theme must keep every Now Playing control and dialog reachable (including `quality` → `SignalPathHost` and `speed` → unified `AudioControlsSheet`). For the concise agent checklist, see [forwifecoders.md](forwifecoders.md).
+> 1. **Now Playing feature parity:** Skins own **presentation, layout, motion, shaders, and app chrome** — never **feature availability**. Every theme must keep every Now Playing control and dialog reachable (including `quality` → `SignalPathHost` and `speed` → unified `AudioControlsSheet`).
+> 2. **Change Now Playing, not app data pages:** Prefer styling via `theme`, chrome, sounds, shaders, mini player, and Now Playing (plus optional `home`). Avoid replacing `library`, `album`, `artist`, `playlist`, or `search` so new app features automatically appear in every theme.
+> 3. **Host-owned actions & backward-compatible sources:** When a skin does replace `album`/`artist`, page actions (follow/unfollow, save/unsave) live in `SkinSubjectHeader` / `SkinArtistBanner` — never hardcoded in `skin.json`. Newer optional sources (like `source: "library"` on `albums`/`artists`) must keep `source: "top"` alongside them because `SkinPagesParser` silently drops unknown `source` values on older builds.
+>
+> For the concise agent checklist, see [forwifecoders.md](forwifecoders.md).
 
 ---
 
@@ -133,6 +137,11 @@ When `AudioControlsSheet` calls `onDismiss()` and then `onOpenEqualizer()` / `on
 - Option patches apply first, then `settings[].choices[].patch` and player `variants[].patch` using JSON Merge Patch semantics (objects merge, `null` removes keys, arrays/primitives replace wholesale).
 - Many skins embed minified single-line JSON patches — always parse structurally (not naive regex) when writing migration or audit scripts.
 - Static lint (`tools/lint.py`) checks only default setting values (`resolved(skin)`), so manually verify non-default player styles, variants, and choice patches preserve every Now Playing control.
+
+### G. Host-owned app pages & backward-compatible sources (`SkinSubject.kt`, `SkinPages.kt`)
+- **Theme Now Playing & tokens, not data pages:** Native `Library`, `Album`, `Artist`, `Playlist`, and `Search` pages automatically inherit app theme colors/fonts/shapes and every future feature. Only override them when a skin genuinely needs a different layout.
+- **Keep actions inside host blocks:** `SkinSubjectHeader` (`SkinPageBlocks.kt`) and `SkinArtistBanner` (`SkinPageAppBlocks.kt`) render follow/unfollow and save/unsave buttons from `SkinSubject.saveAction`, so every existing and local theme using `header` / `artist` blocks stays safe without `skin.json` changes.
+- **Additive sources only:** `SkinPagesParser` drops any unknown `source` value silently. Never replace `source: "top"` with a newer source (e.g., `source: "library"` on `albums`/`artists`) without keeping `source: "top"` so older app builds keep working.
 
 ---
 

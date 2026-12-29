@@ -1,5 +1,5 @@
 {
- "format": 1, "id": "papercut", "name": "Papercut", "author": "LastWave", "version": "1.0.0",
+ "format": 1, "id": "papercut", "name": "Papercut", "author": "LastWave", "version": "1.0.1",
  "description": "A living paper collage. Hills, suns and seaweed cut from the cover's own colours move with the music, and a paper boat sails through every song. Three players: Pop-Up Book, Scissors and Light Box",
  "preview": "preview.png",
  "theme": {
@@ -2976,47 +2976,6 @@
    ]
   },
   {
-   "id": "library", "replace": "library", "title": "Library", "header": false, "when": "$pagesset=all",
-   "blocks": [
-    {"type": "picture", "image": "img/{$edition}/library.png", "corner": 28},
-    {
-     "type": "row", "gap": 12,
-     "blocks": [
-      {"type": "picture", "image": "img/{$edition}/liked.png", "corner": 22, "go": "liked", "text": "Liked songs"},
-      {"type": "picture", "image": "img/{$edition}/downloads.png", "corner": 22, "go": "downloads", "text": "Downloads"}
-     ]
-    },
-    {"type": "playlists", "text": "Playlists", "source": "library", "layout": "grid", "columns": 2, "gap": 14, "corner": 24, "limit": 60},
-    {"type": "artists", "text": "Followed artists", "source": "library", "layout": "row", "height": 104, "gap": 14},
-    {"type": "albums", "text": "Saved albums", "source": "library", "layout": "row", "height": 138, "gap": 14, "corner": 24},
-    {"type": "artists", "text": "Artists you play most", "source": "top", "layout": "row", "height": 104, "gap": 14},
-    {"type": "albums", "text": "Albums you play most", "source": "top", "layout": "row", "height": 138, "gap": 14, "corner": 24}
-   ]
-  },
-  {
-   "id": "album", "replace": "album", "title": "", "when": "$pagesset=all", "background": {"type": "color", "color": "$paper"},
-   "blocks": [
-    {
-     "type": "card", "background": "$cd", "color": "#231A35", "corner": 28, "padding": 16, "gap": 8,
-     "blocks": [{"type": "header", "height": 210, "corner": 22, "align": "center"}]
-    },
-    {"type": "songs", "source": "this", "layout": "list", "covers": false}
-   ]
-  },
-  {
-   "id": "artist", "replace": "artist", "title": "", "when": "$pagesset=all", "background": {"type": "color", "color": "$paper"},
-   "blocks": [
-    {"type": "artist", "height": 300, "corner": 32},
-    {
-     "type": "card", "background": "$card", "color": "$ink", "corner": 28, "padding": 16, "gap": 8,
-     "blocks": [{"type": "heading", "text": "Top songs", "size": 22}, {"type": "songs", "source": "this", "layout": "list", "limit": 6, "corner": 14}]
-    },
-    {"type": "albums", "text": "Albums", "source": "this", "layout": "row", "height": 150, "gap": 14, "corner": 24},
-    {"type": "albums", "text": "Singles", "source": "singles", "layout": "row", "height": 130, "gap": 14, "corner": 24},
-    {"type": "card", "background": "$cb", "color": "#231A35", "corner": 28, "padding": 16, "gap": 8, "blocks": [{"type": "bio"}]}
-   ]
-  },
-  {
    "id": "paperbox", "title": "Paper box", "inSettings": true, "background": {"type": "color", "color": "$paper"},
    "blocks": [
     {"type": "picture", "image": "img/{$edition}/library.png", "corner": 28},
@@ -3068,7 +3027,7 @@
   },
   {
    "id": "pagesset", "type": "choice", "name": "Paper pages", "group": "Whole app", "default": "home",
-   "choices": [{"id": "home", "name": "Home"}, {"id": "all", "name": "Home, library, albums and artists"}, {"id": "none", "name": "Off"}],
+   "choices": [{"id": "home", "name": "Home"}, {"id": "none", "name": "Off"}],
    "description": "The palette button on each page always brings the normal page back"
   },
   {
