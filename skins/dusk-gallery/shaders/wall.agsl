@@ -1,0 +1,15 @@
+uniform float2 resolution;
+uniform float time;
+uniform float bass;
+
+half4 main(float2 p) {
+    float2 uv = p / resolution;
+    float grain = fract(sin(dot(floor(p / 3.0), float2(12.9898, 78.233))) * 43758.5453);
+    float3 wall = mix(float3(0.135, 0.115, 0.105), float3(0.065, 0.055, 0.050), uv.y);
+    float2 q = (uv - float2(0.5, 0.30)) * float2(1.3, 1.0);
+    float spot = exp(-dot(q, q) * 7.0);
+    float breathe = 0.20 + 0.10 * bass + 0.015 * sin(time * 0.6);
+    float3 col = wall + float3(0.80, 0.48, 0.28) * spot * breathe;
+    col += (grain - 0.5) * 0.028;
+    return half4(col, 1.0);
+}

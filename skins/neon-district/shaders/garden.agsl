@@ -1,0 +1,109 @@
+// G4 · Terraced gardens over a reservoir. Wind turns the three-bladed rotors.
+uniform float2 resolution;
+uniform float2 touch;
+uniform float time;
+uniform float bass;
+uniform float mid;
+uniform float treble;
+uniform float energy;
+layout(color) uniform half4 accent;
+
+float noiseAt(float2 v) {
+    float3 h = fract(v.xyx * float3(0.1031, 0.1030, 0.0973));
+    h += dot(h, h.yzx + 33.33);
+    return fract((h.x + h.y) * h.z);
+}
+
+float rect(float2 p, float2 halfSize) {
+    float2 d = abs(p) - halfSize;
+    return max(d.x, d.y);
+}
+
+float edgeAt(float d, float aa) {
+    return 1.0 - smoothstep(-aa, aa, d);
+}
+
+float rotor(float2 p, float t, float aa) {
+    float mast = rect(p - float2(0.0, 0.096), float2(0.0035, 0.096));
+    float angle = atan(p.y, p.x + 0.00001) - t;
+    float sector = (fract(angle / 2.094395 + 0.5) - 0.5) * 2.094395;
+    float2 r = length(p) * float2(cos(sector), sin(sector));
+    float blade = max(abs(r.x - 0.063) - 0.058, abs(r.y + 0.075 * r.x) - 0.009 + 0.062 * r.x);
+    return edgeAt(min(mast, min(length(p) - 0.012, blade)), aa);
+}
+
+float3 island(float3 sky, float2 p, float3 light, float3 leaf, float aa) {
+    if (abs(p.x) > 1.05 || p.y < -0.87 || p.y > 0.86) return sky;
+    float x = p.x;
+    float y = p.y;
+    float trim = length(float2(x, y * 5.2)) - 1.0;
+    float hull = max(abs(x) + y * 1.15 - 1.0, max(-y, y - 0.57));
+    float3 wall = mix(float3(0.033, 0.21, 0.26), light, 0.22 + 0.14 * x);
+    wall *= 0.81 + 0.19 * step(0.12, fract(x * 7.0));
+    wall += light * (0.37 + 0.33 * energy * bass) * edgeAt(abs(y - 0.263) - 0.018, aa);
+    float3 c = mix(sky, wall, edgeAt(hull, aa));
+    c = mix(c, light, edgeAt(trim - 0.035, aa));
+    c = mix(c, leaf, edgeAt(trim + 0.09, aa));
+    float2 tower = float2(abs(x - 0.17), y + 0.28);
+    float greenhouse = max(length(tower * float2(2.4, 1.9)) - 1.0, y + 0.018);
+    float ribs = abs(fract(tower.x * 10.0) - 0.5);
+    c = mix(c, mix(leaf, light, 0.74 + 0.21 * step(0.39, ribs)), edgeAt(greenhouse, aa));
+    float slot = floor(x * 7.0);
+    float height = 0.10 + 0.25 * noiseAt(float2(slot, 2.0));
+    float dx = (fract(x * 7.0) - 0.5) / 7.0;
+    float trunk = rect(float2(dx, y + height * 0.5), float2(0.011, height * 0.5));
+    float crown = length(float2(dx, (y + height) * 0.51)) - 0.064;
+    if (abs(x) < 0.84) {
+        c = mix(c, leaf * 0.54, edgeAt(trunk, aa));
+        c = mix(c, leaf * (0.89 + 1.4 * height - 2.6 * dx), edgeAt(crown, aa));
+    }
+    return c;
+}
+
+half4 main(float2 pixel) {
+    float2 sizePx = max(resolution, float2(1.0));
+    float2 uv = pixel / sizePx;
+    float2 q = (pixel - sizePx * 0.5) / sizePx.x;
+    float aa = 1.1 / sizePx.x;
+    float day = 1.0 - step(0.50, dot(accent.rgb, float3(0.23, 0.63, 0.14)));
+    float2 finger = float2(0.0);
+    if (touch.x >= 0.0 && touch.y >= 0.0 && touch.x <= sizePx.x && touch.y <= sizePx.y) {
+        finger = touch / sizePx - 0.5;
+    }
+    float t = time * 0.55;
+    float3 zenith = mix(float3(0.028, 0.115, 0.26), float3(0.16, 0.66, 0.82), day);
+    float3 horizon = mix(float3(0.18, 0.64, 0.60), float3(1.0, 0.89, 0.60), day);
+    float3 leaf = mix(float3(0.08, 0.54, 0.37), float3(0.32, 0.63, 0.15), day);
+    float3 light = mix(0.48 * accent.rgb + 0.52, float3(1.0, 0.94, 0.77), day);
+    float3 c = mix(zenith, horizon, smoothstep(0.02, 0.85, uv.y));
+    float2 p = q + finger * 0.06;
+    float d = length(p - float2(0.226, -0.26));
+    c += float3(1.0, 0.74, 0.25) * (edgeAt(d - 0.106, aa) + 0.39 * exp(-d * 7.0));
+    float clouds = p.x + time * 0.013;
+    float veil = sin(7.3 * clouds) + 0.42 * cos(clouds * 24.0);
+    float cloud = abs(uv.y - 0.22 - 0.019 * veil);
+    c = mix(c, light, 0.43 * edgeAt(cloud - 0.013 - 0.011 * veil, 0.015));
+    float u = (p.x + 0.13 * uv.y) * 15.0;
+    float roof = 0.63 + 0.24 * noiseAt(float2(floor(u), 2.2));
+    if (uv.y > roof) {
+        c *= 0.65 + 0.05 * step(0.22, fract(u));
+        c += light * step(0.86, fract(uv.y * 76.0)) * 0.24;
+    }
+    float2 west = float2(-0.389, -0.088 + 0.009 * sin(t));
+    float2 east = float2(0.368, 0.10 + 0.014 * cos(t + 1.3));
+    c = mix(c, light, rotor(p - west + float2(0.0, 0.187), t, aa));
+    c = island(c, (p - west) / 0.168, light, leaf, aa * 6.0);
+    c = mix(c, light, rotor(p - east + float2(0.0, 0.187), t + 0.9, aa));
+    c = island(c, (p - east) / 0.132, light, leaf, aa * 7.5);
+    c = island(c, (q - float2(0.0, 0.269)) / 0.319, light, leaf, aa * 3.1);
+    float2 panel = max(abs(q) - 0.163, float2(0.0));
+    float rim = length(panel) - 0.057;
+    c = mix(c, float3(0.03, 0.18, 0.18), edgeAt(rim, aa));
+    c += light * edgeAt(abs(rim + 0.007) - 0.003, aa);
+    // Warm fireflies climb from the canopy.
+    float2 air = q * 13.0 + float2(0.25 * sin(t + uv.y * 9.0), t * 0.40);
+    float distanceToFly = length(fract(air) - 0.5);
+    float glow = step(0.84, noiseAt(floor(air))) * exp(-distanceToFly * 22.0);
+    c += float3(1.0, 0.92, 0.43) * glow * (1.7 + energy * (mid + treble));
+    return half4(min(c, float3(1.0)), 1.0);
+}

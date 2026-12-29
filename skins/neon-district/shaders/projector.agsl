@@ -1,0 +1,12 @@
+// Sweep a narrow projection across a sung word without inverting its contrast.
+uniform float word;
+uniform float2 resolution;
+layout(color) uniform half4 sung;
+
+half4 main(float2 pixel) {
+    float2 uv = pixel / max(resolution, float2(1.0));
+    float bright = step(0.5, dot(sung.rgb, float3(0.23, 0.63, 0.14)));
+    float streak = abs(uv.x - 0.15 * uv.y - 1.4 * word + 0.31);
+    float amount = 0.11 + 0.68 * exp(-streak * 11.0) + 0.06 * cos(uv.y * 66.0);
+    return half4(mix(sung.rgb, float3(bright), amount) * sung.a, sung.a);
+}

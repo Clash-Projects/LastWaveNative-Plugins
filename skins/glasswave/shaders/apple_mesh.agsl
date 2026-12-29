@@ -1,0 +1,82 @@
+// Apple Music iOS 26 Pure Liquid Mesh Backdrop: 6-zone multi-sampled Gaussian color clouds with zero sharp cover edges.
+uniform shader content;
+uniform float2 resolution;
+uniform float vibrancy;
+uniform float dim;
+
+float3 sampleZone(float2 uvCenter) {
+    float2 maxC = resolution - float2(1.0);
+    float2 base = uvCenter * resolution;
+    float2 stepX = float2(resolution.x * 0.06, 0.0);
+    float2 stepY = float2(0.0, resolution.y * 0.06);
+
+    float3 s0 = float3(content.eval(clamp(base, float2(1.0), maxC)).rgb);
+    float3 s1 = float3(content.eval(clamp(base + stepX, float2(1.0), maxC)).rgb);
+    float3 s2 = float3(content.eval(clamp(base - stepX, float2(1.0), maxC)).rgb);
+    float3 s3 = float3(content.eval(clamp(base + stepY, float2(1.0), maxC)).rgb);
+    float3 s4 = float3(content.eval(clamp(base - stepY, float2(1.0), maxC)).rgb);
+    return (s0 + s1 + s2 + s3 + s4) * 0.2;
+}
+
+float3 appleColorGrade(float3 c, float sat) {
+    float l = dot(c, float3(0.299, 0.587, 0.114));
+    float3 boosted = clamp(mix(float3(l), c, sat), 0.0, 1.0);
+    // Lift very dark shadows slightly so moody covers still glow richly
+    boosted = mix(boosted, pow(boosted, float3(0.86)), 0.35);
+    // Softly tame very bright white covers so white text & controls stay crisp
+    float bl = dot(boosted, float3(0.299, 0.587, 0.114));
+    boosted = mix(boosted, boosted * 0.64, smoothstep(0.56, 0.96, bl));
+    return boosted;
+}
+
+half4 main(float2 p) {
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
+
+    float2 uv = p / resolution;
+
+    // Sample 6 broad regions from the cover art (no direct pixel lookup = 100% creamy blur)
+    float3 cTL = sampleZone(float2(0.20, 0.20));
+    float3 cTR = sampleZone(float2(0.80, 0.20));
+    float3 cMid = sampleZone(float2(0.50, 0.44));
+    float3 cML = sampleZone(float2(0.18, 0.58));
+    float3 cMR = sampleZone(float2(0.82, 0.58));
+    float3 cBot = sampleZone(float2(0.50, 0.84));
+
+    // Smooth silk-like domain warp for organic Apple Music color flow
+    float2 wuv = uv + float2(
+        sin(uv.y * 3.1 + 0.5) * 0.09 + cos(uv.x * 2.4) * 0.05,
+        cos(uv.x * 2.9 - 0.6) * 0.09 + sin(uv.y * 2.2) * 0.05
+    );
+
+    // 6 overlapping Gaussian color clouds
+    float2 d1 = wuv - float2(0.16, 0.16);
+    float2 d2 = wuv - float2(0.86, 0.20);
+    float2 d3 = wuv - float2(0.50, 0.40);
+    float2 d4 = wuv - float2(0.14, 0.68);
+    float2 d5 = wuv - float2(0.86, 0.66);
+    float2 d6 = wuv - float2(0.50, 0.92);
+
+    float w1 = exp(-dot(d1, d1) * 2.5);
+    float w2 = exp(-dot(d2, d2) * 2.5);
+    float w3 = exp(-dot(d3, d3) * 2.1);
+    float w4 = exp(-dot(d4, d4) * 2.4);
+    float w5 = exp(-dot(d5, d5) * 2.4);
+    float w6 = exp(-dot(d6, d6) * 2.2);
+
+    float wSum = w1 + w2 + w3 + w4 + w5 + w6 + 0.0001;
+    float3 col = (cTL * w1 + cTR * w2 + cMid * w3 + cML * w4 + cMR * w5 + cBot * w6) / wSum;
+
+    col = appleColorGrade(col, vibrancy);
+
+    // Subtle upper ambient luminosity + smooth lower scrim for crisp white typography
+    float glow = smoothstep(0.85, 0.0, length(uv - float2(0.45, 0.22))) * 0.07;
+    float scrim = mix(1.0, 1.0 - dim, smoothstep(0.30, 0.98, uv.y));
+    float vignette = 1.0 - smoothstep(0.55, 1.15, length(uv - float2(0.5, 0.45))) * 0.16;
+    col = clamp(col * scrim * vignette + float3(glow), 0.0, 1.0);
+
+    // Fine OLED anti-banding dither
+    float noise = fract(sin(dot(p, float2(12.9898, 78.233))) * 43758.5453) - 0.5;
+    col = clamp(col + float3(noise * 0.007), 0.0, 1.0);
+
+    return half4(half3(col), 1.0);
+}
