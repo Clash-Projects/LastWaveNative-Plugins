@@ -21,5 +21,30 @@
     "glass": false,
     "coverTint": false,
     "motion": "fade"
-  }
+  },
+  "pages": [
+    {
+      "id": "home",
+      "replace": "home",
+      "title": "Trailhead",
+      "blocks": [
+        {
+          "type": "picture",
+          "image": "ridge.png",
+          "height": 168,
+          "corner": 10,
+          "text": "Wick at the basalt crossing"
+        },
+        {
+          "type": "search"
+        },
+        {
+          "type": "speeddial"
+        },
+        {
+          "type": "feed"
+        }
+      ]
+    }
+  ]
 }
