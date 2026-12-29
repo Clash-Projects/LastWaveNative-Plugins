@@ -132,6 +132,20 @@
                 "color": "#FFCB76"
               },
               {
+                "type": "stack",
+                "action": "quality",
+                "when": "quality",
+                "minHeight": 48,
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "{qualityformat}",
+                    "textSize": 11,
+                    "color": "#FFCB76"
+                  }
+                ]
+              },
+              {
                 "type": "button",
                 "action": "menu"
               }
@@ -344,6 +358,20 @@
                   "weight": 1,
                   "spacing": 0.15,
                   "color": "#A7E9DA"
+                },
+                {
+                  "type": "stack",
+                  "action": "quality",
+                  "when": "quality",
+                  "minHeight": 48,
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "{qualityformat}",
+                      "textSize": 11,
+                      "color": "#A7E9DA"
+                    }
+                  ]
                 },
                 {
                   "type": "button",
