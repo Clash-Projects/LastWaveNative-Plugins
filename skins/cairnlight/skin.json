@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "cairnlight",
+  "name": "Cairnlight",
+  "author": "Pyrexus",
+  "version": "1.0.0",
+  "description": "Follow Wick, a little lantern courier, across suspended basalt islands. Choose the Ridge Run panorama or listen beneath the glass of Night Observatory.",
+  "theme": {
+    "colors": {
+      "background": "#10262B",
+      "surface": "#193338",
+      "container": "#274348",
+      "ink": "#FAF0D9",
+      "muted": "#C3CCC1",
+      "accent": "#FFCB76",
+      "onAccent": "#10262B",
+      "line": "#4B6461",
+      "error": "#FFACA0"
+    },
+    "cornerScale": 0.55,
+    "glass": false,
+    "coverTint": false,
+    "motion": "fade"
+  }
+}
