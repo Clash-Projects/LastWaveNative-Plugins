@@ -1,0 +1,27 @@
+// Rooftop projectors stay near the foot of the lyric sheet. The central
+// reading area only sees the very faint ends of the rotating beams.
+uniform float2 resolution;
+uniform float time;
+layout(color) uniform half4 accent;
+float noiseAt(float2 v) {
+    float3 h = fract(v.xyx * float3(0.1031, 0.1030, 0.0973));
+    h += dot(h, h.yzx + 33.33);
+    return fract((h.x + h.y) * h.z);
+}
+
+half4 main(float2 pixel) {
+    float2 uv = pixel / max(resolution, float2(1.0));
+    if (uv.y < 0.51) return half4(0.0);
+    float aspect = resolution.x / max(1.0, resolution.y);
+    float x = (uv.x - 0.5) * max(1.0, aspect) * 23.0;
+    float top = 0.964 - 0.098 * noiseAt(float2(floor(x), 0.0));
+    float cone = abs(abs(uv.x - 0.5) - 0.39 + (0.91 - uv.y) * (0.52 + 0.4 * sin(time * 0.53)));
+    float beam = 1.0 - smoothstep(0.012, max(0.013, 0.31 * (0.94 - uv.y)), cone);
+    float alpha = 0.106 * beam * smoothstep(0.51, 0.89, uv.y);
+    if (uv.y > top && fract(x) < 0.92) {
+        float2 pane = float2(x * 5.0, uv.y * 102.0);
+        float on = step(0.57, fract(pane.x)) * step(0.63, fract(pane.y));
+        alpha = 0.084 + 0.17 * on * step(0.59, noiseAt(floor(pane)));
+    }
+    return half4(accent.rgb * alpha, alpha);
+}

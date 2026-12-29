@@ -1,0 +1,122 @@
+// T1 · Rain crossing. The station's sleeve occupies 44% of this viewport.
+uniform float2 resolution;
+uniform float2 touch;
+uniform float time;
+uniform float bass;
+uniform float mid;
+uniform float treble;
+uniform float energy;
+layout(color) uniform half4 accent;
+
+float noiseAt(float2 v) {
+    float3 h = fract(v.xyx * float3(0.1031, 0.1030, 0.0973));
+    h += dot(h, h.yzx + 33.33);
+    return fract((h.x + h.y) * h.z);
+}
+
+float rect(float2 p, float2 halfSize) {
+    float2 d = abs(p) - halfSize;
+    return max(d.x, d.y);
+}
+
+float edgeAt(float d, float aa) {
+    return 1.0 - smoothstep(-aa, aa, d);
+}
+
+// Projecting signs built from individual strips of neon tube.
+float3 signboard(float3 wall, float2 p, float2 extent, float3 tube, float aa, float pulse) {
+    float d = rect(p, extent);
+    float3 c = mix(wall, float3(0.041, 0.032, 0.124), edgeAt(d, aa));
+    float2 t = p / extent.x;
+    float id = floor((t.y + 0.7) / 1.48);
+    t.y = (fract((t.y + 0.7) / 1.48) - 0.5) * 1.48;
+    float delta = rect(t, float2(0.56, 0.49));
+    float stroke = min(abs(delta), abs(t.y + 0.12));
+    stroke = min(stroke, abs(t.x + 0.28 * sin(id * 3.7)));
+    stroke = max(stroke - 0.060, delta - 0.06);
+    float glyph = edgeAt(max(stroke * extent.x, d + 0.012), aa);
+    float tubeLight = exp(-abs(d) * 88.0) + 0.54 * exp(-abs(d) * 410.0);
+    return c + tube * (tubeLight * 0.75 + glyph * pulse) + 0.35 * glyph;
+}
+
+half4 main(float2 pixel) {
+    float2 sizePx = max(resolution, float2(1.0));
+    float2 uv = pixel / sizePx;
+    float2 q = (pixel - sizePx * 0.5) / sizePx.x;
+    float aa = 1.1 / sizePx.x;
+    float day = 1.0 - step(0.50, dot(accent.rgb, float3(0.23, 0.63, 0.14)));
+    float2 finger = float2(0.0);
+    if (touch.x >= 0.0 && touch.y >= 0.0 && touch.x <= sizePx.x && touch.y <= sizePx.y) {
+        finger = touch / sizePx - 0.5;
+    }
+    float t = time * 0.63;
+    float3 deep = mix(float3(0.038, 0.034, 0.135), float3(0.14, 0.24, 0.39), day);
+    float3 rose = mix(float3(1.0, 0.07, 0.39), float3(0.98, 0.23, 0.09), day);
+    float3 blue = mix(float3(0.055, 0.60, 1.0), float3(0.05, 0.76, 0.96), day);
+    float3 lamp = mix(accent.rgb, float3(1.0, 0.92, 0.72), 0.87 * day);
+    float3 sky = mix(float3(0.14, 0.075, 0.40), float3(0.35, 0.73, 0.93), day);
+    float3 haze = mix(float3(0.97, 0.26, 0.52), float3(1.0, 0.81, 0.63), day);
+    float3 c = mix(sky, haze, smoothstep(0.03, 0.63, uv.y));
+    float x = q.x + 0.04 * finger.x;
+    float ax = abs(x);
+    float road = min(0.735, 0.5 + 0.26 * sizePx.x / sizePx.y);
+    float pool = max(0.0, (uv.y - road) / (1.0 - road));
+    float ripple = sin(pixel.y * 0.87 + t * 4.5) + sin(q.y * 420.0 - t * 2.2);
+    x += (0.019 * ripple + 0.02 * sin(pixel.y * 0.25 - t)) * pool;
+    float y = uv.y - 2.0 * max(uv.y - road, 0.0);
+    float2 p = float2(x, y);
+    // Cross street, a receding wall of lit arcades on each side.
+    float b = floor(x * 15.0);
+    float roof = 0.09 + 0.26 * noiseAt(float2(b, 6.0)) - ax * 0.4;
+    if (y > roof) {
+        float2 grid = p * float2(60.0, 48.0);
+        float window = step(0.43, fract(grid.x)) * step(0.51, fract(grid.y));
+        c = mix(deep, c, 0.37) + lamp * window * step(0.62, noiseAt(floor(grid))) * 0.54;
+    }
+    float vanishing = 0.58;
+    float perspective = 1.0 / max(abs(x), 0.13);
+    float u = fract(0.74 * perspective);
+    float v = (y - vanishing) * perspective;
+    if (abs(x) > 0.17 && y < vanishing + abs(x) * 0.49) {
+        float3 bulb = x < 0.0 ? rose : blue;
+        float2 grid = float2(u * 6.0, v * 4.5);
+        float pane = edgeAt(rect(fract(grid) - 0.5, float2(0.38, 0.34)), 0.04);
+        float tint = noiseAt(floor(grid));
+        c = deep * (0.58 + 0.88 * u) + bulb * pane * tint * 0.47;
+        c += lamp * (0.28 + 0.40 * mid * energy) * pane * step(0.79, tint);
+        c += bulb * (0.9 * exp(-abs(v + 0.31) * 85.0) + 0.6 * exp(-abs(v - 0.32) * 64.0));
+        c *= 0.5 + 0.5 * step(0.08, u);
+    }
+    // Hanging cables and insulators above the entrance.
+    float sag = 0.17 - 0.41 * x * x + 0.063 * x;
+    float cable = min(abs(y - sag), abs(y - sag - 0.012));
+    cable = min(cable, abs(y - (0.094 - 0.20 * x - 0.21 * x * x)));
+    c = mix(c, deep * 0.45, edgeAt(cable - 0.0015, aa));
+    c += lamp * edgeAt(length(float2(fract(x * 8.0) - 0.5, (y - sag - 0.015) * 8.0)) - 0.036, aa * 8.0);
+    c = signboard(c, p - float2(-0.381, 0.275), float2(0.052, 0.194), rose, aa, 0.96 + 0.45 * treble * energy);
+    c = signboard(c, p - float2(0.36, 0.353), float2(0.043, 0.166), lamp, aa, 1.04);
+    c = signboard(c, p - float2(0.474, 0.15), float2(0.032, 0.132), blue, aa, 0.92);
+    float railLight = abs(y - 0.616) - 0.002;
+    c += mix(rose, lamp, step(0.0, x)) * exp(-abs(railLight) * 118.0) * smoothstep(0.22, 0.41, ax);
+    if (pool > 0.0) {
+        c = mix(deep * 0.72, c, 0.54 + 0.16 * ripple);
+        float lane = abs(abs(x) - 0.095 - pool * 0.24);
+        c += lamp * (0.28 + 0.11 * ripple) * edgeAt(lane - 0.006, aa);
+        c += (rose + blue) * 0.095 * sin(53.0 * x + ripple);
+        float crosswalk = step(0.46, pool) * step(0.43, fract(x * (12.0 - 5.0 * pool)));
+        c += float3(0.23, 0.18, 0.28) * crosswalk;
+    }
+    // Truss, enamel, inner light strip and reflection.
+    float d = rect(q, float2(0.224));
+    float support = min(abs(q.x - 0.164), abs(q.x + 0.164));
+    c = mix(c, deep * 0.6, edgeAt(support - 0.010, aa) * step(0.22, q.y) * step(uv.y, 0.885));
+    c += lamp * exp(-abs(d - 0.019) * 38.0) * (0.28 + 0.24 * energy * bass);
+    c = mix(c, deep * 0.5, edgeAt(d - 0.018, aa));
+    c += lamp * edgeAt(abs(d - 0.008) - 0.002, aa);
+    c += rose * edgeAt(abs(d - 0.015) - 0.0011, aa);
+    float2 rain = float2((q.x + 0.18 * q.y) * 51.0, q.y * 5.7);
+    rain.y -= t * (1.5 + noiseAt(float2(floor(rain.x), 1.0)));
+    float drop = edgeAt(rect(fract(rain) - 0.5, float2(0.036, 0.146)), 0.031);
+    c += drop * step(0.70, noiseAt(floor(rain))) * 0.36;
+    return half4(clamp(c, float3(0.0), float3(1.0)), 1.0);
+}

@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 from build import MAX_OLDER, PluginError, build_skin, build_sound, older_versions, shared_font_files
-from lint import SCREENS, SIDEWAYS, contrast, offered, resolved, rgb, visible, walk_dicts
+from lint import SCREENS, SIDEWAYS, contrast, offered, page_warnings, resolved, rgb, visible, walk_dicts
 
 
 def entry(version, **more):
@@ -155,6 +155,128 @@ class TerminalSkinTest(unittest.TestCase):
         for page in (player["elements"], player["landscape"], self.skin["miniPlayer"]["blocks"],
                      *(sheet["elements"] for sheet in self.skin["sheets"])):
             self.assertLessEqual(count(page), 200)
+
+
+class NeonDistrictSkinTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.folder = Path(__file__).resolve().parent.parent / "skins" / "neon-district"
+        cls.skin = json.loads((cls.folder / "skin.json").read_text(encoding="utf-8"))
+        cls.settings = {s["id"]: s for s in cls.skin["settings"]}
+
+    def with_values(self, **values):
+        settings = [{**s, "default": values.get(s["id"], s["default"])} for s in self.settings.values()]
+        return resolved({**self.skin, "settings": settings})
+
+    def test_package_contains_referenced_programs_and_both_licensed_fonts(self):
+        fonts = {"fonts/Gabarito-SemiBold.ttf": "papercut", "fonts/OFL-Gabarito.txt": "papercut",
+                 "fonts/SpaceMono-Bold.ttf": "pop-cast", "fonts/OFL-SpaceMono.txt": "pop-cast"}
+        self.assertEqual({o["font"] for o in walk_dicts(self.skin) if "font" in o},
+                         {name for name in fonts if name.endswith(".ttf")})
+        programs = {v for o in walk_dicts(self.skin) for v in o.values() if isinstance(v, str) and v.endswith(".agsl")}
+        with tempfile.TemporaryDirectory() as tmp:
+            entry = build_skin(self.folder, Path(tmp), "u", "r")
+            with zipfile.ZipFile(Path(tmp, entry["download"].removeprefix("u/"))) as archive:
+                self.assertCountEqual(archive.namelist(), ["skin.json", *fonts, *programs])
+                for path, owner in fonts.items():
+                    self.assertEqual(archive.read(path), (self.folder.parent / owner / path).read_bytes())
+                for path in programs:
+                    code = archive.read(path)
+                    self.assertIn(b"half4 main(float2", code, path)
+                    self.assertLessEqual(len(code), 64 * 1024, path)
+                    self.assertNotIn(b"uniform shader content", code, path)
+
+    def test_swatches_and_light_and_dark_control_contrast(self):
+        swatches = {e["action"].split("=")[1]: e for e in walk_dicts(self.skin["sheets"])
+                    if e.get("action", "").startswith("set:lights=")}
+        choices = self.settings["lights"]["choices"]
+        self.assertEqual(len(choices), 8)
+        self.assertCountEqual(swatches, [c["id"] for c in choices])
+        daylight = 0
+        for choice in choices:
+            with self.subTest(palette=choice["name"]):
+                patch = choice["patch"]
+                colors = patch["theme"]["colors"]
+                paper, accent = rgb(colors["background"]), rgb(colors["accent"])
+                light = contrast(paper, rgb("#000")) > contrast(paper, rgb("#fff"))
+                daylight += light
+                # The city programs use the same split to choose their lighting.
+                self.assertEqual(light, sum(v * w for v, w in zip(accent, (0.23, 0.63, 0.14))) < 0.50)
+                self.assertEqual(colors["accent"], "#" + choice["id"])
+                self.assertEqual(swatches[choice["id"]]["color"], colors["background"])
+                self.assertEqual(patch["player"]["background"]["color"], colors["background"])
+                self.assertEqual(patch["player"]["accent"], colors["accent"])
+                for surface in ("surface", "container", "background"):
+                    for role in ("ink", "muted", "accent", "error"):
+                        self.assertGreaterEqual(contrast(rgb(colors[role]), rgb(colors[surface])), 4.5, (role, surface))
+                    self.assertGreaterEqual(contrast(rgb(colors["line"]), rgb(colors[surface])), 3, surface)
+                self.assertGreaterEqual(contrast(rgb(colors["onAccent"]), accent), 4.5)
+                skin = self.with_values(lights=choice["id"])
+                for layout in (skin["player"]["elements"], skin["player"]["landscape"], skin["miniPlayer"]["blocks"]):
+                    button, = [e for e in walk_dicts(layout) if e.get("action") == "play"]
+                    self.assertEqual(button["color"], choice["id"])
+                    for state in ("paused", "playing"):
+                        glyph, = [g for g in button["children"] if state in g["when"] and False not in g["when"]]
+                        self.assertGreaterEqual(contrast(rgb(glyph["color"]), accent), 4.5)
+        self.assertEqual(daylight, 4)
+
+    def test_districts_keep_one_sleeve_and_native_controls_on_every_layout(self):
+        self.assertIsInstance(self.skin["players"], list)  # Required by SkinPlayers for variants of the main player.
+        variants = self.skin["player"]["variants"]
+        self.assertCountEqual([v["id"] for v in variants], ["tokyo", "skyline", "metro", "garden", "storm"])
+        portrait = {**SCREENS, "compact": (320, 550, 1.3), "tablet": (800, 1220, 1.3)}
+        landscape = {**SIDEWAYS, "compact landscape": (568, 280, 1.3), "wide tablet": (1280, 748, 1.3)}
+        required = {"play", "next", "previous", "repeat", "shuffle", "like", "queue", "lyrics", "collapse", "menu",
+                    "quality", "speed", "sleeptimer", "bestpart", "seekbar", "page:map", "sheet:ride", "set:poster"}
+        for index, variant in enumerate(variants):
+            held = variant["values"]
+            self.assertLessEqual(held.keys(), self.settings.keys())
+            self.assertEqual(held["stop"], str(index))
+            self.assertEqual(held["zone"], variant["id"])
+            self.assertEqual(held["scene"], f"shaders/{variant['id']}.agsl")
+            for poster in (False, True):
+                player = self.with_values(**held, poster=poster)["player"]
+                for key, screens in (("elements", portrait), ("landscape", landscape)):
+                    layout = player[key]
+                    self.assertEqual(page_warnings(layout, screens), [], (variant["id"], key, poster))
+                    for name, screen in screens.items():
+                        with self.subTest(scene=variant["id"], screen=name, poster=poster):
+                            self.assertFalse(required - offered(layout, screen))
+                            items = list(visible(layout, screen))
+                            covers = [e["type"] for e in items if e["type"] == "artwork" or e.get("source") == "cover"]
+                            self.assertEqual(covers, ["image" if poster else "artwork"])
+                            shaders = [e["shader"]["file"] for e in items if e["type"] == "shader"]
+                            self.assertEqual(held["scene"] in shaders, not poster)
+                            track, = [e for e in items if e["type"] == "stack" and any(c.get("seek") for c in e["children"])]
+                            train, bar = track["children"]
+                            self.assertEqual(train["shader"]["file"], "shaders/express.agsl")
+                            self.assertEqual((bar["type"], bar["seek"]), ("progress", True))
+                            actions = {e.get("action"): e for e in items}
+                            self.assertEqual(actions["best_part"]["when"], ["bestpart"])
+                            self.assertEqual(actions["quality"]["when"], ["quality"])
+                            self.assertIn("{qualityname}", [e.get("text") for e in walk_dicts(actions["quality"])])
+
+    def test_host_element_budgets_and_destinations(self):
+        def count(items, depth=0):
+            self.assertLessEqual(depth, 5)
+            self.assertLessEqual(len(items), 64)
+            return len(items) + sum(count(e["children"], depth + 1) for e in items if e.get("children"))
+
+        player = self.skin["player"]
+        for page in (player["elements"], player["landscape"], self.skin["miniPlayer"]["blocks"],
+                     *(sheet["elements"] for sheet in self.skin["sheets"])):
+            self.assertLessEqual(count(page), 200)
+        links = {"sheet:" + s["id"] for s in self.skin["sheets"]} | {
+            "page:" + p["id"] for p in self.skin["pages"] if "replace" not in p}
+        for obj in walk_dicts(self.skin):
+            action = obj.get("action", obj.get("go", ""))
+            self.assertNotIn(action.replace("_", "").lower(), ("equalizer", "autoeq"))
+            if action.startswith(("page:", "sheet:")):
+                self.assertIn(action, links)
+            if action.startswith("set:"):
+                self.assertIn(action[4:].split("=")[0], self.settings)
+            if obj.get("type") == "tabs":
+                self.assertTrue(self.settings[obj["setting"]]["choices"])
 
 
 class SoundTest(unittest.TestCase):
