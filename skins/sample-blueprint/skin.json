@@ -3,9 +3,9 @@
   "id": "sample-blueprint",
   "name": "Blueprint",
   "author": "LastWave",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The song drawn up as a plan: a white-line cover on a blue grid, with every part labelled and measured",
-  "preview": "preview.png",
+  "preview": "preview.webp", "screenshots": ["preview.webp", "shots/02.webp"],
 
   "theme": {
     "lyrics": {"style": "custom", "weight": 700, "textSize": 26, "align": "start", "anchor": 0.38, "gap": 14, "past": {"color": "$soft", "opacity": 0.7, "scale": 0.96}, "current": {"color": "$ink", "scale": 1.03}, "next": {"color": "$soft", "scale": 0.97}, "unsung": "$soft", "transition": 300, "fade": 0.14, "word": {"past": {"color": "$accent"}, "upcoming": {"color": "$soft"}}},
