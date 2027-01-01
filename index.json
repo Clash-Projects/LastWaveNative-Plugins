@@ -26,6 +26,19 @@
     "code": false
   },
   {
+    "id": "manga-ink",
+    "name": "Manga Ink",
+    "author": "Zero",
+    "version": "1.1.0",
+    "description": "Manga pages, inked panels, focus lines, speech-bubble lyrics and music bars in three editions.",
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/manga-ink/preview.png",
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/manga-ink-1.1.0-f4ffe41b40f1.lwp",
+    "sha256": "f4ffe41b40f17bf15e494865823c9cba48ea2b548b64a58730c2b52a27c71589",
+    "size": 1841593,
+    "format": 1,
+    "code": false
+  },
+  {
     "id": "misprint",
     "name": "Misprint",
     "author": "LastWave",
