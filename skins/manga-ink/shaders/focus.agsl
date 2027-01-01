@@ -1,0 +1,15 @@
+// Manga focus lines that close in with the bass
+uniform float2 resolution;
+uniform float time, bass, playing, edge;
+
+half4 main(float2 p) {
+    float2 q = (p - resolution * 0.5) / (resolution * 0.5);
+    float s = (atan(q.y, q.x) + 3.14159265) / 6.2831853 * 56.0;
+    float k = floor(s);
+    float rnd = fract(sin(k * 12.9898) * 43758.5453);
+    float inner = 0.85 + 0.35 * rnd - 0.12 * bass * playing + 0.07 * sin(time * 2.6 + k) * playing;
+    float r = length(q);
+    float w = 0.24 * clamp((r - inner) / 0.6, 0.0, 1.0);
+    float a = step(abs(fract(s) - 0.5), w) * step(inner, r) * 0.85;
+    return half4(half3(edge) * a, a);
+}

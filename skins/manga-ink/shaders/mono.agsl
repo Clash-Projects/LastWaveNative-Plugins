@@ -1,0 +1,11 @@
+// "Color Spread": the cover is black and white until the music plays
+uniform shader content;
+uniform float2 resolution;
+uniform float playing;
+
+half4 main(float2 p) {
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
+    half4 c = content.eval(p);
+    half g = dot(c.rgb, half3(0.299, 0.587, 0.114));
+    return half4(mix(half3(g), c.rgb, half(playing)), c.a);
+}
