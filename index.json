@@ -29,15 +29,30 @@
     "id": "misprint",
     "name": "Misprint",
     "author": "LastWave",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "A two-ink print shop. Covers and Canvas are screen-printed live, the second ink slips on every bass hit, and eight ink pairs recolour the whole app. Three players: The Press, Big Wheel and Billboard",
-    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/misprint/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/misprint-1.0.1-5c879d49ee24.lwp",
-    "sha256": "5c879d49ee248d3ea1f98211e22164e8619e3c24ebcbe1fafe3abc1cb050471a",
-    "size": 1753666,
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/misprint/preview.webp",
+    "images": [
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/misprint/preview.webp",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/misprint/shots/02.webp",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/misprint/shots/03.webp",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/misprint/shots/04.webp",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/misprint/shots/05.webp",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/misprint/shots/06.webp"
+    ],
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/misprint-1.0.2-46e595dcdcb4.lwp",
+    "sha256": "46e595dcdcb4d1bcc6a481c14623190215434f5b18fc08b1225b27fc537f5640",
+    "size": 1578258,
     "format": 1,
     "code": false,
     "versions": [
+      {
+        "version": "1.0.1",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/misprint-1.0.1-5c879d49ee24.lwp",
+        "sha256": "5c879d49ee248d3ea1f98211e22164e8619e3c24ebcbe1fafe3abc1cb050471a",
+        "size": 1753666,
+        "format": 1
+      },
       {
         "version": "1.0.0",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/misprint-1.0.0-ef078525c8ad.lwp",
@@ -65,13 +80,6 @@
         "sha256": "4520f1fc83fcf5a90321d6e6d6ad00dd64587686bacd97f84c48f67e473e2b7f",
         "size": 1753837,
         "format": 1
-      },
-      {
-        "version": "1.3",
-        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/misprint-1.3-ecb0bf8f5354.lwp",
-        "sha256": "ecb0bf8f5354c66ad37afa5f7dd4999e5803802e5d63889ee692d3931e33f77f",
-        "size": 1753158,
-        "format": 1
       }
     ]
   },
@@ -79,13 +87,30 @@
     "id": "neon-district",
     "name": "NEON DISTRICT",
     "author": "Pyrexus",
-    "version": "1.0",
+    "version": "1.0.1",
     "description": "Ride five lines through a city lit by your music. Open City Map on Home to choose a scene and a daylight or night palette. Drag the train to seek. Tap a scene to see the original sleeve.",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/neon-district-1.0-a3fbaf9007f6.lwp",
-    "sha256": "a3fbaf9007f61985903d3505e4b343c2eaaf651b199bb373888bec991787c3fa",
-    "size": 126164,
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/neon-district/preview.webp",
+    "images": [
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/neon-district/preview.webp",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/neon-district/shots/02.webp",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/neon-district/shots/03.webp",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/neon-district/shots/04.webp",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/neon-district/shots/05.webp"
+    ],
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/neon-district-1.0.1-befc14fe17c1.lwp",
+    "sha256": "befc14fe17c1433424f259d870887982c07674a556aa166c555a0fcbdfcca205",
+    "size": 280209,
     "format": 1,
-    "code": false
+    "code": false,
+    "versions": [
+      {
+        "version": "1.0",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/neon-district-1.0-a3fbaf9007f6.lwp",
+        "sha256": "a3fbaf9007f61985903d3505e4b343c2eaaf651b199bb373888bec991787c3fa",
+        "size": 126164,
+        "format": 1
+      }
+    ]
   },
   {
     "id": "newspaper",
@@ -141,15 +166,26 @@
     "id": "papercut",
     "name": "Papercut",
     "author": "LastWave",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "A living paper collage. Hills, suns and seaweed cut from the cover's own colours move with the music, and a paper boat sails through every song. Three players: Pop-Up Book, Scissors and Light Box",
-    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/papercut/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/papercut-1.0.1-75f2598928de.lwp",
-    "sha256": "75f2598928de3fa31011a06d733a5c9aefd2e4a7d02782d8b9b5d0b6faff07e1",
-    "size": 1723323,
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/papercut/preview.webp",
+    "images": [
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/papercut/preview.webp",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/papercut/shots/02.webp"
+    ],
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/papercut-1.0.2-2f0c58feb4ef.lwp",
+    "sha256": "2f0c58feb4ef86e8916156adbf0d41f63388bd2679f194aa7edf158d3a412731",
+    "size": 1560216,
     "format": 1,
     "code": false,
     "versions": [
+      {
+        "version": "1.0.1",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/papercut-1.0.1-75f2598928de.lwp",
+        "sha256": "75f2598928de3fa31011a06d733a5c9aefd2e4a7d02782d8b9b5d0b6faff07e1",
+        "size": 1723323,
+        "format": 1
+      },
       {
         "version": "1.0.0",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/papercut-1.0.0-e188d2610f91.lwp",
@@ -176,13 +212,6 @@
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/papercut-2.1-dcd3255bfb91.lwp",
         "sha256": "dcd3255bfb91be3aae5f4eafab0844310b692dd3b7853d4054a6e2c2275cca6d",
         "size": 1723495,
-        "format": 1
-      },
-      {
-        "version": "1.3",
-        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/papercut-1.3-ea5267082593.lwp",
-        "sha256": "ea5267082593934c43b9a6e5acca9db9025f65c6c81bd0d681bbeb8c49be71da",
-        "size": 1722843,
         "format": 1
       }
     ]
@@ -325,15 +354,26 @@
     "id": "sample-blueprint",
     "name": "Blueprint",
     "author": "LastWave",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "The song drawn up as a plan: a white-line cover on a blue grid, with every part labelled and measured",
-    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-blueprint/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-blueprint-1.0.0-b25e272de0b0.lwp",
-    "sha256": "b25e272de0b04f9cc5ff8d219cbae06e9939b47344d9b48139aaa34052c3a2e8",
-    "size": 6086,
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-blueprint/preview.webp",
+    "images": [
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-blueprint/preview.webp",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-blueprint/shots/02.webp"
+    ],
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-blueprint-1.0.1-950b0c0860ea.lwp",
+    "sha256": "950b0c0860eab86bbd13722f1d7df2439e3586c5396f0db754041b6f2836bc6e",
+    "size": 80002,
     "format": 1,
     "code": false,
     "versions": [
+      {
+        "version": "1.0.0",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-blueprint-1.0.0-b25e272de0b0.lwp",
+        "sha256": "b25e272de0b04f9cc5ff8d219cbae06e9939b47344d9b48139aaa34052c3a2e8",
+        "size": 6086,
+        "format": 1
+      },
       {
         "version": "3.3",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-blueprint-3.3-2131c6c38eb6.lwp",
@@ -361,13 +401,6 @@
         "sha256": "146099ca50f2523e9fc044f0eccbaa7a5d49c069337603d22cfebbd9e4e686e3",
         "size": 5424,
         "format": 1
-      },
-      {
-        "version": "1.1.1",
-        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-blueprint-1.1.1-c89983eeb5c8.lwp",
-        "sha256": "c89983eeb5c8407a7fb8daeb21197dcd6aed7e91834a097eadc94410e08ea5e2",
-        "size": 4682,
-        "format": 1
       }
     ]
   },
@@ -375,14 +408,28 @@
     "id": "sample-lissajous",
     "name": "Lissajous",
     "author": "LastWave",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "A looping curve whose shape is picked by each song and swells with the beat, drawn by the skin's own code",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-lissajous-1.0.0-2d4d06080ce3.lwp",
-    "sha256": "2d4d06080ce3a4672f46389250334b037e11c18ef0413f1ea85df3a4c57be7ab",
-    "size": 4033,
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-lissajous/preview.webp",
+    "images": [
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-lissajous/preview.webp",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-lissajous/shots/02.webp",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-lissajous/shots/03.webp",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-lissajous/shots/04.webp"
+    ],
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-lissajous-1.0.1-50b718dea902.lwp",
+    "sha256": "50b718dea902469936f844ccdb5f69f21eb57c0ee7ce5272f494db0065b6991a",
+    "size": 54394,
     "format": 1,
     "code": true,
     "versions": [
+      {
+        "version": "1.0.0",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-lissajous-1.0.0-2d4d06080ce3.lwp",
+        "sha256": "2d4d06080ce3a4672f46389250334b037e11c18ef0413f1ea85df3a4c57be7ab",
+        "size": 4033,
+        "format": 1
+      },
       {
         "version": "3.2",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-lissajous-3.2-c80df35ad75d.lwp",
@@ -417,15 +464,26 @@
     "id": "sample-mosaic",
     "name": "Mosaic",
     "author": "LastWave",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "The cover set as stained glass: coloured cells in dark lead that light up with the beat",
-    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-mosaic/preview.png",
-    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-mosaic-1.0.0-de1b8bd7856b.lwp",
-    "sha256": "de1b8bd7856b440269b1f745798da2e3b7781f7fb011e306669376a133b3d395",
-    "size": 5421,
+    "preview": "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-mosaic/preview.webp",
+    "images": [
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-mosaic/preview.webp",
+      "https://raw.githubusercontent.com/Clash-Projects/LastWaveNative-Plugins/main/skins/sample-mosaic/shots/02.webp"
+    ],
+    "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-mosaic-1.0.1-7bdc93f7a282.lwp",
+    "sha256": "7bdc93f7a282ffb502eca237625c6273077c8ebb996c59f0f36cc830d7cb8013",
+    "size": 80985,
     "format": 1,
     "code": false,
     "versions": [
+      {
+        "version": "1.0.0",
+        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-mosaic-1.0.0-de1b8bd7856b.lwp",
+        "sha256": "de1b8bd7856b440269b1f745798da2e3b7781f7fb011e306669376a133b3d395",
+        "size": 5421,
+        "format": 1
+      },
       {
         "version": "3.3",
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-mosaic-3.3-0a633ad6257c.lwp",
@@ -452,13 +510,6 @@
         "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-mosaic-2.0-22c38a507806.lwp",
         "sha256": "22c38a50780604332250ca5d9c3a78f0d9ba7d0f9f6e1237c6b860dc90c369ae",
         "size": 4962,
-        "format": 1
-      },
-      {
-        "version": "1.1.1",
-        "download": "https://github.com/Clash-Projects/LastWaveNative-Plugins/releases/download/lwp/sample-mosaic-1.1.1-bfeaacd2c8f9.lwp",
-        "sha256": "bfeaacd2c8f99fd25192c0e84d7f6c091e7a4206703446d6e530cd577eda2b81",
-        "size": 4183,
         "format": 1
       }
     ]
