@@ -1,7 +1,7 @@
 {
- "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "1.0.1",
+ "format": 1, "id": "misprint", "name": "Misprint", "author": "LastWave", "version": "1.0.2",
  "description": "A two-ink print shop. Covers and Canvas are screen-printed live, the second ink slips on every bass hit, and eight ink pairs recolour the whole app. Three players: The Press, Big Wheel and Billboard",
- "preview": "preview.png",
+ "preview": "preview.webp", "screenshots": ["preview.webp", "shots/02.webp", "shots/03.webp", "shots/04.webp", "shots/05.webp", "shots/06.webp"],
  "theme": {
   "colors": {"background": "$paper", "surface": "$card", "container": "$ghost", "ink": "$ink", "muted": "$soft", "accent": "$ink", "onAccent": "$paper", "line": "$ink"},
   "corners": "square", "outline": 2, "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "glass": false, "coverTint": false, "motion": "default",

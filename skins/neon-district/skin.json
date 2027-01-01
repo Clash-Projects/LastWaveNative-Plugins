@@ -1,5 +1,5 @@
 {
-  "format": 1, "id": "neon-district", "name": "NEON DISTRICT", "author": "Pyrexus", "version": "1.0",
+  "format": 1, "id": "neon-district", "name": "NEON DISTRICT", "author": "Pyrexus", "version": "1.0.1", "preview": "preview.webp", "screenshots": ["preview.webp", "shots/02.webp", "shots/03.webp", "shots/04.webp", "shots/05.webp"],
   "description": "Ride five lines through a city lit by your music. Open City Map on Home to choose a scene and a daylight or night palette. Drag the train to seek. Tap a scene to see the original sleeve.",
   "sharedFont": "gabarito-space-mono",
   "theme": {

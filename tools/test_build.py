@@ -177,7 +177,7 @@ class NeonDistrictSkinTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             entry = build_skin(self.folder, Path(tmp), "u", "r")
             with zipfile.ZipFile(Path(tmp, entry["download"].removeprefix("u/"))) as archive:
-                self.assertCountEqual(archive.namelist(), ["skin.json", *fonts, *programs])
+                self.assertCountEqual(archive.namelist(), ["skin.json", "preview.webp", *fonts, *programs])
                 for path, owner in fonts.items():
                     self.assertEqual(archive.read(path), (self.folder.parent / owner / path).read_bytes())
                 for path in programs:
