@@ -1,0 +1,25 @@
+uniform float2 resolution;
+uniform float grain;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 34.5);
+    return fract(p.x * p.y);
+}
+
+half4 main(float2 p) {
+    float2 res = max(resolution, float2(1.0, 1.0));
+    float2 uv = p / res;
+
+    // Whisper-quiet archival cotton paper grain
+    float n = hash21(floor(p * 0.6)) - 0.5;
+    float fiber = (sin(p.y * 0.55) * 0.35 + 0.65) * n * 0.032 * grain;
+
+    // Extremely soft gallery vignette toward bottom/outer edges
+    float edge = smoothstep(0.32, 0.92, length((uv - float2(0.5, 0.42)) * float2(1.0, 1.15)));
+    float vig = edge * 0.035;
+
+    float a = clamp(abs(fiber) * 1.9 + vig, 0.0, 0.14);
+    half3 rgb = half3(0.08, 0.075, 0.065) * half(a);
+    return half4(rgb, half(a));
+}
