@@ -1,0 +1,22 @@
+uniform shader content;
+uniform float2 resolution;
+uniform float time;
+
+half4 main(float2 p) {
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
+
+    half4 c = content.eval(p);
+    float2 res = max(resolution, float2(1.0, 1.0));
+    float2 uv = p / res - 0.5;
+    float r = length(uv);
+
+    // Subtle warm Tanjore brass rim sheen on circular vinyl center label
+    float rim = smoothstep(0.41, 0.50, r);
+    float sweepAngle = atan(uv.y, uv.x) - time * 0.35;
+    float sheen = pow(max(0.0, sin(sweepAngle * 2.0)), 6.0) * 0.075 * smoothstep(0.08, 0.46, r);
+
+    half3 gold = half3(0.92, 0.75, 0.36);
+    half3 col = c.rgb + gold * half(sheen) * c.a;
+    col = mix(col, col * half3(0.90, 0.80, 0.62), half(rim * 0.32));
+    return half4(col, c.a);
+}

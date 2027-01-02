@@ -1,0 +1,59 @@
+uniform float2 resolution;
+uniform float time;
+uniform float bass;
+uniform float beat;
+uniform float grid;
+uniform float rings;
+layout(color) uniform half4 accent;
+
+float hash21(float2 p) {
+    p = fract(p * float2(234.12, 567.89));
+    p += dot(p, p + 33.41);
+    return fract(p.x * p.y);
+}
+
+half4 main(float2 p) {
+    float2 res = max(resolution, float2(1.0, 1.0));
+    float minDim = min(res.x, res.y);
+
+    float weave = sin(p.x * 1.25) * sin(p.y * 1.25) * 0.025;
+    float fiber = (hash21(floor(p * 0.5)) - 0.5) * 0.048;
+
+    float2 center = float2(res.x * 0.5, res.y * 0.36);
+    float2 d = p - center;
+    float r = length(d) / max(minDim, 1.0);
+    float a = atan(d.y, d.x);
+
+    float pulse = 1.0 + bass * 0.035 + beat * 0.02;
+    float rp = r / pulse;
+
+    float ring1 = 1.0 - smoothstep(0.0, 0.0040, abs(rp - 0.44));
+    float ring2 = 1.0 - smoothstep(0.0, 0.0032, abs(rp - 0.53));
+    float ring3 = 1.0 - smoothstep(0.0, 0.0030, abs(rp - 0.64));
+    float ring4 = 1.0 - smoothstep(0.0, 0.0026, abs(rp - 0.76));
+
+    float rot = a + time * 0.035;
+    float petalWave = abs(sin(rot * 12.0)) * 0.040;
+    float petals = 1.0 - smoothstep(0.0, 0.0034, abs(rp - (0.53 + petalWave)));
+    float spokes = (1.0 - smoothstep(0.0, 0.018, abs(sin(rot * 12.0)))) * smoothstep(0.44, 0.46, rp) * (1.0 - smoothstep(0.75, 0.77, rp));
+
+    float mandala = (ring1 * 0.22 + ring2 * 0.16 + ring3 * 0.13 + ring4 * 0.10 + petals * 0.15 + spokes * 0.08) * rings;
+
+    // Crisp Swiss architectural margins
+    float vLeft = 1.0 - smoothstep(0.0, 1.5, abs(p.x - res.x * 0.03));
+    float vRight = 1.0 - smoothstep(0.0, 1.5, abs(p.x - res.x * 0.97));
+    float vMid = (1.0 - smoothstep(0.0, 1.2, abs(p.x - res.x * 0.5))) * 0.42;
+    float hTop = 1.0 - smoothstep(0.0, 1.5, abs(p.y - res.y * 0.12));
+    float hBot = 1.0 - smoothstep(0.0, 1.5, abs(p.y - res.y * 0.64));
+    float swiss = max(max(vLeft, vRight), max(vMid, max(hTop, hBot))) * 0.15 * grid;
+
+    float halo = exp(-r * r * 6.0) * (0.055 + bass * 0.07) * rings;
+
+    half3 gold = half3(0.76, 0.56, 0.18);
+    half3 tint = mix(gold, accent.rgb, 0.25);
+
+    float outA = clamp(mandala + swiss + halo + abs(fiber) * 0.9 + abs(weave) * 0.7, 0.0, 0.40);
+    half3 outRgb = tint * half(clamp(mandala + halo, 0.0, 1.0)) + gold * half(swiss) + half3(0.48, 0.36, 0.18) * half(abs(fiber) * 0.8 + abs(weave) * 0.6);
+    outRgb = min(outRgb, half3(outA));
+    return half4(outRgb, half(outA));
+}

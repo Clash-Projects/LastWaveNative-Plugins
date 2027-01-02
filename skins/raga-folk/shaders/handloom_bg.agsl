@@ -1,0 +1,42 @@
+uniform float2 resolution;
+uniform float grain;
+uniform float grid;
+layout(color) uniform half4 accent;
+
+float hash21(float2 p) {
+    p = fract(p * float2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+half4 main(float2 p) {
+    // Tactile handloom khadi weave + crisp Swiss registration grid (Android 7-13+)
+    float weaveX = sin(p.x * 1.35) * 0.5 + 0.5;
+    float weaveY = sin(p.y * 1.35) * 0.5 + 0.5;
+    float weave = (weaveX * 0.5 + weaveY * 0.5 - 0.5) * 0.048 * grain;
+    float noise = (hash21(floor(p * 0.5)) - 0.5) * 0.068 * grain;
+
+    float cellX = max(resolution.x / 4.0, 64.0);
+    float cellY = max(resolution.y / 8.0, 72.0);
+    float gx = 1.0 - smoothstep(0.0, 1.5, abs(mod(p.x, cellX)));
+    float gy = 1.0 - smoothstep(0.0, 1.5, abs(mod(p.y, cellY)));
+    float gridMask = max(gx, gy) * 0.115 * grid;
+
+    float dx = min(mod(p.x, cellX), cellX - mod(p.x, cellX));
+    float dy = min(mod(p.y, cellY), cellY - mod(p.y, cellY));
+    float crossH = step(dx, 8.0) * (1.0 - smoothstep(0.0, 1.6, dy));
+    float crossV = step(dy, 8.0) * (1.0 - smoothstep(0.0, 1.6, dx));
+    float crossMask = max(crossH, crossV) * 0.24 * grid;
+
+    float tone = clamp(0.5 + weave + noise, 0.0, 1.0);
+    half3 texRgb = mix(half3(0.08, 0.06, 0.04), half3(0.95, 0.88, 0.72), half(tone));
+    float texA = (abs(weave) + abs(noise)) * 2.2;
+
+    half3 lineRgb = mix(half3(0.50, 0.36, 0.12), accent.rgb, 0.22);
+    float lineA = clamp(gridMask + crossMask, 0.0, 0.28);
+
+    float outA = clamp(texA + lineA, 0.0, 0.36);
+    half3 outRgb = mix(texRgb * half(texA), lineRgb * half(lineA), half(clamp(lineA / max(outA, 0.001), 0.0, 1.0)));
+    outRgb = min(outRgb, half3(outA));
+    return half4(outRgb, half(outA));
+}
