@@ -1,0 +1,39 @@
+uniform float2 resolution;
+uniform float time;
+uniform float bass;
+uniform float mid;
+uniform float treble;
+uniform float playing;
+uniform float2 touch;
+layout(color) uniform half4 accent;
+
+half4 main(float2 p) {
+    float2 res = max(resolution, float2(1.0, 1.0));
+    float2 uv = p / res;
+    float t = time * 0.55;
+
+    float touchShift = 0.0;
+    if (touch.x >= 0.0 && touch.y >= 0.0) {
+        float2 tuv = touch / res;
+        touchShift = (tuv.y - 0.5) * 0.25 * exp(-abs(uv.x - tuv.x) * 4.0);
+    }
+
+    float y1 = 0.50 + touchShift
+             + sin(uv.x * 4.5 + t) * (0.07 + 0.09 * bass * playing)
+             + cos(uv.x * 9.0 - t * 1.4) * (0.02 + 0.04 * mid * playing);
+    float y2 = 0.50 - touchShift * 0.6
+             + cos(uv.x * 3.5 - t * 0.8) * (0.06 + 0.08 * mid * playing)
+             + sin(uv.x * 13.0 + t * 2.1) * (0.015 + 0.03 * treble * playing);
+
+    float ribbon1 = exp(-abs(uv.y - y1) * 28.0);
+    float ribbon2 = exp(-abs(uv.y - y2) * 34.0) * 0.65;
+    float core = smoothstep(0.009, 0.0, abs(uv.y - y1)) * 0.7;
+
+    float edgeX = smoothstep(0.0, 0.14, uv.x) * smoothstep(1.0, 0.86, uv.x);
+    float edgeY = smoothstep(0.0, 0.20, uv.y) * smoothstep(1.0, 0.80, uv.y);
+
+    float3 acc = float3(accent.rgb);
+    float3 col = acc * (ribbon1 * 0.55 + ribbon2 * 0.35 + core) * edgeX * edgeY;
+
+    return half4(clamp(col, 0.0, 1.0), 1.0);
+}

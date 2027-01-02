@@ -1,0 +1,44 @@
+uniform float2 resolution;
+uniform float time;
+uniform float bass;
+uniform float mid;
+uniform float beat;
+uniform float playing;
+uniform float2 touch;
+layout(color) uniform half4 accent;
+
+half4 main(float2 p) {
+    float2 res = max(resolution, float2(1.0, 1.0));
+    float side = min(res.x, res.y);
+    float2 uv = (p - 0.5 * res) / side;
+
+    // Slowly orbiting eclipse light center behind the artwork
+    float t = time * 0.35;
+    float2 center = float2(0.0, -0.14) + float2(cos(t), sin(t * 0.7)) * 0.045;
+
+    // Gentle pull toward finger touch
+    if (touch.x >= 0.0 && touch.y >= 0.0) {
+        float2 tuv = (touch - 0.5 * res) / side;
+        center = mix(center, tuv, 0.38);
+    }
+
+    float d = length(uv - center);
+    float ringRadius = 0.30 + 0.03 * bass * playing + 0.015 * beat * playing;
+
+    // Soft glowing corona rim + deep velvety falloff into pure OLED black
+    float corona = exp(-pow(abs(d - ringRadius) * 6.5, 1.6)) * (0.18 + 0.16 * bass * playing + 0.08 * mid);
+    float innerGlow = exp(-d * d * 4.2) * (0.05 + 0.06 * playing);
+    float3 tint = float3(accent.rgb);
+
+    // Subtle secondary warm/cool shimmer along the rim
+    float angle = atan(uv.y - center.y, uv.x - center.x);
+    float arc = 0.65 + 0.35 * sin(angle * 2.0 - time * 0.6);
+
+    float3 col = tint * (corona * arc + innerGlow);
+
+    // Keep outer edges 100% pure #000000 OLED black
+    float edgeFade = smoothstep(0.95, 0.25, length(uv));
+    col *= edgeFade;
+
+    return half4(clamp(col, 0.0, 1.0), 1.0);
+}

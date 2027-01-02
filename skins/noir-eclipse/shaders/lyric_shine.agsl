@@ -1,0 +1,12 @@
+uniform float2 resolution;
+uniform float time;
+layout(color) uniform half4 sung;
+
+half4 main(float2 p) {
+    float2 res = max(resolution, float2(1.0, 1.0));
+    float x = p.x / res.x;
+    float sweep = fract(time * 0.22) * 2.0 - 0.4;
+    float d = x - sweep;
+    float glint = exp(-d * d * 28.0);
+    return half4(mix(sung.rgb, half3(1.0, 1.0, 1.0), half(glint * 0.55)), 1.0);
+}
