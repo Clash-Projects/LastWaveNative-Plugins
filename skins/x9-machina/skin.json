@@ -1,0 +1,1698 @@
+{
+ "format": 1,
+ "id": "x9-machina",
+ "name": "X9 MACHINA",
+ "author": "your-name",
+ "version": "1.2",
+ "description": "Mecha cockpit in Cyber Tokyo. Your cover sits in an armoured reactor window that charges as the song plays and flares with the bass.",
+ "preview": "preview.png",
+ "theme": {
+  "colors": {
+   "background": "#07080B",
+   "surface": "#101217",
+   "container": "#1A1D24",
+   "ink": "#EDEBE7",
+   "muted": "#A7AAB3",
+   "accent": "#{$power}",
+   "onAccent": "#0B0506",
+   "line": "#3B404B",
+   "error": "#FF8A80"
+  },
+  "corners": "square",
+  "font": "fonts/ChakraPetch-SemiBold.ttf",
+  "glass": false,
+  "coverTint": false,
+  "motion": "fade",
+  "sounds": {
+   "tap": "sounds/tap.wav",
+   "open": "sounds/open.wav",
+   "close": "sounds/close.wav"
+  },
+  "soundVolume": 0.35,
+  "lyrics": {
+   "style": "custom",
+   "textSize": 28,
+   "weight": 700,
+   "align": "start",
+   "anchor": 0.35,
+   "gap": 18,
+   "fade": 0.12,
+   "transition": 260,
+   "current": {
+    "color": "#{$power}"
+   },
+   "next": {
+    "opacity": 0.5
+   },
+   "past": {
+    "opacity": 0.28,
+    "blur": 2
+   },
+   "bounce": 0.3,
+   "shader": {
+    "file": "shaders/rain.agsl",
+    "animated": true,
+    "beat": true,
+    "uniforms": {
+     "amount": "$rain"
+    },
+    "behind": true
+   },
+   "word": {
+    "animation": {
+     "keyframes": [
+      {
+       "scale": 1,
+       "y": 0
+      },
+      {
+       "at": 0.35,
+       "scale": 1.18,
+       "y": -6,
+       "rotate": -2
+      },
+      {
+       "scale": 1,
+       "y": 0,
+       "rotate": 0
+      }
+     ]
+    },
+    "upcoming": {
+     "y": 3,
+     "opacity": 0.55
+    }
+   }
+  },
+  "queue": {
+   "style": "custom",
+   "title": "Launch queue",
+   "numbers": true,
+   "coverCorner": 0,
+   "corner": 0,
+   "current": "#{$power}",
+   "currentBackground": "#26{$power}"
+  },
+  "press": "flicker"
+ },
+ "player": {
+  "name": "Cockpit",
+  "foreground": "#EDEBE7",
+  "accent": "#{$power}",
+  "background": {
+   "color": "#07080B",
+   "dim": "$dim",
+   "layers": [
+    {
+     "type": "image",
+     "image": "$wall",
+     "animation": {
+      "type": "zoom",
+      "seconds": 36,
+      "amount": 0.45
+     }
+    },
+    {
+     "type": "gradient",
+     "colors": [
+      "#66050608",
+      "#00050608",
+      "#99050608"
+     ],
+     "angle": 0
+    },
+    {
+     "type": "shader",
+     "shader": {
+      "file": "shaders/rain.agsl",
+      "animated": true,
+      "beat": true,
+      "uniforms": {
+       "amount": "$rain"
+      }
+     }
+    }
+   ]
+  },
+  "artwork": {
+   "shape": "square",
+   "frame": "img/frame.png",
+   "beat": 0.08,
+   "shader": {
+    "file": "shaders/holo.agsl",
+    "animated": true,
+    "beat": true
+   }
+  },
+  "controls": {
+   "icons": {
+    "play": "img/play-{$power}.png",
+    "pause": "img/pause-{$power}.png",
+    "next": "img/next.png",
+    "previous": "img/previous.png"
+   }
+  },
+  "elements": [
+   {
+    "type": "column",
+    "children": [
+     {
+      "type": "row",
+      "children": [
+       {
+        "type": "button",
+        "action": "collapse",
+        "size": 48,
+        "color": "#EDEBE7"
+       },
+       {
+        "type": "stack",
+        "weight": 1,
+        "minHeight": 48,
+        "action": "quality",
+        "when": "quality",
+        "arrange": "center",
+        "align": "center",
+        "children": [
+         {
+          "type": "stack",
+          "padding": 6,
+          "borderWidth": 1,
+          "borderColor": "#99{$power}",
+          "color": "#CC08090C",
+          "children": [
+           {
+            "type": "text",
+            "text": "{quality}",
+            "textSize": 11,
+            "color": "#EDEBE7"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "button",
+        "action": "menu",
+        "size": 48,
+        "color": "#EDEBE7"
+       }
+      ],
+      "gap": 8,
+      "align": "center",
+      "enter": "hudDrop"
+     },
+     {
+      "type": "spacer"
+     },
+     {
+      "type": "stack",
+      "shrink": true,
+      "arrange": "center",
+      "align": "center",
+      "children": [
+       {
+        "type": "shader",
+        "width": 1,
+        "height": 1,
+        "maxWidth": 320,
+        "maxHeight": 320,
+        "shader": {
+         "file": "shaders/reactor.agsl",
+         "animated": true,
+         "beat": true,
+         "uniforms": {
+          "glow": "$glow"
+         },
+         "fallback": "#00000000"
+        }
+       },
+       {
+        "type": "artwork",
+        "width": 0.72,
+        "maxWidth": 237,
+        "maxHeight": 237,
+        "on": {
+         "song": "swap"
+        },
+        "states": [
+         {
+          "when": "!playing",
+          "scale": 0.9,
+          "opacity": 0.65,
+          "transition": "spring"
+         }
+        ]
+       }
+      ],
+      "enter": "coreBoot",
+      "animate": "hover",
+      "on": {
+       "play": "ignite",
+       "pause": "powerDown"
+      }
+     },
+     {
+      "type": "spacer"
+     },
+     {
+      "type": "column",
+      "children": [
+       {
+        "type": "row",
+        "children": [
+         {
+          "type": "column",
+          "children": [
+           {
+            "type": "row",
+            "gap": 8,
+            "align": "center",
+            "children": [
+             {
+              "type": "text",
+              "text": "● ENGAGED 稼働",
+              "textSize": 10,
+              "color": "#{$power}",
+              "when": "playing",
+              "animate": "blink"
+             },
+             {
+              "type": "text",
+              "text": "○ STANDBY 待機",
+              "textSize": 10,
+              "color": "#A7AAB3",
+              "when": "paused"
+             },
+             {
+              "type": "text",
+              "text": "◆ LOCKED ON",
+              "textSize": 10,
+              "color": "#EDEBE7",
+              "when": "liked",
+              "enter": "stamp"
+             },
+             {
+              "type": "spacer"
+             },
+             {
+              "type": "text",
+              "text": "{index} / {count}",
+              "textSize": 10,
+              "color": "#A7AAB3"
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "{title}",
+            "textSize": 21,
+            "color": "#EDEBE7",
+            "bold": true,
+            "align": "start",
+            "enter": {
+             "animation": "decrypt",
+             "eachSong": true
+            }
+           },
+           {
+            "type": "text",
+            "text": "{artist}",
+            "textSize": 14,
+            "color": "#A7AAB3",
+            "align": "start",
+            "enter": {
+             "animation": "decrypt",
+             "eachSong": true
+            }
+           }
+          ],
+          "weight": 1,
+          "gap": 1,
+          "align": "start"
+         },
+         {
+          "type": "button",
+          "action": "like",
+          "size": 48,
+          "on": {
+           "like": "heart",
+           "unlike": "nope"
+          }
+         }
+        ],
+        "align": "center",
+        "gap": 8,
+        "enter": "slideL"
+       },
+       {
+        "type": "progress",
+        "style": "segments",
+        "seek": true,
+        "steps": 40,
+        "thickness": 10,
+        "color": "#{$power}",
+        "track": "#38FFFFFF",
+        "enter": "charge",
+        "origin": [
+         0,
+         0.5
+        ]
+       },
+       {
+        "type": "row",
+        "children": [
+         {
+          "type": "time",
+          "text": "{time}",
+          "textSize": 12,
+          "color": "#EDEBE7"
+         },
+         {
+          "type": "visualizer",
+          "weight": 1
+         },
+         {
+          "type": "time",
+          "text": "-{left}",
+          "textSize": 12,
+          "color": "#EDEBE7"
+         }
+        ],
+        "gap": 10,
+        "align": "center"
+       },
+       {
+        "type": "row",
+        "children": [
+         {
+          "type": "button",
+          "action": "shuffle",
+          "size": 48,
+          "states": [
+           {
+            "when": "shuffle",
+            "rotateX": 360,
+            "transition": {
+             "seconds": 0.6,
+             "easing": "back-out"
+            }
+           }
+          ]
+         },
+         {
+          "type": "button",
+          "action": "previous",
+          "size": 56,
+          "animate": "pushL"
+         },
+         {
+          "type": "button",
+          "action": "play",
+          "size": 76,
+          "animate": "thump"
+         },
+         {
+          "type": "button",
+          "action": "next",
+          "size": 56,
+          "animate": "pushR"
+         },
+         {
+          "type": "button",
+          "action": "repeat",
+          "size": 48,
+          "states": [
+           {
+            "when": "repeat",
+            "rotate": 360,
+            "transition": {
+             "seconds": 0.6,
+             "easing": "back-out"
+            }
+           }
+          ]
+         }
+        ],
+        "arrange": "between",
+        "align": "center",
+        "enter": "rise"
+       },
+       {
+        "type": "row",
+        "children": [
+         {
+          "type": "stack",
+          "weight": 1,
+          "minHeight": 48,
+          "action": "lyrics",
+          "borderWidth": 1,
+          "borderColor": "#80{$power}",
+          "color": "#66000000",
+          "arrange": "center",
+          "align": "center",
+          "children": [
+           {
+            "type": "column",
+            "children": [
+             {
+              "type": "text",
+              "text": "LYRICS",
+              "textSize": 12,
+              "color": "#EDEBE7",
+              "bold": true
+             },
+             {
+              "type": "text",
+              "text": "歌詞",
+              "textSize": 9,
+              "color": "#A7AAB3"
+             }
+            ],
+            "align": "center",
+            "gap": 0
+           }
+          ],
+          "enter": "pop0"
+         },
+         {
+          "type": "stack",
+          "weight": 1,
+          "minHeight": 48,
+          "action": "queue",
+          "borderWidth": 1,
+          "borderColor": "#80{$power}",
+          "color": "#66000000",
+          "arrange": "center",
+          "align": "center",
+          "children": [
+           {
+            "type": "column",
+            "children": [
+             {
+              "type": "text",
+              "text": "QUEUE",
+              "textSize": 12,
+              "color": "#EDEBE7",
+              "bold": true
+             },
+             {
+              "type": "text",
+              "text": "待機",
+              "textSize": 9,
+              "color": "#A7AAB3"
+             }
+            ],
+            "align": "center",
+            "gap": 0
+           }
+          ],
+          "enter": "pop1"
+         },
+         {
+          "type": "stack",
+          "weight": 1,
+          "minHeight": 48,
+          "action": "speed",
+          "borderWidth": 1,
+          "borderColor": "#80{$power}",
+          "color": "#66000000",
+          "arrange": "center",
+          "align": "center",
+          "children": [
+           {
+            "type": "column",
+            "children": [
+             {
+              "type": "text",
+              "text": "SOUND",
+              "textSize": 12,
+              "color": "#EDEBE7",
+              "bold": true
+             },
+             {
+              "type": "text",
+              "text": "音響",
+              "textSize": 9,
+              "color": "#A7AAB3"
+             }
+            ],
+            "align": "center",
+            "gap": 0
+           }
+          ],
+          "enter": "pop2"
+         },
+         {
+          "type": "stack",
+          "weight": 1,
+          "minHeight": 48,
+          "action": "best_part",
+          "borderWidth": 1,
+          "borderColor": "#80{$power}",
+          "color": "#66000000",
+          "arrange": "center",
+          "align": "center",
+          "when": "bestpart",
+          "children": [
+           {
+            "type": "column",
+            "children": [
+             {
+              "type": "text",
+              "text": "PEAK",
+              "textSize": 12,
+              "color": "#EDEBE7",
+              "bold": true
+             },
+             {
+              "type": "text",
+              "text": "頂点",
+              "textSize": 9,
+              "color": "#A7AAB3"
+             }
+            ],
+            "align": "center",
+            "gap": 0
+           }
+          ],
+          "enter": "pop3"
+         }
+        ],
+        "gap": 6
+       }
+      ],
+      "width": 1,
+      "gap": 6,
+      "padding": 12,
+      "color": "#C70A0B0F",
+      "borderWidth": 1,
+      "borderColor": "#73{$power}",
+      "enter": "deck"
+     }
+    ],
+    "x": 0.5,
+    "y": 0.5,
+    "width": 0.94,
+    "height": 0.98,
+    "gap": 8,
+    "align": "center"
+   }
+  ],
+  "landscape": {
+   "elements": [
+    {
+     "type": "row",
+     "children": [
+      {
+       "type": "column",
+       "children": [
+        {
+         "type": "stack",
+         "shrink": true,
+         "arrange": "center",
+         "align": "center",
+         "children": [
+          {
+           "type": "shader",
+           "width": 1,
+           "height": 1,
+           "maxWidth": 300,
+           "maxHeight": 300,
+           "shader": {
+            "file": "shaders/reactor.agsl",
+            "animated": true,
+            "beat": true,
+            "uniforms": {
+             "glow": "$glow"
+            },
+            "fallback": "#00000000"
+           }
+          },
+          {
+           "type": "artwork",
+           "width": 0.72,
+           "maxWidth": 222,
+           "maxHeight": 222,
+           "on": {
+            "song": "swap"
+           },
+           "states": [
+            {
+             "when": "!playing",
+             "scale": 0.9,
+             "opacity": 0.65,
+             "transition": "spring"
+            }
+           ]
+          }
+         ],
+         "enter": "coreBoot",
+         "animate": "hover",
+         "on": {
+          "play": "ignite",
+          "pause": "powerDown"
+         }
+        }
+       ],
+       "width": 0.42,
+       "height": 0.96,
+       "arrange": "center",
+       "align": "center"
+      },
+      {
+       "type": "column",
+       "children": [
+        {
+         "type": "row",
+         "children": [
+          {
+           "type": "button",
+           "action": "collapse",
+           "size": 48,
+           "color": "#EDEBE7"
+          },
+          {
+           "type": "stack",
+           "weight": 1,
+           "minHeight": 48,
+           "action": "quality",
+           "when": "quality",
+           "arrange": "center",
+           "align": "center",
+           "children": [
+            {
+             "type": "stack",
+             "padding": 6,
+             "borderWidth": 1,
+             "borderColor": "#99{$power}",
+             "color": "#CC08090C",
+             "children": [
+              {
+               "type": "text",
+               "text": "{quality}",
+               "textSize": 11,
+               "color": "#EDEBE7"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "button",
+           "action": "menu",
+           "size": 48,
+           "color": "#EDEBE7"
+          }
+         ],
+         "gap": 8,
+         "align": "center",
+         "enter": "hudDrop"
+        },
+        {
+         "type": "row",
+         "children": [
+          {
+           "type": "column",
+           "children": [
+            {
+             "type": "row",
+             "gap": 8,
+             "align": "center",
+             "children": [
+              {
+               "type": "text",
+               "text": "● ENGAGED 稼働",
+               "textSize": 10,
+               "color": "#{$power}",
+               "when": "playing",
+               "animate": "blink"
+              },
+              {
+               "type": "text",
+               "text": "○ STANDBY 待機",
+               "textSize": 10,
+               "color": "#A7AAB3",
+               "when": "paused"
+              },
+              {
+               "type": "text",
+               "text": "◆ LOCKED ON",
+               "textSize": 10,
+               "color": "#EDEBE7",
+               "when": "liked",
+               "enter": "stamp"
+              },
+              {
+               "type": "spacer"
+              },
+              {
+               "type": "text",
+               "text": "{index} / {count}",
+               "textSize": 10,
+               "color": "#A7AAB3"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": "{title}",
+             "textSize": 21,
+             "color": "#EDEBE7",
+             "bold": true,
+             "align": "start",
+             "enter": {
+              "animation": "decrypt",
+              "eachSong": true
+             }
+            },
+            {
+             "type": "text",
+             "text": "{artist}",
+             "textSize": 14,
+             "color": "#A7AAB3",
+             "align": "start",
+             "enter": {
+              "animation": "decrypt",
+              "eachSong": true
+             }
+            }
+           ],
+           "weight": 1,
+           "gap": 1,
+           "align": "start"
+          },
+          {
+           "type": "button",
+           "action": "like",
+           "size": 48,
+           "on": {
+            "like": "heart",
+            "unlike": "nope"
+           }
+          }
+         ],
+         "align": "center",
+         "gap": 8,
+         "enter": "slideL"
+        },
+        {
+         "type": "row",
+         "children": [
+          {
+           "type": "time",
+           "text": "{time}",
+           "textSize": 12,
+           "color": "#EDEBE7"
+          },
+          {
+           "type": "progress",
+           "style": "segments",
+           "seek": true,
+           "steps": 40,
+           "thickness": 10,
+           "color": "#{$power}",
+           "track": "#38FFFFFF",
+           "weight": 1
+          },
+          {
+           "type": "time",
+           "text": "-{left}",
+           "textSize": 12,
+           "color": "#EDEBE7"
+          }
+         ],
+         "gap": 8,
+         "align": "center",
+         "enter": "charge",
+         "origin": [
+          0,
+          0.5
+         ]
+        },
+        {
+         "type": "row",
+         "children": [
+          {
+           "type": "button",
+           "action": "shuffle",
+           "size": 48,
+           "states": [
+            {
+             "when": "shuffle",
+             "rotateX": 360,
+             "transition": {
+              "seconds": 0.6,
+              "easing": "back-out"
+             }
+            }
+           ]
+          },
+          {
+           "type": "button",
+           "action": "previous",
+           "size": 56,
+           "animate": "pushL"
+          },
+          {
+           "type": "button",
+           "action": "play",
+           "size": 64,
+           "animate": "thump"
+          },
+          {
+           "type": "button",
+           "action": "next",
+           "size": 56,
+           "animate": "pushR"
+          },
+          {
+           "type": "button",
+           "action": "repeat",
+           "size": 48,
+           "states": [
+            {
+             "when": "repeat",
+             "rotate": 360,
+             "transition": {
+              "seconds": 0.6,
+              "easing": "back-out"
+             }
+            }
+           ]
+          }
+         ],
+         "arrange": "between",
+         "align": "center",
+         "enter": "rise"
+        },
+        {
+         "type": "row",
+         "children": [
+          {
+           "type": "stack",
+           "weight": 1,
+           "minHeight": 48,
+           "action": "lyrics",
+           "borderWidth": 1,
+           "borderColor": "#80{$power}",
+           "color": "#66000000",
+           "arrange": "center",
+           "align": "center",
+           "children": [
+            {
+             "type": "column",
+             "children": [
+              {
+               "type": "text",
+               "text": "LYRICS",
+               "textSize": 12,
+               "color": "#EDEBE7",
+               "bold": true
+              },
+              {
+               "type": "text",
+               "text": "歌詞",
+               "textSize": 9,
+               "color": "#A7AAB3"
+              }
+             ],
+             "align": "center",
+             "gap": 0
+            }
+           ],
+           "enter": "pop0"
+          },
+          {
+           "type": "stack",
+           "weight": 1,
+           "minHeight": 48,
+           "action": "queue",
+           "borderWidth": 1,
+           "borderColor": "#80{$power}",
+           "color": "#66000000",
+           "arrange": "center",
+           "align": "center",
+           "children": [
+            {
+             "type": "column",
+             "children": [
+              {
+               "type": "text",
+               "text": "QUEUE",
+               "textSize": 12,
+               "color": "#EDEBE7",
+               "bold": true
+              },
+              {
+               "type": "text",
+               "text": "待機",
+               "textSize": 9,
+               "color": "#A7AAB3"
+              }
+             ],
+             "align": "center",
+             "gap": 0
+            }
+           ],
+           "enter": "pop1"
+          },
+          {
+           "type": "stack",
+           "weight": 1,
+           "minHeight": 48,
+           "action": "speed",
+           "borderWidth": 1,
+           "borderColor": "#80{$power}",
+           "color": "#66000000",
+           "arrange": "center",
+           "align": "center",
+           "children": [
+            {
+             "type": "column",
+             "children": [
+              {
+               "type": "text",
+               "text": "SOUND",
+               "textSize": 12,
+               "color": "#EDEBE7",
+               "bold": true
+              },
+              {
+               "type": "text",
+               "text": "音響",
+               "textSize": 9,
+               "color": "#A7AAB3"
+              }
+             ],
+             "align": "center",
+             "gap": 0
+            }
+           ],
+           "enter": "pop2"
+          },
+          {
+           "type": "stack",
+           "weight": 1,
+           "minHeight": 48,
+           "action": "best_part",
+           "borderWidth": 1,
+           "borderColor": "#80{$power}",
+           "color": "#66000000",
+           "arrange": "center",
+           "align": "center",
+           "when": "bestpart",
+           "children": [
+            {
+             "type": "column",
+             "children": [
+              {
+               "type": "text",
+               "text": "PEAK",
+               "textSize": 12,
+               "color": "#EDEBE7",
+               "bold": true
+              },
+              {
+               "type": "text",
+               "text": "頂点",
+               "textSize": 9,
+               "color": "#A7AAB3"
+              }
+             ],
+             "align": "center",
+             "gap": 0
+            }
+           ],
+           "enter": "pop3"
+          }
+         ],
+         "gap": 6
+        }
+       ],
+       "weight": 1,
+       "gap": 4,
+       "padding": 8,
+       "color": "#C70A0B0F",
+       "borderWidth": 1,
+       "borderColor": "#73{$power}",
+       "enter": "deck"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.5,
+     "width": 0.96,
+     "height": 0.96,
+     "gap": 12,
+     "align": "center"
+    }
+   ]
+  },
+  "animations": {
+   "hudDrop": {
+    "seconds": 0.8,
+    "keyframes": [
+     {
+      "at": 0,
+      "y": -70,
+      "opacity": 0
+     },
+     {
+      "at": 0.15,
+      "y": -70,
+      "opacity": 0,
+      "easing": "back-out"
+     },
+     {
+      "at": 1,
+      "y": 0,
+      "opacity": 1
+     }
+    ]
+   },
+   "coreBoot": {
+    "seconds": 0.9,
+    "keyframes": [
+     {
+      "scale": 0.35,
+      "opacity": 0,
+      "blur": 18
+     },
+     {
+      "at": 0.7,
+      "scale": 1.07,
+      "opacity": 1,
+      "blur": 0
+     },
+     {
+      "scale": 1,
+      "opacity": 1,
+      "blur": 0
+     }
+    ],
+    "easing": "ease-out"
+   },
+   "deck": {
+    "seconds": 0.7,
+    "keyframes": [
+     {
+      "y": 240,
+      "opacity": 0
+     },
+     {
+      "y": 0,
+      "opacity": 1
+     }
+    ],
+    "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+   },
+   "slideL": {
+    "seconds": 1.1,
+    "keyframes": [
+     {
+      "at": 0,
+      "x": -120,
+      "opacity": 0
+     },
+     {
+      "at": 0.35,
+      "x": -120,
+      "opacity": 0,
+      "easing": "back-out"
+     },
+     {
+      "at": 1,
+      "x": 0,
+      "opacity": 1
+     }
+    ]
+   },
+   "charge": {
+    "seconds": 1.1,
+    "keyframes": [
+     {
+      "at": 0,
+      "scaleX": 0,
+      "opacity": 0
+     },
+     {
+      "at": 0.45,
+      "scaleX": 0,
+      "opacity": 0,
+      "easing": "back-out"
+     },
+     {
+      "at": 1,
+      "scaleX": 1,
+      "opacity": 1
+     }
+    ]
+   },
+   "rise": {
+    "seconds": 1.1,
+    "keyframes": [
+     {
+      "at": 0,
+      "y": 34,
+      "opacity": 0
+     },
+     {
+      "at": 0.5,
+      "y": 34,
+      "opacity": 0,
+      "easing": "back-out"
+     },
+     {
+      "at": 1,
+      "y": 0,
+      "opacity": 1
+     }
+    ]
+   },
+   "pop0": {
+    "seconds": 1.3,
+    "keyframes": [
+     {
+      "at": 0,
+      "scale": 0,
+      "opacity": 0
+     },
+     {
+      "at": 0.5,
+      "scale": 0,
+      "opacity": 0,
+      "easing": "back-out"
+     },
+     {
+      "at": 1,
+      "scale": 1,
+      "opacity": 1
+     }
+    ]
+   },
+   "pop1": {
+    "seconds": 1.3,
+    "keyframes": [
+     {
+      "at": 0,
+      "scale": 0,
+      "opacity": 0
+     },
+     {
+      "at": 0.58,
+      "scale": 0,
+      "opacity": 0,
+      "easing": "back-out"
+     },
+     {
+      "at": 1,
+      "scale": 1,
+      "opacity": 1
+     }
+    ]
+   },
+   "pop2": {
+    "seconds": 1.3,
+    "keyframes": [
+     {
+      "at": 0,
+      "scale": 0,
+      "opacity": 0
+     },
+     {
+      "at": 0.66,
+      "scale": 0,
+      "opacity": 0,
+      "easing": "back-out"
+     },
+     {
+      "at": 1,
+      "scale": 1,
+      "opacity": 1
+     }
+    ]
+   },
+   "pop3": {
+    "seconds": 1.3,
+    "keyframes": [
+     {
+      "at": 0,
+      "scale": 0,
+      "opacity": 0
+     },
+     {
+      "at": 0.74,
+      "scale": 0,
+      "opacity": 0,
+      "easing": "back-out"
+     },
+     {
+      "at": 1,
+      "scale": 1,
+      "opacity": 1
+     }
+    ]
+   },
+   "decrypt": {
+    "seconds": 0.6,
+    "keyframes": [
+     {
+      "x": -36,
+      "opacity": 0
+     },
+     {
+      "at": 0.25,
+      "x": 14,
+      "opacity": 1
+     },
+     {
+      "at": 0.35,
+      "x": -9,
+      "opacity": 0.2
+     },
+     {
+      "at": 0.5,
+      "x": 6,
+      "opacity": 1
+     },
+     {
+      "at": 0.65,
+      "x": -3,
+      "opacity": 0.4
+     },
+     {
+      "x": 0,
+      "opacity": 1
+     }
+    ],
+    "easing": "linear"
+   },
+   "swap": {
+    "seconds": 0.6,
+    "keyframes": [
+     {
+      "rotateY": 0,
+      "scale": 1
+     },
+     {
+      "at": 0.5,
+      "rotateY": 90,
+      "scale": 0.8
+     },
+     {
+      "at": 0.5,
+      "rotateY": -90,
+      "scale": 0.8
+     },
+     {
+      "rotateY": 0,
+      "scale": 1
+     }
+    ],
+    "easing": "ease-in-out"
+   },
+   "hover": {
+    "seconds": 2.6,
+    "keyframes": [
+     {
+      "y": -4
+     },
+     {
+      "y": 4
+     }
+    ],
+    "repeat": "pingpong",
+    "easing": "ease-in-out"
+   },
+   "ignite": {
+    "seconds": 0.45,
+    "keyframes": [
+     {
+      "scale": 1
+     },
+     {
+      "at": 0.3,
+      "scale": 1.08
+     },
+     {
+      "scale": 1
+     }
+    ]
+   },
+   "powerDown": {
+    "seconds": 0.45,
+    "keyframes": [
+     {
+      "scale": 1,
+      "rotate": 0
+     },
+     {
+      "at": 0.35,
+      "scale": 0.93,
+      "rotate": -2
+     },
+     {
+      "scale": 1,
+      "rotate": 0
+     }
+    ]
+   },
+   "thump": {
+    "clock": "bass",
+    "keyframes": [
+     {
+      "scale": 1
+     },
+     {
+      "scale": 1.16
+     }
+    ]
+   },
+   "pushL": {
+    "clock": "mid",
+    "keyframes": [
+     {
+      "x": 0
+     },
+     {
+      "x": -6
+     }
+    ]
+   },
+   "pushR": {
+    "clock": "mid",
+    "keyframes": [
+     {
+      "x": 0
+     },
+     {
+      "x": 6
+     }
+    ]
+   },
+   "blink": {
+    "seconds": 0.7,
+    "keyframes": [
+     {
+      "opacity": 1
+     },
+     {
+      "opacity": 0.25
+     }
+    ],
+    "repeat": "pingpong",
+    "easing": "ease-in-out"
+   },
+   "heart": {
+    "seconds": 0.6,
+    "keyframes": [
+     {
+      "scale": 1,
+      "rotate": 0
+     },
+     {
+      "at": 0.25,
+      "scale": 1.8,
+      "rotate": -18
+     },
+     {
+      "at": 0.55,
+      "scale": 0.8,
+      "rotate": 12
+     },
+     {
+      "scale": 1,
+      "rotate": 0
+     }
+    ]
+   },
+   "nope": {
+    "seconds": 0.4,
+    "keyframes": [
+     {
+      "x": 0
+     },
+     {
+      "at": 0.2,
+      "x": -8
+     },
+     {
+      "at": 0.4,
+      "x": 7
+     },
+     {
+      "at": 0.6,
+      "x": -5
+     },
+     {
+      "at": 0.8,
+      "x": 3
+     },
+     {
+      "x": 0
+     }
+    ],
+    "easing": "linear"
+   },
+   "stamp": {
+    "seconds": 0.35,
+    "keyframes": [
+     {
+      "scale": 2.6,
+      "opacity": 0,
+      "rotate": -10
+     },
+     {
+      "scale": 1,
+      "opacity": 1,
+      "rotate": 0
+     }
+    ],
+    "easing": "back-out"
+   }
+  },
+  "visualizer": {
+   "style": "mirror",
+   "height": 22,
+   "color": "#{$power}",
+   "thickness": 0.5
+  }
+ },
+ "miniPlayer": {
+  "height": 64,
+  "corner": 0,
+  "background": "#F20E1015",
+  "foreground": "#EDEBE7",
+  "borderWidth": 1,
+  "borderColor": "#99{$power}",
+  "artworkShape": "square",
+  "progress": true,
+  "uppercase": true
+ },
+ "navBar": {
+  "height": 62,
+  "margin": 10,
+  "corner": 0,
+  "labels": "selected",
+  "indicator": "line",
+  "indicatorColor": "#{$power}",
+  "background": "#F20A0B0F",
+  "borderWidth": 1,
+  "borderColor": "#73{$power}",
+  "ink": "#A7AAB3",
+  "active": "#{$power}",
+  "shader": {
+   "file": "shaders/scan.agsl",
+   "animated": true
+  },
+  "animations": {
+   "press": {
+    "seconds": 0.25,
+    "keyframes": [
+     {
+      "scale": 1
+     },
+     {
+      "scale": 0.8
+     },
+     {
+      "scale": 1
+     }
+    ]
+   },
+   "select": {
+    "seconds": 0.45,
+    "keyframes": [
+     {
+      "y": 9,
+      "scale": 0.7
+     },
+     {
+      "y": 0,
+      "scale": 1
+     }
+    ],
+    "easing": "back-out"
+   },
+   "idle": {
+    "seconds": 1.8,
+    "keyframes": [
+     {
+      "y": -1.5
+     },
+     {
+      "y": 1.5
+     }
+    ],
+    "repeat": "pingpong",
+    "easing": "ease-in-out"
+   }
+  }
+ },
+ "appBackground": {
+  "type": "image",
+  "image": "$wall",
+  "blur": 8,
+  "dim": 0.72
+ },
+ "sheet": {
+  "surface": "#101217",
+  "ink": "#EDEBE7",
+  "accent": "#{$power}",
+  "corner": 0,
+  "borderWidth": 1,
+  "borderColor": "#73{$power}",
+  "handleColor": "#{$power}",
+  "dim": 0.65
+ },
+ "menu": {
+  "surface": "#101217",
+  "ink": "#EDEBE7",
+  "accent": "#{$power}",
+  "corner": 0,
+  "borderWidth": 1,
+  "borderColor": "#73{$power}"
+ },
+ "dialog": {
+  "surface": "#101217",
+  "ink": "#EDEBE7",
+  "accent": "#{$power}",
+  "corner": 0,
+  "borderWidth": 1,
+  "borderColor": "#73{$power}"
+ },
+ "startup": {
+  "lines": [
+   "X9 MACHINA / UNIT 07",
+   "未来を信じて",
+   "cockpit online"
+  ],
+  "size": 16,
+  "seconds": 3,
+  "letterMs": 28,
+  "cursor": true,
+  "color": "#{$power}",
+  "background": "#07080B",
+  "font": "fonts/ChakraPetch-SemiBold.ttf",
+  "shaderSeconds": 1.2,
+  "shader": {
+   "file": "shaders/boot.agsl",
+   "animated": true
+  }
+ },
+ "settings": [
+  {
+   "id": "power",
+   "type": "choice",
+   "name": "Power colour",
+   "group": "Unit",
+   "default": "FF3D3D",
+   "choices": [
+    {
+     "id": "FF3D3D",
+     "name": "Reactor red"
+    },
+    {
+     "id": "35E0F0",
+     "name": "Plasma cyan"
+    },
+    {
+     "id": "FFB020",
+     "name": "Hazard amber"
+    }
+   ]
+  },
+  {
+   "id": "glow",
+   "type": "slider",
+   "name": "Reactor glow",
+   "group": "Unit",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 60,
+   "unit": "%"
+  },
+  {
+   "id": "rain",
+   "type": "slider",
+   "name": "Rain and embers",
+   "group": "Hangar",
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "default": 70,
+   "unit": "%"
+  },
+  {
+   "id": "wall",
+   "type": "picture",
+   "name": "Wallpaper",
+   "group": "Hangar",
+   "default": "img/wall.jpg"
+  },
+  {
+   "id": "dim",
+   "type": "slider",
+   "name": "Player wallpaper dim",
+   "group": "Hangar",
+   "min": 0,
+   "max": 0.8,
+   "step": 0.05,
+   "default": 0.2
+  }
+ ],
+ "options": [
+  {
+   "id": "sounds",
+   "name": "Mech sounds",
+   "off": {
+    "theme": {
+     "sounds": null
+    }
+   }
+  },
+  {
+   "id": "holo",
+   "name": "Hologram cover",
+   "off": {
+    "player": {
+     "artwork": {
+      "shader": null
+     }
+    }
+   }
+  },
+  {
+   "id": "glitchfx",
+   "name": "Glitch transitions",
+   "default": false,
+   "on": {
+    "theme": {
+     "motion": "glitch",
+     "motionFps": 24
+    }
+   }
+  }
+ ]
+}

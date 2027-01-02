@@ -1,0 +1,46 @@
+uniform float2 resolution;
+uniform float time;
+uniform float bass;
+uniform float progress;
+uniform float glow;
+layout(color) uniform half4 accent;
+
+// A square with cut corners: h is the half side, c the cut line |x| + |y| = c.
+float plate(float2 a, float h, float c) {
+    return max(max(a.x, a.y) - h, (a.x + a.y - c) * 0.7071);
+}
+
+half4 main(float2 p) {
+    float s = min(resolution.x, resolution.y);
+    float2 q = (p - 0.5 * resolution) / (0.5 * s);
+    float2 a = abs(q);
+    float power = glow / 100.0;
+    float inner = plate(a, 0.83, 1.49);
+    float outer = plate(a, 0.93, 1.68);
+    float px = 2.0 / s;
+
+    float fill = (1.0 - smoothstep(-px, px, inner)) * 0.94;
+    float rim = 1.0 - smoothstep(0.006, 0.006 + px, abs(inner));
+    float pulse = 0.35 + 0.65 * bass + 0.06 * sin(time * 2.0);
+    float halo = exp(-abs(inner) * 26.0) * power * pulse;
+
+    // Charge gauge: 48 ticks that light clockwise from the top as the song plays.
+    float turn = fract(atan(q.x, -q.y) / 6.28318 + 1.0);
+    float tick = step(0.22, fract(turn * 48.0));
+    float band = 1.0 - smoothstep(0.018, 0.018 + px, abs(outer));
+    float lit = step(turn, progress);
+    float gauge = band * tick * mix(0.2, 1.0, lit);
+
+    // A comet orbiting the gauge, shockwaves on the bass, and corner marks that breathe with it.
+    float comet = exp(-fract(time * 0.22 - turn) * 11.0) * exp(-abs(outer) * 38.0);
+    float wave = fract(time * 0.9);
+    float shock = (1.0 - smoothstep(0.004, 0.018, abs(plate(a, 0.83 + wave * 0.17, 1.49 + wave * 0.34)))) * (1.0 - wave) * bass;
+    float reach = 0.965 - 0.04 * bass;
+    float mark = step(abs(max(a.x, a.y) - reach), 0.012) * step(0.72, min(a.x, a.y));
+
+    float light = clamp(rim + halo + gauge + comet + shock + mark, 0.0, 1.0);
+    float alpha = clamp(fill + light, 0.0, 1.0);
+    float3 color = float3(0.03, 0.032, 0.042) * fill * (1.0 - light) + float3(accent.rgb) * light;
+    color += float3(0.5) * rim * bass * power;
+    return float4(min(color, float3(alpha)), alpha);
+}
