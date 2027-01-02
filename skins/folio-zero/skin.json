@@ -1,0 +1,1929 @@
+{
+  "format": 1,
+  "id": "folio-zero",
+  "name": "Folio Zero",
+  "author": "NikunjRanga",
+  "version": "1.0",
+  "description": "Editorial minimalist listening room inspired by print monographs: Instrument Serif display, IBM Plex clarity, generous negative space, whisper-quiet paper grain, 4 archival pigment editions, Reading Room lyrics, and Contents queue.",
+  "preview": "preview.png",
+  "logo": "logo.png",
+  "screenshots": [
+    "preview.png",
+    "screenshots/02-graphite.png",
+    "screenshots/03-lyrics.png"
+  ],
+  "theme": {
+    "colors": {
+      "light": {
+        "background": "#F7F4EE",
+        "surface": "#FDFBF7",
+        "container": "#ECE7DD",
+        "ink": "#161513",
+        "muted": "#5F5A52",
+        "accent": "#A83A24",
+        "onAccent": "#FBF8F3",
+        "line": "#CFC8BC",
+        "error": "#9E251A"
+      },
+      "dark": {
+        "background": "#0F0F0E",
+        "surface": "#171715",
+        "container": "#22211E",
+        "ink": "#EFECE5",
+        "muted": "#A49E92",
+        "accent": "#D1A963",
+        "onAccent": "#14120D",
+        "line": "#33312C",
+        "error": "#E57A6E"
+      }
+    },
+    "corners": "default",
+    "cornerScale": 0.45,
+    "outline": 0,
+    "font": "fonts/IBMPlexSans-Regular.ttf",
+    "glass": false,
+    "coverTint": false,
+    "motion": "$motion",
+    "detailLayout": "compact",
+    "dropdown": "outlined",
+    "lyrics": {
+      "style": "custom",
+      "font": "fonts/InstrumentSerif-Regular.ttf",
+      "textSize": 32,
+      "weight": 400,
+      "align": "$lyricsAlign",
+      "anchor": 0.36,
+      "gap": 28,
+      "fade": 0.22,
+      "current": {
+        "color": "#161513",
+        "scale": 1.05
+      },
+      "unsung": "#5F5A52",
+      "next": {
+        "color": "#5F5A52",
+        "opacity": 0.46,
+        "scale": 0.96
+      },
+      "past": {
+        "color": "#5F5A52",
+        "opacity": 0.24,
+        "scale": 0.94,
+        "blur": 1
+      },
+      "subLineSize": 14,
+      "subLineColor": "#5F5A52",
+      "transition": 420,
+      "bounce": 0.0,
+      "seek": true,
+      "shader": {
+        "file": "shaders/folio_paper.agsl",
+        "animated": false,
+        "behind": true,
+        "uniforms": {
+          "grain": "$paperGrain"
+        }
+      }
+    },
+    "queue": {
+      "style": "custom",
+      "title": "Contents",
+      "font": "fonts/IBMPlexSans-Medium.ttf",
+      "covers": true,
+      "coverSize": 44,
+      "coverCorner": 4,
+      "numbers": true,
+      "times": true,
+      "textSize": 15,
+      "gap": 8,
+      "corner": 6,
+      "color": "#161513",
+      "muted": "#5F5A52",
+      "current": "#A83A24",
+      "currentBackground": "#ECE7DD"
+    }
+  },
+  "looks": {
+    "glass": false,
+    "nowPlayingColors": false,
+    "floatingNavBar": false
+  },
+  "topBar": "compact",
+  "navBar": {
+    "tabs": [
+      "feed",
+      "stats",
+      "playlists"
+    ],
+    "labels": "always",
+    "height": 62,
+    "iconSize": 22,
+    "margin": 0,
+    "corner": 0,
+    "borderWidth": 1,
+    "borderColor": "#CFC8BC",
+    "background": "#FDFBF7",
+    "ink": "#5F5A52",
+    "active": "#161513",
+    "indicator": "dot",
+    "indicatorColor": "#A83A24",
+    "icons": {
+      "feed": "icons/feed_light.png",
+      "stats": "icons/stats_light.png",
+      "playlists": "icons/playlists_light.png"
+    },
+    "activeIcons": {
+      "feed": "icons/feed_light_on.png",
+      "stats": "icons/stats_light_on.png",
+      "playlists": "icons/playlists_light_on.png"
+    }
+  },
+  "sheet": {
+    "surface": "#FDFBF7",
+    "ink": "#161513",
+    "accent": "#A83A24",
+    "corner": 14,
+    "borderWidth": 1,
+    "borderColor": "#CFC8BC",
+    "dim": 0.42,
+    "handleColor": "#CFC8BC"
+  },
+  "menu": {
+    "surface": "#FDFBF7",
+    "ink": "#161513",
+    "accent": "#A83A24",
+    "corner": 10,
+    "borderWidth": 1,
+    "borderColor": "#CFC8BC"
+  },
+  "dialog": {
+    "surface": "#FDFBF7",
+    "ink": "#161513",
+    "accent": "#A83A24",
+    "corner": 12,
+    "borderWidth": 1,
+    "borderColor": "#CFC8BC"
+  },
+  "appBackground": {
+    "type": "shader",
+    "color": "#F7F4EE",
+    "screens": [
+      "feed",
+      "stats",
+      "playlists",
+      "search",
+      "discover",
+      "genres",
+      "new_releases",
+      "podcasts"
+    ],
+    "shader": {
+      "file": "shaders/folio_paper.agsl",
+      "animated": false,
+      "uniforms": {
+        "grain": "$paperGrain"
+      },
+      "fallback": "#F7F4EE"
+    }
+  },
+  "miniPlayer": {
+    "background": "#FDFBF7",
+    "foreground": "#161513",
+    "height": 60,
+    "corner": 8,
+    "margin": 12,
+    "borderWidth": 1,
+    "borderColor": "#CFC8BC",
+    "artworkShape": "rounded",
+    "progress": false,
+    "blocks": [
+      {
+        "type": "progress",
+        "style": "line",
+        "thickness": 2,
+        "x": 0.5,
+        "y": 0.03,
+        "width": 1.0
+      },
+      {
+        "type": "row",
+        "x": 0.5,
+        "y": 0.53,
+        "width": 0.96,
+        "height": 0.86,
+        "gap": 10,
+        "align": "center",
+        "children": [
+          {
+            "type": "artwork",
+            "width": 0.13
+          },
+          {
+            "type": "column",
+            "weight": 1,
+            "gap": 1,
+            "align": "start",
+            "children": [
+              {
+                "type": "text",
+                "text": "{title}",
+                "font": "fonts/IBMPlexSans-SemiBold.ttf",
+                "textSize": 13,
+                "align": "start"
+              },
+              {
+                "type": "text",
+                "text": "{artist}",
+                "font": "fonts/IBMPlexMono-Regular.ttf",
+                "textSize": 9,
+                "align": "start",
+                "alpha": 0.68
+              }
+            ]
+          },
+          {
+            "type": "button",
+            "action": "previous",
+            "size": 48
+          },
+          {
+            "type": "button",
+            "action": "play",
+            "size": 48
+          },
+          {
+            "type": "button",
+            "action": "next",
+            "size": 48
+          }
+        ]
+      }
+    ]
+  },
+  "startup": {
+    "background": "#F7F4EE",
+    "color": "#161513",
+    "font": "fonts/IBMPlexMono-Medium.ttf",
+    "size": 12,
+    "lines": [
+      "FOLIO ZERO"
+    ],
+    "cursor": false,
+    "letterMs": 32,
+    "shader": {
+      "file": "shaders/folio_boot.agsl",
+      "animated": true,
+      "fallback": "#F7F4EE"
+    },
+    "shaderSeconds": 0.75,
+    "seconds": 1.5
+  },
+  "settings": [
+    {
+      "id": "edition",
+      "type": "choice",
+      "name": "Paper edition",
+      "description": "Select an archival light or dark listening palette.",
+      "group": "Palette",
+      "default": "alabaster",
+      "choices": [
+        {
+          "id": "alabaster",
+          "name": "Alabaster Paper",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null,
+                "light": null,
+                "background": "#F7F4EE",
+                "surface": "#FDFBF7",
+                "container": "#ECE7DD",
+                "ink": "#161513",
+                "muted": "#5F5A52",
+                "accent": "#A83A24",
+                "onAccent": "#FBF8F3",
+                "line": "#CFC8BC",
+                "error": "#9E251A"
+              },
+              "lyrics": {
+                "current": {
+                  "color": "#161513",
+                  "scale": 1.05
+                },
+                "unsung": "#5F5A52",
+                "next": {
+                  "color": "#5F5A52",
+                  "opacity": 0.46,
+                  "scale": 0.96
+                },
+                "past": {
+                  "color": "#5F5A52",
+                  "opacity": 0.24,
+                  "scale": 0.94,
+                  "blur": 1
+                },
+                "subLineColor": "#5F5A52"
+              },
+              "queue": {
+                "color": "#161513",
+                "muted": "#5F5A52",
+                "current": "#A83A24",
+                "currentBackground": "#ECE7DD"
+              }
+            },
+            "navBar": {
+              "background": "#FDFBF7",
+              "borderColor": "#CFC8BC",
+              "ink": "#5F5A52",
+              "active": "#161513",
+              "indicatorColor": "#A83A24",
+              "icons": {
+                "feed": "icons/feed_light.png",
+                "stats": "icons/stats_light.png",
+                "playlists": "icons/playlists_light.png"
+              },
+              "activeIcons": {
+                "feed": "icons/feed_light_on.png",
+                "stats": "icons/stats_light_on.png",
+                "playlists": "icons/playlists_light_on.png"
+              }
+            },
+            "sheet": {
+              "surface": "#FDFBF7",
+              "ink": "#161513",
+              "accent": "#A83A24",
+              "borderColor": "#CFC8BC",
+              "handleColor": "#CFC8BC"
+            },
+            "menu": {
+              "surface": "#FDFBF7",
+              "ink": "#161513",
+              "accent": "#A83A24",
+              "borderColor": "#CFC8BC"
+            },
+            "dialog": {
+              "surface": "#FDFBF7",
+              "ink": "#161513",
+              "accent": "#A83A24",
+              "borderColor": "#CFC8BC"
+            },
+            "appBackground": {
+              "type": "shader",
+              "color": "#F7F4EE",
+              "shader": {
+                "file": "shaders/folio_paper.agsl",
+                "animated": false,
+                "uniforms": {
+                  "grain": "$paperGrain"
+                },
+                "fallback": "#F7F4EE"
+              }
+            },
+            "miniPlayer": {
+              "background": "#FDFBF7",
+              "foreground": "#161513",
+              "borderColor": "#CFC8BC"
+            },
+            "startup": {
+              "background": "#F7F4EE",
+              "color": "#161513"
+            },
+            "player": {
+              "foreground": "#161513",
+              "accent": "#A83A24",
+              "background": {
+                "type": "shader",
+                "color": "#F7F4EE",
+                "shader": {
+                  "file": "shaders/folio_paper.agsl",
+                  "animated": false,
+                  "uniforms": {
+                    "grain": "$paperGrain"
+                  },
+                  "fallback": "#F7F4EE"
+                }
+              },
+              "controls": {
+                "icons": {
+                  "play": "icons/play_alabaster.png",
+                  "pause": "icons/pause_alabaster.png"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "graphite",
+          "name": "Graphite Studio",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null,
+                "light": null,
+                "background": "#0F0F0E",
+                "surface": "#171715",
+                "container": "#22211E",
+                "ink": "#EFECE5",
+                "muted": "#A49E92",
+                "accent": "#D1A963",
+                "onAccent": "#14120D",
+                "line": "#33312C",
+                "error": "#E57A6E"
+              },
+              "lyrics": {
+                "current": {
+                  "color": "#EFECE5",
+                  "scale": 1.05
+                },
+                "unsung": "#A49E92",
+                "next": {
+                  "color": "#A49E92",
+                  "opacity": 0.46,
+                  "scale": 0.96
+                },
+                "past": {
+                  "color": "#A49E92",
+                  "opacity": 0.24,
+                  "scale": 0.94,
+                  "blur": 1
+                },
+                "subLineColor": "#A49E92"
+              },
+              "queue": {
+                "color": "#EFECE5",
+                "muted": "#A49E92",
+                "current": "#D1A963",
+                "currentBackground": "#22211E"
+              }
+            },
+            "navBar": {
+              "background": "#171715",
+              "borderColor": "#33312C",
+              "ink": "#A49E92",
+              "active": "#EFECE5",
+              "indicatorColor": "#D1A963",
+              "icons": {
+                "feed": "icons/feed_dark.png",
+                "stats": "icons/stats_dark.png",
+                "playlists": "icons/playlists_dark.png"
+              },
+              "activeIcons": {
+                "feed": "icons/feed_dark_on.png",
+                "stats": "icons/stats_dark_on.png",
+                "playlists": "icons/playlists_dark_on.png"
+              }
+            },
+            "sheet": {
+              "surface": "#171715",
+              "ink": "#EFECE5",
+              "accent": "#D1A963",
+              "borderColor": "#33312C",
+              "handleColor": "#33312C"
+            },
+            "menu": {
+              "surface": "#171715",
+              "ink": "#EFECE5",
+              "accent": "#D1A963",
+              "borderColor": "#33312C"
+            },
+            "dialog": {
+              "surface": "#171715",
+              "ink": "#EFECE5",
+              "accent": "#D1A963",
+              "borderColor": "#33312C"
+            },
+            "appBackground": {
+              "type": "shader",
+              "color": "#0F0F0E",
+              "shader": {
+                "file": "shaders/folio_paper.agsl",
+                "animated": false,
+                "uniforms": {
+                  "grain": "$paperGrain"
+                },
+                "fallback": "#0F0F0E"
+              }
+            },
+            "miniPlayer": {
+              "background": "#171715",
+              "foreground": "#EFECE5",
+              "borderColor": "#33312C"
+            },
+            "startup": {
+              "background": "#0F0F0E",
+              "color": "#EFECE5"
+            },
+            "player": {
+              "foreground": "#EFECE5",
+              "accent": "#D1A963",
+              "background": {
+                "type": "shader",
+                "color": "#0F0F0E",
+                "shader": {
+                  "file": "shaders/folio_paper.agsl",
+                  "animated": false,
+                  "uniforms": {
+                    "grain": "$paperGrain"
+                  },
+                  "fallback": "#0F0F0E"
+                }
+              },
+              "controls": {
+                "icons": {
+                  "play": "icons/play_graphite.png",
+                  "pause": "icons/pause_graphite.png"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "sage",
+          "name": "Sage Monograph",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null,
+                "light": null,
+                "background": "#EDF0EA",
+                "surface": "#F7F9F5",
+                "container": "#DCE2D7",
+                "ink": "#172019",
+                "muted": "#525E53",
+                "accent": "#2E5E44",
+                "onAccent": "#F5F8F4",
+                "line": "#BDC6B7",
+                "error": "#9A2D28"
+              },
+              "lyrics": {
+                "current": {
+                  "color": "#172019",
+                  "scale": 1.05
+                },
+                "unsung": "#525E53",
+                "next": {
+                  "color": "#525E53",
+                  "opacity": 0.46,
+                  "scale": 0.96
+                },
+                "past": {
+                  "color": "#525E53",
+                  "opacity": 0.24,
+                  "scale": 0.94,
+                  "blur": 1
+                },
+                "subLineColor": "#525E53"
+              },
+              "queue": {
+                "color": "#172019",
+                "muted": "#525E53",
+                "current": "#2E5E44",
+                "currentBackground": "#DCE2D7"
+              }
+            },
+            "navBar": {
+              "background": "#F7F9F5",
+              "borderColor": "#BDC6B7",
+              "ink": "#525E53",
+              "active": "#172019",
+              "indicatorColor": "#2E5E44",
+              "icons": {
+                "feed": "icons/feed_light.png",
+                "stats": "icons/stats_light.png",
+                "playlists": "icons/playlists_light.png"
+              },
+              "activeIcons": {
+                "feed": "icons/feed_light_on.png",
+                "stats": "icons/stats_light_on.png",
+                "playlists": "icons/playlists_light_on.png"
+              }
+            },
+            "sheet": {
+              "surface": "#F7F9F5",
+              "ink": "#172019",
+              "accent": "#2E5E44",
+              "borderColor": "#BDC6B7",
+              "handleColor": "#BDC6B7"
+            },
+            "menu": {
+              "surface": "#F7F9F5",
+              "ink": "#172019",
+              "accent": "#2E5E44",
+              "borderColor": "#BDC6B7"
+            },
+            "dialog": {
+              "surface": "#F7F9F5",
+              "ink": "#172019",
+              "accent": "#2E5E44",
+              "borderColor": "#BDC6B7"
+            },
+            "appBackground": {
+              "type": "shader",
+              "color": "#EDF0EA",
+              "shader": {
+                "file": "shaders/folio_paper.agsl",
+                "animated": false,
+                "uniforms": {
+                  "grain": "$paperGrain"
+                },
+                "fallback": "#EDF0EA"
+              }
+            },
+            "miniPlayer": {
+              "background": "#F7F9F5",
+              "foreground": "#172019",
+              "borderColor": "#BDC6B7"
+            },
+            "startup": {
+              "background": "#EDF0EA",
+              "color": "#172019"
+            },
+            "player": {
+              "foreground": "#172019",
+              "accent": "#2E5E44",
+              "background": {
+                "type": "shader",
+                "color": "#EDF0EA",
+                "shader": {
+                  "file": "shaders/folio_paper.agsl",
+                  "animated": false,
+                  "uniforms": {
+                    "grain": "$paperGrain"
+                  },
+                  "fallback": "#EDF0EA"
+                }
+              },
+              "controls": {
+                "icons": {
+                  "play": "icons/play_sage.png",
+                  "pause": "icons/pause_sage.png"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "indigo",
+          "name": "Indigo Cloth",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null,
+                "light": null,
+                "background": "#0C1016",
+                "surface": "#131A24",
+                "container": "#1C2634",
+                "ink": "#ECEFF4",
+                "muted": "#96A3B5",
+                "accent": "#74A8DF",
+                "onAccent": "#0B121B",
+                "line": "#2A3648",
+                "error": "#F08A8A"
+              },
+              "lyrics": {
+                "current": {
+                  "color": "#ECEFF4",
+                  "scale": 1.05
+                },
+                "unsung": "#96A3B5",
+                "next": {
+                  "color": "#96A3B5",
+                  "opacity": 0.46,
+                  "scale": 0.96
+                },
+                "past": {
+                  "color": "#96A3B5",
+                  "opacity": 0.24,
+                  "scale": 0.94,
+                  "blur": 1
+                },
+                "subLineColor": "#96A3B5"
+              },
+              "queue": {
+                "color": "#ECEFF4",
+                "muted": "#96A3B5",
+                "current": "#74A8DF",
+                "currentBackground": "#1C2634"
+              }
+            },
+            "navBar": {
+              "background": "#131A24",
+              "borderColor": "#2A3648",
+              "ink": "#96A3B5",
+              "active": "#ECEFF4",
+              "indicatorColor": "#74A8DF",
+              "icons": {
+                "feed": "icons/feed_dark.png",
+                "stats": "icons/stats_dark.png",
+                "playlists": "icons/playlists_dark.png"
+              },
+              "activeIcons": {
+                "feed": "icons/feed_dark_on.png",
+                "stats": "icons/stats_dark_on.png",
+                "playlists": "icons/playlists_dark_on.png"
+              }
+            },
+            "sheet": {
+              "surface": "#131A24",
+              "ink": "#ECEFF4",
+              "accent": "#74A8DF",
+              "borderColor": "#2A3648",
+              "handleColor": "#2A3648"
+            },
+            "menu": {
+              "surface": "#131A24",
+              "ink": "#ECEFF4",
+              "accent": "#74A8DF",
+              "borderColor": "#2A3648"
+            },
+            "dialog": {
+              "surface": "#131A24",
+              "ink": "#ECEFF4",
+              "accent": "#74A8DF",
+              "borderColor": "#2A3648"
+            },
+            "appBackground": {
+              "type": "shader",
+              "color": "#0C1016",
+              "shader": {
+                "file": "shaders/folio_paper.agsl",
+                "animated": false,
+                "uniforms": {
+                  "grain": "$paperGrain"
+                },
+                "fallback": "#0C1016"
+              }
+            },
+            "miniPlayer": {
+              "background": "#131A24",
+              "foreground": "#ECEFF4",
+              "borderColor": "#2A3648"
+            },
+            "startup": {
+              "background": "#0C1016",
+              "color": "#ECEFF4"
+            },
+            "player": {
+              "foreground": "#ECEFF4",
+              "accent": "#74A8DF",
+              "background": {
+                "type": "shader",
+                "color": "#0C1016",
+                "shader": {
+                  "file": "shaders/folio_paper.agsl",
+                  "animated": false,
+                  "uniforms": {
+                    "grain": "$paperGrain"
+                  },
+                  "fallback": "#0C1016"
+                }
+              },
+              "controls": {
+                "icons": {
+                  "play": "icons/play_indigo.png",
+                  "pause": "icons/pause_indigo.png"
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "auto",
+          "name": "Follow System (Light / Dark)",
+          "patch": {}
+        }
+      ]
+    },
+    {
+      "id": "showFolio",
+      "type": "switch",
+      "name": "Show folio header",
+      "description": "Display the quiet track index line above the cover.",
+      "group": "Layout",
+      "default": true
+    },
+    {
+      "id": "lyricsAlign",
+      "type": "choice",
+      "name": "Lyrics alignment",
+      "group": "Typography",
+      "default": "start",
+      "choices": [
+        {
+          "id": "start",
+          "name": "Left (Book)"
+        },
+        {
+          "id": "center",
+          "name": "Centered"
+        }
+      ]
+    },
+    {
+      "id": "paperGrain",
+      "type": "slider",
+      "name": "Cotton paper grain",
+      "group": "Surface",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.7
+    },
+    {
+      "id": "motion",
+      "type": "choice",
+      "name": "Screen transition",
+      "group": "Feel",
+      "default": "fade",
+      "choices": [
+        {
+          "id": "fade",
+          "name": "Gentle Fade"
+        },
+        {
+          "id": "cut",
+          "name": "Crisp Cut"
+        },
+        {
+          "id": "default",
+          "name": "LastWave Default"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "folio-about",
+      "title": "Folio Zero",
+      "inSettings": true,
+      "blocks": [
+        {
+          "type": "picture",
+          "image": "img/folio_banner.png",
+          "height": 156,
+          "corner": 8,
+          "text": "Folio Zero monograph banner"
+        },
+        {
+          "type": "heading",
+          "text": "Editions",
+          "size": 14,
+          "bold": true
+        },
+        {
+          "type": "tabs",
+          "setting": "edition"
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "heading",
+          "text": "Player layout",
+          "size": 14,
+          "bold": true
+        },
+        {
+          "type": "styles"
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "heading",
+          "text": "Mini player",
+          "size": 14,
+          "bold": true
+        },
+        {
+          "type": "player"
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "text",
+          "text": "Designed for unhurried listening: Instrument Serif display, IBM Plex clarity, generous whitespace, and whisper-quiet archival cotton paper.",
+          "size": 13
+        },
+        {
+          "type": "button",
+          "text": "Open Skins settings",
+          "go": "skins",
+          "corner": 6,
+          "align": "start"
+        }
+      ]
+    }
+  ],
+  "player": {
+    "name": "Edition",
+    "foreground": "#161513",
+    "accent": "#A83A24",
+    "background": {
+      "type": "shader",
+      "color": "#F7F4EE",
+      "shader": {
+        "file": "shaders/folio_paper.agsl",
+        "animated": false,
+        "uniforms": {
+          "grain": "$paperGrain"
+        },
+        "fallback": "#F7F4EE"
+      }
+    },
+    "artwork": {
+      "shape": "rounded",
+      "corner": 8,
+      "shadow": 8
+    },
+    "seekbar": "default",
+    "controls": {
+      "size": 62,
+      "icons": {
+        "play": "icons/play_alabaster.png",
+        "pause": "icons/pause_alabaster.png"
+      }
+    },
+    "menu": [
+      {
+        "title": "About Folio Zero",
+        "action": "page:folio-about"
+      }
+    ],
+    "animations": {
+      "softRise": {
+        "seconds": 0.48,
+        "easing": "ease-out",
+        "keyframes": [
+          {
+            "y": 14,
+            "opacity": 0.2
+          },
+          {
+            "y": 0,
+            "opacity": 1.0
+          }
+        ]
+      },
+      "softFade": {
+        "seconds": 0.42,
+        "easing": "ease-out",
+        "keyframes": [
+          {
+            "opacity": 0.0
+          },
+          {
+            "opacity": 1.0
+          }
+        ]
+      },
+      "pressTick": {
+        "seconds": 0.18,
+        "keyframes": [
+          {
+            "scale": 1.0
+          },
+          {
+            "at": 0.4,
+            "scale": 0.92
+          },
+          {
+            "scale": 1.0
+          }
+        ]
+      }
+    },
+    "pages": [
+      [
+        {
+          "type": "column",
+          "x": 0.5,
+          "y": 0.5,
+          "width": 0.88,
+          "height": 0.96,
+          "gap": 10,
+          "align": "center",
+          "children": [
+            {
+              "type": "row",
+              "width": 0.88,
+              "arrange": "between",
+              "align": "center",
+              "children": [
+                {
+                  "type": "button",
+                  "action": "collapse",
+                  "size": 48
+                },
+                {
+                  "type": "text",
+                  "text": "FOLIO  ·  {index} / {count}",
+                  "font": "fonts/IBMPlexMono-Regular.ttf",
+                  "textSize": 10,
+                  "spacing": 0.14,
+                  "weight": 1,
+                  "align": "center",
+                  "alpha": 0.72,
+                  "when": "$showFolio"
+                },
+                {
+                  "type": "button",
+                  "action": "menu",
+                  "size": 48
+                }
+              ]
+            },
+            {
+              "type": "artwork",
+              "width": 0.84,
+              "maxWidth": 380,
+              "shrink": true,
+              "enter": {
+                "animation": "softRise",
+                "eachSong": true
+              }
+            },
+            {
+              "type": "box",
+              "width": 0.88,
+              "height": 0.0015,
+              "color": "#7D766A",
+              "alpha": 0.45
+            },
+            {
+              "type": "column",
+              "width": 0.88,
+              "gap": 2,
+              "align": "start",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "{title}",
+                  "font": "fonts/InstrumentSerif-Regular.ttf",
+                  "textSize": 28,
+                  "align": "start",
+                  "enter": {
+                    "animation": "softFade",
+                    "eachSong": true
+                  }
+                },
+                {
+                  "type": "row",
+                  "width": 0.88,
+                  "arrange": "between",
+                  "align": "center",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "{artist}",
+                      "font": "fonts/IBMPlexSans-Medium.ttf",
+                      "textSize": 13,
+                      "weight": 1,
+                      "align": "start",
+                      "alpha": 0.74
+                    },
+                    {
+                      "type": "stack",
+                      "minHeight": 48,
+                      "minWidth": 48,
+                      "padding": 5,
+                      "corner": 6,
+                      "borderWidth": 1,
+                      "borderColor": "#7D766A",
+                      "action": "quality",
+                      "when": "quality",
+                      "arrange": "center",
+                      "align": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{qualityformat}",
+                          "font": "fonts/IBMPlexMono-Medium.ttf",
+                          "textSize": 10
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "“{line}”",
+              "font": "fonts/InstrumentSerif-Italic.ttf",
+              "textSize": 17,
+              "width": 0.88,
+              "align": "start",
+              "alpha": 0.72,
+              "when": "lyrics",
+              "action": "lyrics"
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "column",
+              "width": 0.88,
+              "gap": 0,
+              "children": [
+                {
+                  "type": "seekbar",
+                  "width": 0.88
+                },
+                {
+                  "type": "row",
+                  "width": 0.88,
+                  "arrange": "between",
+                  "align": "center",
+                  "children": [
+                    {
+                      "type": "time",
+                      "text": "{time}",
+                      "font": "fonts/IBMPlexMono-Regular.ttf",
+                      "textSize": 10,
+                      "alpha": 0.72
+                    },
+                    {
+                      "type": "time",
+                      "text": "-{left}",
+                      "font": "fonts/IBMPlexMono-Regular.ttf",
+                      "textSize": 10,
+                      "alpha": 0.72
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "width": 0.88,
+              "arrange": "evenly",
+              "align": "center",
+              "children": [
+                {
+                  "type": "button",
+                  "action": "shuffle",
+                  "size": 48
+                },
+                {
+                  "type": "button",
+                  "action": "previous",
+                  "size": 48
+                },
+                {
+                  "type": "button",
+                  "action": "play",
+                  "size": 62,
+                  "on": {
+                    "play": "pressTick",
+                    "pause": "pressTick"
+                  }
+                },
+                {
+                  "type": "button",
+                  "action": "next",
+                  "size": 48
+                },
+                {
+                  "type": "button",
+                  "action": "repeat",
+                  "size": 48
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "width": 0.88,
+              "height": 0.0015,
+              "color": "#7D766A",
+              "alpha": 0.4
+            },
+            {
+              "type": "row",
+              "width": 0.88,
+              "arrange": "evenly",
+              "align": "center",
+              "children": [
+                {
+                  "type": "button",
+                  "action": "like",
+                  "size": 48
+                },
+                {
+                  "type": "button",
+                  "action": "lyrics",
+                  "size": 48
+                },
+                {
+                  "type": "button",
+                  "action": "queue",
+                  "size": 48
+                },
+                {
+                  "type": "stack",
+                  "minHeight": 48,
+                  "minWidth": 48,
+                  "action": "speed",
+                  "arrange": "center",
+                  "align": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "{speed}x",
+                      "font": "fonts/IBMPlexMono-Medium.ttf",
+                      "textSize": 10,
+                      "spacing": 0.03
+                    }
+                  ]
+                },
+                {
+                  "type": "button",
+                  "action": "best_part",
+                  "when": "bestpart",
+                  "size": 48
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "type": "column",
+          "x": 0.5,
+          "y": 0.5,
+          "width": 0.88,
+          "height": 0.96,
+          "gap": 8,
+          "children": [
+            {
+              "type": "row",
+              "width": 0.88,
+              "arrange": "between",
+              "align": "center",
+              "children": [
+                {
+                  "type": "button",
+                  "action": "collapse",
+                  "size": 48
+                },
+                {
+                  "type": "text",
+                  "text": "READING ROOM  ·  {title}",
+                  "font": "fonts/IBMPlexMono-Regular.ttf",
+                  "textSize": 10,
+                  "spacing": 0.1,
+                  "weight": 1,
+                  "align": "center",
+                  "alpha": 0.72
+                },
+                {
+                  "type": "button",
+                  "action": "lyrics_options",
+                  "size": 48
+                }
+              ]
+            },
+            {
+              "type": "box",
+              "width": 0.88,
+              "height": 0.0015,
+              "color": "#7D766A",
+              "alpha": 0.45
+            },
+            {
+              "type": "applyrics",
+              "width": 0.88,
+              "height": 0.68,
+              "header": false
+            },
+            {
+              "type": "box",
+              "width": 0.88,
+              "height": 0.0015,
+              "color": "#7D766A",
+              "alpha": 0.45
+            },
+            {
+              "type": "row",
+              "width": 0.88,
+              "arrange": "evenly",
+              "align": "center",
+              "children": [
+                {
+                  "type": "button",
+                  "action": "previous",
+                  "size": 48
+                },
+                {
+                  "type": "button",
+                  "action": "play",
+                  "size": 56
+                },
+                {
+                  "type": "button",
+                  "action": "next",
+                  "size": 48
+                },
+                {
+                  "type": "button",
+                  "action": "lyrics_share",
+                  "when": "lyrics",
+                  "size": 48
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    ],
+    "landscape": [
+      {
+        "type": "row",
+        "x": 0.5,
+        "y": 0.5,
+        "width": 0.94,
+        "height": 0.92,
+        "gap": 20,
+        "align": "center",
+        "children": [
+          {
+            "type": "artwork",
+            "width": 0.34,
+            "maxWidth": 260
+          },
+          {
+            "type": "column",
+            "weight": 1,
+            "gap": 4,
+            "children": [
+              {
+                "type": "row",
+                "width": 0.56,
+                "arrange": "between",
+                "align": "center",
+                "children": [
+                  {
+                    "type": "button",
+                    "action": "collapse",
+                    "size": 48
+                  },
+                  {
+                    "type": "column",
+                    "weight": 1,
+                    "gap": 0,
+                    "align": "start",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{title}",
+                        "font": "fonts/InstrumentSerif-Regular.ttf",
+                        "textSize": 22,
+                        "align": "start"
+                      },
+                      {
+                        "type": "text",
+                        "text": "{artist}",
+                        "font": "fonts/IBMPlexSans-Medium.ttf",
+                        "textSize": 11,
+                        "align": "start",
+                        "alpha": 0.72
+                      }
+                    ]
+                  },
+                  {
+                    "type": "stack",
+                    "minHeight": 48,
+                    "minWidth": 48,
+                    "padding": 4,
+                    "corner": 6,
+                    "borderWidth": 1,
+                    "borderColor": "#7D766A",
+                    "action": "quality",
+                    "when": "quality",
+                    "arrange": "center",
+                    "align": "center",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{qualityformat}",
+                        "font": "fonts/IBMPlexMono-Medium.ttf",
+                        "textSize": 9
+                      }
+                    ]
+                  },
+                  {
+                    "type": "button",
+                    "action": "menu",
+                    "size": 48
+                  }
+                ]
+              },
+              {
+                "type": "seekbar",
+                "width": 0.56
+              },
+              {
+                "type": "row",
+                "width": 0.56,
+                "arrange": "evenly",
+                "align": "center",
+                "children": [
+                  {
+                    "type": "button",
+                    "action": "shuffle",
+                    "size": 48
+                  },
+                  {
+                    "type": "button",
+                    "action": "previous",
+                    "size": 48
+                  },
+                  {
+                    "type": "button",
+                    "action": "play",
+                    "size": 56
+                  },
+                  {
+                    "type": "button",
+                    "action": "next",
+                    "size": 48
+                  },
+                  {
+                    "type": "button",
+                    "action": "repeat",
+                    "size": 48
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "width": 0.56,
+                "arrange": "evenly",
+                "align": "center",
+                "children": [
+                  {
+                    "type": "button",
+                    "action": "like",
+                    "size": 48
+                  },
+                  {
+                    "type": "button",
+                    "action": "lyrics",
+                    "size": 48
+                  },
+                  {
+                    "type": "button",
+                    "action": "queue",
+                    "size": 48
+                  },
+                  {
+                    "type": "stack",
+                    "minHeight": 48,
+                    "minWidth": 48,
+                    "action": "speed",
+                    "arrange": "center",
+                    "align": "center",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "{speed}x",
+                        "font": "fonts/IBMPlexMono-Medium.ttf",
+                        "textSize": 10,
+                        "spacing": 0.03
+                      }
+                    ]
+                  },
+                  {
+                    "type": "button",
+                    "action": "best_part",
+                    "when": "bestpart",
+                    "size": 48
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gallery",
+        "name": "Gallery",
+        "patch": {}
+      },
+      {
+        "id": "quiet",
+        "name": "Quiet Header",
+        "values": {
+          "showFolio": false
+        },
+        "patch": {}
+      }
+    ]
+  },
+  "players": [
+    {
+      "id": "sleeve",
+      "name": "Sleeve",
+      "foreground": "#161513",
+      "accent": "#A83A24",
+      "background": {
+        "type": "shader",
+        "color": "#F7F4EE",
+        "shader": {
+          "file": "shaders/folio_paper.agsl",
+          "animated": false,
+          "uniforms": {
+            "grain": "$paperGrain"
+          },
+          "fallback": "#F7F4EE"
+        }
+      },
+      "artwork": {
+        "shape": "rounded",
+        "corner": 8,
+        "shadow": 8
+      },
+      "seekbar": "default",
+      "controls": {
+        "size": 62,
+        "icons": {
+          "play": "icons/play_alabaster.png",
+          "pause": "icons/pause_alabaster.png"
+        }
+      },
+      "menu": [
+        {
+          "title": "About Folio Zero",
+          "action": "page:folio-about"
+        }
+      ],
+      "animations": {
+        "softRise": {
+          "seconds": 0.48,
+          "easing": "ease-out",
+          "keyframes": [
+            {
+              "y": 14,
+              "opacity": 0.2
+            },
+            {
+              "y": 0,
+              "opacity": 1.0
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "type": "column",
+          "x": 0.5,
+          "y": 0.5,
+          "width": 0.86,
+          "height": 0.96,
+          "gap": 10,
+          "align": "center",
+          "children": [
+            {
+              "type": "row",
+              "width": 0.86,
+              "arrange": "between",
+              "align": "center",
+              "children": [
+                {
+                  "type": "button",
+                  "action": "collapse",
+                  "size": 48
+                },
+                {
+                  "type": "text",
+                  "text": "SLEEVE  ·  {index}",
+                  "font": "fonts/IBMPlexMono-Regular.ttf",
+                  "textSize": 10,
+                  "spacing": 0.14,
+                  "weight": 1,
+                  "align": "center",
+                  "alpha": 0.68
+                },
+                {
+                  "type": "button",
+                  "action": "menu",
+                  "size": 48
+                }
+              ]
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "artwork",
+              "width": 0.72,
+              "maxWidth": 320,
+              "shrink": true,
+              "enter": {
+                "animation": "softRise",
+                "eachSong": true
+              }
+            },
+            {
+              "type": "text",
+              "text": "{title}",
+              "font": "fonts/InstrumentSerif-Regular.ttf",
+              "textSize": 28,
+              "align": "center"
+            },
+            {
+              "type": "text",
+              "text": "{artist}",
+              "font": "fonts/IBMPlexSans-Medium.ttf",
+              "textSize": 13,
+              "align": "center",
+              "alpha": 0.72
+            },
+            {
+              "type": "stack",
+              "minHeight": 48,
+              "minWidth": 48,
+              "padding": 5,
+              "corner": 6,
+              "borderWidth": 1,
+              "borderColor": "#7D766A",
+              "action": "quality",
+              "when": "quality",
+              "arrange": "center",
+              "align": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "{qualityformat}",
+                  "font": "fonts/IBMPlexMono-Medium.ttf",
+                  "textSize": 10
+                }
+              ]
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "seekbar",
+              "width": 0.84
+            },
+            {
+              "type": "row",
+              "width": 0.86,
+              "arrange": "evenly",
+              "align": "center",
+              "children": [
+                {
+                  "type": "button",
+                  "action": "shuffle",
+                  "size": 48
+                },
+                {
+                  "type": "button",
+                  "action": "previous",
+                  "size": 48
+                },
+                {
+                  "type": "button",
+                  "action": "play",
+                  "size": 62
+                },
+                {
+                  "type": "button",
+                  "action": "next",
+                  "size": 48
+                },
+                {
+                  "type": "button",
+                  "action": "repeat",
+                  "size": 48
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "width": 0.86,
+              "arrange": "evenly",
+              "align": "center",
+              "children": [
+                {
+                  "type": "button",
+                  "action": "like",
+                  "size": 48
+                },
+                {
+                  "type": "button",
+                  "action": "lyrics",
+                  "size": 48
+                },
+                {
+                  "type": "button",
+                  "action": "queue",
+                  "size": 48
+                },
+                {
+                  "type": "stack",
+                  "minHeight": 48,
+                  "minWidth": 48,
+                  "action": "speed",
+                  "arrange": "center",
+                  "align": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "{speed}x",
+                      "font": "fonts/IBMPlexMono-Medium.ttf",
+                      "textSize": 10,
+                      "spacing": 0.03
+                    }
+                  ]
+                },
+                {
+                  "type": "button",
+                  "action": "best_part",
+                  "when": "bestpart",
+                  "size": 48
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "landscape": [
+        {
+          "type": "row",
+          "x": 0.5,
+          "y": 0.5,
+          "width": 0.94,
+          "height": 0.92,
+          "gap": 20,
+          "align": "center",
+          "children": [
+            {
+              "type": "artwork",
+              "width": 0.34,
+              "maxWidth": 260
+            },
+            {
+              "type": "column",
+              "weight": 1,
+              "gap": 4,
+              "children": [
+                {
+                  "type": "row",
+                  "width": 0.56,
+                  "arrange": "between",
+                  "align": "center",
+                  "children": [
+                    {
+                      "type": "button",
+                      "action": "collapse",
+                      "size": 48
+                    },
+                    {
+                      "type": "column",
+                      "weight": 1,
+                      "gap": 0,
+                      "align": "start",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{title}",
+                          "font": "fonts/InstrumentSerif-Regular.ttf",
+                          "textSize": 22,
+                          "align": "start"
+                        },
+                        {
+                          "type": "text",
+                          "text": "{artist}",
+                          "font": "fonts/IBMPlexSans-Medium.ttf",
+                          "textSize": 11,
+                          "align": "start",
+                          "alpha": 0.72
+                        }
+                      ]
+                    },
+                    {
+                      "type": "stack",
+                      "minHeight": 48,
+                      "minWidth": 48,
+                      "padding": 4,
+                      "corner": 6,
+                      "borderWidth": 1,
+                      "borderColor": "#7D766A",
+                      "action": "quality",
+                      "when": "quality",
+                      "arrange": "center",
+                      "align": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{qualityformat}",
+                          "font": "fonts/IBMPlexMono-Medium.ttf",
+                          "textSize": 9
+                        }
+                      ]
+                    },
+                    {
+                      "type": "button",
+                      "action": "menu",
+                      "size": 48
+                    }
+                  ]
+                },
+                {
+                  "type": "seekbar",
+                  "width": 0.56
+                },
+                {
+                  "type": "row",
+                  "width": 0.56,
+                  "arrange": "evenly",
+                  "align": "center",
+                  "children": [
+                    {
+                      "type": "button",
+                      "action": "shuffle",
+                      "size": 48
+                    },
+                    {
+                      "type": "button",
+                      "action": "previous",
+                      "size": 48
+                    },
+                    {
+                      "type": "button",
+                      "action": "play",
+                      "size": 56
+                    },
+                    {
+                      "type": "button",
+                      "action": "next",
+                      "size": 48
+                    },
+                    {
+                      "type": "button",
+                      "action": "repeat",
+                      "size": 48
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "width": 0.56,
+                  "arrange": "evenly",
+                  "align": "center",
+                  "children": [
+                    {
+                      "type": "button",
+                      "action": "like",
+                      "size": 48
+                    },
+                    {
+                      "type": "button",
+                      "action": "lyrics",
+                      "size": 48
+                    },
+                    {
+                      "type": "button",
+                      "action": "queue",
+                      "size": 48
+                    },
+                    {
+                      "type": "stack",
+                      "minHeight": 48,
+                      "minWidth": 48,
+                      "action": "speed",
+                      "arrange": "center",
+                      "align": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "text": "{speed}x",
+                          "font": "fonts/IBMPlexMono-Medium.ttf",
+                          "textSize": 10,
+                          "spacing": 0.03
+                        }
+                      ]
+                    },
+                    {
+                      "type": "button",
+                      "action": "best_part",
+                      "when": "bestpart",
+                      "size": 48
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
