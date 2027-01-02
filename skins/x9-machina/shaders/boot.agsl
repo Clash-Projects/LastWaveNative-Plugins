@@ -1,0 +1,27 @@
+uniform float2 resolution;
+uniform float time;
+layout(color) uniform half4 accent;
+
+float plate(float2 a, float h) {
+    return max(max(a.x, a.y) - h, (a.x + a.y - h * 1.75) * 0.7071);
+}
+
+half4 main(float2 p) {
+    float2 q = (p - 0.5 * resolution) / (0.5 * resolution.x);
+    float2 a = abs(q);
+    float light = 0.0;
+    // Four armour rings flying in and locking around the centre.
+    for (int i = 0; i < 4; i++) {
+        float n = float(i);
+        float k = clamp(time * 1.6 - n * 0.18, 0.0, 1.0);
+        float ease = 1.0 - (1.0 - k) * (1.0 - k) * (1.0 - k);
+        float h = mix(2.6, 0.56 + n * 0.11, ease);
+        float d = abs(plate(a, h));
+        float turn = fract(atan(q.x, -q.y) / 6.28318 + 1.0 + time * (0.15 + n * 0.05));
+        float gaps = mix(1.0, step(0.25, fract(turn * (4.0 + n * 6.0))), step(0.5, n));
+        light += ((1.0 - smoothstep(0.004, 0.012, d)) + exp(-d * 30.0) * 0.35) * gaps * ease;
+    }
+    float flash = exp(-abs(time - 0.85) * 9.0) * 0.35;
+    float3 color = float3(0.027, 0.031, 0.043) + float3(accent.rgb) * clamp(light + flash, 0.0, 1.0);
+    return float4(min(color, float3(1.0)), 1.0);
+}

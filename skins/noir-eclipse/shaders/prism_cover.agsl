@@ -1,0 +1,29 @@
+uniform shader content;
+uniform float2 resolution;
+uniform float time;
+uniform float playing;
+uniform float bass;
+uniform float bwMode;
+
+half4 main(float2 p) {
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
+    half4 c = content.eval(p);
+    float2 uv = p / max(resolution, float2(1.0, 1.0));
+
+    // Optional editorial monochrome print mode
+    half luma = dot(c.rgb, half3(0.299, 0.587, 0.114));
+    half3 mono = half3(clamp((luma - 0.5) * 1.10 + 0.5, 0.0, 1.0));
+    half3 base = mix(c.rgb, mono, half(clamp(bwMode, 0.0, 1.0)));
+
+    // Subtle moving optical prism sheen across the cover while playing
+    float sweep = fract(time * 0.09) * 2.6 - 0.8;
+    float diag = (uv.x * 0.75 + uv.y * 0.45) - sweep;
+    float sheen = exp(-diag * diag * 42.0) * (0.045 + 0.035 * bass) * playing;
+
+    // Gentle edge vignette so artwork melts cleanly into black
+    float2 centered = uv - 0.5;
+    float vig = 1.0 - dot(centered, centered) * 0.18;
+
+    half3 result = base * half(vig) + half3(sheen);
+    return half4(clamp(result, half3(0.0), half3(1.0)), c.a);
+}

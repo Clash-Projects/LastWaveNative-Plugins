@@ -1,0 +1,41 @@
+uniform float2 resolution;
+uniform float time;
+uniform float bass;
+uniform float amount;
+layout(color) uniform half4 accent;
+
+float rnd(float2 v) {
+    return fract(sin(dot(v, float2(12.9898, 78.233))) * 43758.5453);
+}
+
+float rain(float2 p, float width, float speed, float seed) {
+    float x = p.x + p.y * 0.12;
+    float col = floor(x / width);
+    float r = rnd(float2(col, seed));
+    float y = fract(p.y / (width * 22.0) - time * speed * (0.7 + r * 0.6) + r * 7.0);
+    float thin = 1.0 - smoothstep(0.04, 0.12, abs(fract(x / width) - 0.5));
+    return thin * smoothstep(0.72, 1.0, y) * step(0.45, rnd(float2(col, seed + 3.0)));
+}
+
+half4 main(float2 p) {
+    float unit = resolution.x / 400.0;
+    float storm = amount / 100.0;
+    float drops = rain(p, 11.0 * unit, 0.9, 1.0) * 0.32 + rain(p, 19.0 * unit, 1.3, 5.0) * 0.22;
+
+    // Embers rising through the hangar, one to a cell.
+    float2 g = float2(p.x, p.y + time * 34.0 * unit) / (58.0 * unit);
+    float2 id = floor(g);
+    float2 at = float2(0.2 + 0.6 * rnd(id), 0.2 + 0.6 * rnd(id + 4.0));
+    at.x += 0.12 * sin(time * 1.6 + rnd(id) * 6.28);
+    float d = length(fract(g) - at);
+    float ember = exp(-d * 30.0) * step(0.72, rnd(id + 9.0)) * (0.5 + 0.5 * sin(time * 5.0 + rnd(id) * 20.0) + bass);
+
+    // A slow sensor sweep down the screen.
+    float line = fract(time * 0.14) * 1.4 - 0.2;
+    float sweep = exp(-abs(p.y / resolution.y - line) * 70.0) * 0.16;
+
+    float3 color = float3(0.6, 0.72, 0.9) * drops + float3(accent.rgb) * (ember + sweep);
+    color = color * storm;
+    float alpha = clamp(max(color.r, max(color.g, color.b)), 0.0, 1.0);
+    return float4(min(color, float3(alpha)), alpha);
+}

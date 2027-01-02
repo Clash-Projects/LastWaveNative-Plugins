@@ -1,0 +1,9 @@
+uniform float2 resolution;
+uniform float time;
+layout(color) uniform half4 accent;
+
+half4 main(float2 p) {
+    float x = fract(time * 0.3) * 1.4 - 0.2;
+    float beam = exp(-abs(p.x / resolution.x - x) * 11.0) * (1.0 - smoothstep(1.0, 6.0, p.y));
+    return float4(float3(accent.rgb) * beam, beam);
+}
