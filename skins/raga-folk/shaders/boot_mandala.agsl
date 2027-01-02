@@ -1,0 +1,35 @@
+uniform float2 resolution;
+uniform float time;
+layout(color) uniform half4 accent;
+
+half4 main(float2 p) {
+    float2 res = max(resolution, float2(1.0, 1.0));
+    float2 d = (p - res * 0.5) / max(min(res.x, res.y), 1.0);
+    float r = length(d);
+    float a = atan(d.y, d.x);
+
+    float t = clamp(time * 1.15, 0.0, 1.4);
+    float grow = smoothstep(0.0, 1.0, t);
+
+    // Concentric Tanjore rings unfolding cleanly from center
+    float r1 = 1.0 - smoothstep(0.0, 0.005, abs(r - 0.14 * grow));
+    float r2 = 1.0 - smoothstep(0.0, 0.004, abs(r - 0.28 * grow));
+    float r3 = 1.0 - smoothstep(0.0, 0.004, abs(r - 0.42 * grow));
+    float petal = abs(sin(a * 8.0 + time * 0.35)) * 0.06 * grow;
+    float pRing = 1.0 - smoothstep(0.0, 0.005, abs(r - (0.28 * grow + petal)));
+
+    // Registration crosshair axes
+    float ax = (1.0 - smoothstep(0.0, 0.0025, abs(d.x))) * step(r, 0.50 * grow) * 0.35;
+    float ay = (1.0 - smoothstep(0.0, 0.0025, abs(d.y))) * step(r, 0.50 * grow) * 0.35;
+
+    float fade = 1.0 - smoothstep(0.9, 1.4, t);
+    half3 gold = half3(0.85, 0.67, 0.31);
+    half3 verm = half3(0.76, 0.18, 0.11);
+
+    float gMask = clamp(r1 + r2 + r3 + ax + ay, 0.0, 1.0) * fade;
+    float pMask = pRing * fade * 0.85;
+    half3 col = gold * half(gMask) + mix(verm, accent.rgb, 0.4) * half(pMask);
+    float alpha = clamp(gMask + pMask * 0.7, 0.0, 1.0);
+    col = min(col, half3(alpha));
+    return half4(col, half(alpha));
+}
