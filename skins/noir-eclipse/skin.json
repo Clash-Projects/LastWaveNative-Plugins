@@ -6,7 +6,6 @@
   "version": "1.0",
   "description": "Pure OLED black minimalism with a subtle, audio-reactive eclipse light field, silver-prism cover sheen, wavy seekbar, and three borderless Now Playing modes.",
   "preview": "preview.png",
-  "logo": "logo.png",
 
   "theme": {
     "colors": {
