@@ -1,0 +1,17 @@
+uniform float2 resolution;
+uniform float grain;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 37.9);
+    return fract(p.x * p.y);
+}
+
+half4 main(float2 p) {
+    // Subtle unglazed stoneware micro-speckle (Android 7-13+)
+    float fine = hash21(floor(p * 0.65)) - 0.5;
+    float speck = step(0.992, hash21(floor(p * 0.35))) * 0.09;
+    float a = clamp((abs(fine) * 0.045 + speck) * grain, 0.0, 0.14);
+    half3 rgb = half3(0.14, 0.12, 0.10) * half(a);
+    return half4(rgb, half(a));
+}

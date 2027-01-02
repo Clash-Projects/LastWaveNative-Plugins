@@ -1,0 +1,22 @@
+uniform float2 resolution;
+uniform float time;
+layout(color) uniform half4 accent;
+
+half4 main(float2 p) {
+    float2 res = max(resolution, float2(1.0, 1.0));
+    float2 d = (p - float2(res.x * 0.5, res.y * 0.52)) / max(min(res.x, res.y), 1.0);
+    float t = clamp(time * 1.25, 0.0, 1.0);
+    float ease = 1.0 - pow(1.0 - t, 3.0);
+
+    // Sculpted ceramic arch contour drawing smoothly upward
+    float r = length(d - float2(0.0, -0.02));
+    float topArc = (1.0 - smoothstep(0.0, 0.004, abs(r - 0.22 * ease))) * step(d.y, -0.02);
+    float leftSide = (1.0 - smoothstep(0.0, 0.004, abs(d.x + 0.22 * ease))) * step(-0.02, d.y) * step(d.y, 0.22 * ease);
+    float rightSide = (1.0 - smoothstep(0.0, 0.004, abs(d.x - 0.22 * ease))) * step(-0.02, d.y) * step(d.y, 0.22 * ease);
+    float base = (1.0 - smoothstep(0.0, 0.004, abs(d.y - 0.22 * ease))) * step(abs(d.x), 0.22 * ease);
+
+    float fade = 1.0 - smoothstep(0.82, 1.0, time * 0.72);
+    float a = clamp(max(max(topArc, base), max(leftSide, rightSide)) * 0.85 * fade, 0.0, 1.0);
+    half3 col = accent.rgb * half(a);
+    return half4(col, half(a));
+}
