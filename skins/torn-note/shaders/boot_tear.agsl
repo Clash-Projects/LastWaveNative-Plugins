@@ -1,0 +1,21 @@
+uniform float2 resolution;
+uniform float time;
+layout(color) uniform half4 accent;
+
+half4 main(float2 p) {
+    float2 res = max(resolution, float2(1.0, 1.0));
+    float2 uv = p / res;
+
+    float t = clamp(time * 1.15, 0.0, 1.0);
+    float ease = 1.0 - pow(1.0 - t, 2.5);
+
+    // Hand-drawn wavy pencil underline sweeping across center!
+    float wave = sin(uv.x * 38.0) * 0.0025;
+    float drawX = step(0.18, uv.x) * step(uv.x, 0.18 + 0.64 * ease);
+    float line = (1.0 - smoothstep(0.0, 0.0038, abs(uv.y - (0.545 + wave)))) * drawX;
+
+    float fade = 1.0 - smoothstep(0.85, 1.0, time * 0.65);
+    float a = clamp(line * 0.85 * fade, 0.0, 1.0);
+    half3 col = accent.rgb * half(a);
+    return half4(col, half(a));
+}
